@@ -11,9 +11,9 @@ Aegis, bağımsız LLM ajanlarının tek bir depoda kaos yaratmadan, eş zamanl�
 
 ### 1. Fiziksel Worktree İzolasyonu
 Yapay zekâ ajanları ana depo çalışma dizinine (`root`) doğrudan kod yazamaz. Her ajan için ayrı bir fiziksel Git worktree dizini ve izole git dalı açılır:
-- **`experimental/alice`:** `aegis/alice` dalına bağlıdır.
-- **`experimental/bob`:** `aegis/bob` dalına bağlıdır.
-- **`experimental/contributor`:** Topluluk veya harici katkı dallarına bağlıdır.
+- **`experimental/solver`:** `aegis/solver` dalına bağlıdır.
+- **`experimental/qa`:** `aegis/qa` dalına bağlıdır.
+- **`experimental/docs`:** `aegis/docs` dalına bağlıdır.
 
 Bu fiziksel ayrım sayesinde derleme artıkları (`dist/`), geçici dosyalar ve test çıktıları ana projeyi kirletmez; ajanların context arama alanı sadece kendi çalışma alanıyla sınırlı kalır.
 
@@ -42,7 +42,7 @@ export function calculateInterest(p: number, r: number, t: number): number /* sk
 
 ### 3. Çatışmasız Dosya Kilitleme Protokolü
 Ajanlar bir görevi üstlenmeden önce (`TaskDispatcher`), görevin etkileyeceği kaynak dosyaları `lock:<dosya-yolu>` etiketi ile kilitler.
-- Alice `packages/core/watchdog` üzerinde bir dosyayı kilitlediğinde, Bob bu kilidi görür ve o dosya ile ilişkili görevleri atlar.
+- Solver `packages/core/watchdog` üzerinde bir dosyayı kilitlediğinde, QA Hunter bu kilidi görür ve o dosya ile ilişkili görevleri atlar.
 - Böylece merge çakışmaları kod yazıldıktan sonra değil, **görev atanmadan önce** engellenir.
 
 ---
@@ -63,4 +63,4 @@ Bir ajan aynı görevde ardışık 3 kez başarısız olursa (örneğin testler 
 - Ajanın görevi `blocked` durumuna çekilir ve dosya kilitleri serbest bırakılır.
 - Ajan başka bir göreve yönlendirilirken hata telemetrisi GitHub Issue üzerine raporlanır.
 
-_Published to Aegis Living Memory on: 2026-10-22T21:24:42.420Z_
+_Published to Aegis Living Memory on: 2026-10-22T21:52:21.999Z_

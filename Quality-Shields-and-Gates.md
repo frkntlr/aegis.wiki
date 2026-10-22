@@ -51,4 +51,4 @@ Aegis `aegis inspect` aracı ile:
 - Aynı Z-index katmanındaki çakışmaları (overlap) ve ekran taşmalarını (overflow) matematiksel olarak hesaplar.
 - Mobil (375x667), Tablet (768x1024) ve Masaüstü (1920x1080) çözünürlüklerinde **0 LLM tokeni harcayarak** piksel ve yerleşim kusurlarını saptar!
 
-_Published to Aegis Living Memory on: 2026-10-22T21:24:42.423Z_
+_Published to Aegis Living Memory on: 2026-10-22T21:52:22.000Z_

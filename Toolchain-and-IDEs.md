@@ -22,7 +22,7 @@ Aegis, geliştiricileri ve otonom ajanları tek bir kod editörüne hapsetmez. A
 ---
 
 ### 2. Otomatik Ayar ve Dizin İzolasyonu
-Birden fazla ajan paralel worktree'lerde (`experimental/alice`, `experimental/bob`) çalışırken, modern IDE'lerin (özellikle VS Code ve Cursor) dosya izleyicileri ve dil sunucuları (LSP) tüm worktree'leri taramaya çalışarak işlemciyi kilitleyebilir.
+Birden fazla ajan paralel worktree'lerde (`experimental/solver`, `experimental/qa`, `experimental/docs`) çalışırken, modern IDE'lerin (özellikle VS Code ve Cursor) dosya izleyicileri ve dil sunucuları (LSP) tüm worktree'leri taramaya çalışarak işlemciyi kilitleyebilir.
 
 Aegis `IdeAdapter` katmanı, her editör yapılandırmasına otomatik olarak şu izolasyon kurallarını enjekte eder:
 ```json
@@ -54,4 +54,4 @@ Aegis, yalnızca geleneksel web veya API projelerini değil, **Godot 4.x oyun mo
 ### 🎮 Playtest-Before-PR Kuralı
 Oyun projelerinde çalışan bir ajan (`Issue Solver` veya `QA Hunter`), bir pull request açmadan önce mutlaka oyunu canlı başlatmalı (`run_project`), ekran görüntüsü alarak arayüzü doğrulamalı ve girdileri test etmelidir.
 
-_Published to Aegis Living Memory on: 2026-10-22T21:24:42.421Z_
+_Published to Aegis Living Memory on: 2026-10-22T21:52:21.999Z_

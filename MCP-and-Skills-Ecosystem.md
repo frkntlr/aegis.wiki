@@ -30,11 +30,10 @@ Otonom ajanların harici araçları rastgele çağırması sisteme veya depoya z
 
 | Ajan Rolü | Birincil Beceriler | Görev Tanımı | Çalışma Alanı |
 |---|---|---|---|
-| **`alice` (Issue Solver)** | `solver`, `godot-runtime`, `ast-skeleton` | Hata çözümü, TDD testleri, Demir Kafes uyumu | `experimental/alice` |
-| **`bob` (QA Hunter)** | `qa`, `telemetry-tester`, `godot-runtime` | Görsel UI denetimi, BoundingBox çakışma tespiti, girdi simülasyonu | `experimental/bob` |
-| **`contributor` (Doc Architect)** | `docs`, `github-live`, `notebooklm` | Yaşayan Wiki bakımı, topluluk RFC değerlendirmesi, karar kayıtları | `experimental/contributor` |
-| **`ui-specialist`** | `ui`, `godot-runtime` | Container/Anchor standartları, tema (*.tres) ve CSS düzenlemeleri | İzole UI Worktree |
+| **`solver` (Issue Solver)** | `solver`, `godot-runtime`, `ast-skeleton` | Hata çözümü, TDD testleri, Demir Kafes uyumu | `experimental/solver` |
+| **`qa` (QA Hunter)** | `qa`, `telemetry-tester`, `godot-runtime` | Görsel UI denetimi, BoundingBox çakışma tespiti, girdi simülasyonu | `experimental/qa` |
+| **`docs` (Doc Architect)** | `docs`, `github-live`, `notebooklm` | Yaşayan Wiki bakımı, topluluk RFC değerlendirmesi, karar kayıtları | `experimental/docs` |
 
 Bu rol matrisi sayesinde bir hata çözülürken QA Hunter oyunu veya arayüzü denetler, Doc Architect ise yapılan değişiklikleri yaşayan GitHub Wiki belleğine kaydeder.
 
-_Published to Aegis Living Memory on: 2026-10-22T21:24:42.421Z_
+_Published to Aegis Living Memory on: 2026-10-22T21:52:21.999Z_
