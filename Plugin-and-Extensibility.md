@@ -1,23 +1,63 @@
-# Aegis Plugin Architecture & Community Extensibility
+# Aegis Eklenti Mimarisi & Topluluk Genişletilebilirliği
 
 ## Living Memory (Three Bullets)
-• Modular `LanguageExtractor` interface supporting TypeScript, Python, GDScript, Rust, Go, and C#.
-• Extensible `IdeAdapter` interface for adding custom developer editors with automated isolation.
-• Zero-token RFC triage workflow (`aegis rfc:triage`) converting community proposals into actionable issues.
+• Modüler LanguageExtractor arayüzü ile TypeScript, Python, GDScript, Rust, Go ve C# desteği.
+• Genişletilebilir IdeAdapter arayüzü ile yeni editörlerin sisteme sıfır kod değişikliğiyle eklenmesi.
+• Sıfır-token Topluluk RFC Boru Hattı (aegis rfc:triage) ile tartışmalardan otonom görev türetme.
 
-## 🧩 Plugin & Extensibility Specification
+## 🧩 Eklenti Mimarisi & Genişletilebilirlik
 
-### 1. Language Extractor Plugins
-Adding support for a new programming language requires implementing the standard `LanguageExtractor` interface:
+Aegis, monolitik ve kapalı bir sistem yerine; geliştiricilerin ve açık kaynak topluluğunun yeni programlama dilleri, editörler ve iş akışları ekleyebileceği modüler bir eklenti mimarisine sahiptir.
+
+### 1. Dil Çıkarıcı Eklentileri (`LanguageExtractor`)
+Farklı programlama dillerinde AST iskelet analizi yapabilmek için çekirdek koda dokunmadan yeni bir dil çıkarıcısı kaydedilebilir.
+
+Her dil eklentisi standart `LanguageExtractor` arayüzünü uygular:
 ```typescript
 export interface LanguageExtractor {
+  readonly language: string;
+  readonly fileExtensions: string[];
   canHandle(filePath: string): boolean;
   extractSkeleton(source: string, filePath: string): ExtractedSkeleton;
 }
 ```
-Community extractors register via `ExtractorRegistry.register(new MyLanguageExtractor())` with zero modifications to core dispatcher code.
 
-### 2. Community RFC Workflow
-Community members submit proposals via GitHub Discussions. Running `aegis rfc:triage "<Title>" "<Body>"` parses target files, derives acceptance criteria, creates a NotebookLM research note, and prepares GitHub Issues automatically.
+Topluluk dil eklentileri çalışma zamanında `ExtractorRegistry.register(new MyLanguageExtractor())` çağrısı ile sisteme dahil olur.
 
-_Published to Aegis Living Memory on: 2026-10-22T20:18:18.574Z_
+#### Desteklenen Diller:
+- **TypeScript / JavaScript:** Tip, arayüz ve sınıf yapılarını korur; gövdeleri kaldırır.
+- **Python:** Fonksiyon ve sınıf imzalarını, decorator'ları korur; gövdeyi `...` ile değiştirir.
+- **GDScript:** Godot `@onready`, `@export`, sinyaller ve enum'ları korur; gövdeleri `pass` yapar.
+- **Rust:** `struct`, `impl`, `trait` ve `fn` imzalarını korur; gövdeleri çıkarır.
+- **Go & C#:** Struct, interface ve metot imzalarını korur.
+
+---
+
+### 2. Özel IDE Adaptör Eklentileri (`IdeAdapter`)
+Geliştiriciler kendi tercih ettikleri bir editörü Aegis orkestrasyonuna bağlamak için `IdeAdapter` arayüzünü uygular:
+```typescript
+export interface IdeAdapter {
+  readonly id: string;
+  readonly name: string;
+  getConfigPath(projectRoot: string): string;
+  configureIsolation(projectRoot: string): void;
+  syncMcpConfig(projectRoot: string, mcpServers: Record<string, any>): void;
+}
+```
+`IdeAdapterRegistry.register(new CustomEditorAdapter())` ile bağlanan editör, `aegis ide:sync` komutunda otomatik olarak taranır ve ayar izolasyonu uygulanır.
+
+---
+
+### 3. Sıfır-Token Topluluk RFC Boru Hattı (`aegis rfc:triage`)
+Açık kaynak topluluğu GitHub Discussions üzerinden yeni bir özellik veya dil desteği önerdiğinde (`RFC`), Aegis bunu otonom olarak işler:
+
+1. **Ayrıştırma (`rfc:triage`):** RFC başlığı ve gövdesi analiz edilir; hedeflenen dosyalar ve bileşenler belirlenir.
+2. **Kriter Çıkarımı:** 3-5 adet somut, test edilebilir kabul kriteri (acceptance criteria) otomatik olarak türetilir.
+3. **NotebookLM Zemin Raporu:** Önerilen mimari kalıplar ve kütüphaneler için NotebookLM araştırma notu derlenir.
+4. **GitHub Issue & Projects v2:** RFC onaylandığında doğrudan bir GitHub Issue'ya dönüştürülür ve Kanban panosuna (`Todo`) yerleştirilir.
+
+```powershell
+npm run aegis -- rfc:triage "RFC: Add Zig Language Extractor" "Support .zig files with AST skeleton mapping"
+```
+
+_Published to Aegis Living Memory on: 2026-10-22T21:24:42.422Z_

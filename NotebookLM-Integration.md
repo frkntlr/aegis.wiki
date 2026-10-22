@@ -1,16 +1,50 @@
-# Google NotebookLM Deep Research & Living Ground Truth
+# Google NotebookLM Derin Araştırma & Yaşayan Zemin Gerçeği
 
 ## Living Memory (Three Bullets)
-• Live AI synthesis backed by verified ground truth citations (`[cite: x, y]`).
-• DBSC and origin-bound OSID cookie partitioning for seamless Chromium BrowserBridge fallback.
-• Autonomous research pipeline (`aegis nlm:research`) generating architectural criteria directly into Wiki.
+• Doğrulanmış zemin kaynakları ([cite: x, y]) ile halüsinasyonsuz mimari sentez.
+• DBSC ve origin-scoped OSID çerez bölümlendirmesi ile kesintisiz oturum yönetimi.
+• Otonom Araştırma Motoru (aegis nlm:research) ile sentezlenen raporların doğrudan Wiki'ye aktarımı.
 
-## 🔬 Google NotebookLM Integration
+## 🔬 Google NotebookLM Entegrasyonu & Zemin Gerçeği
 
-### 1. Deep Research Engine
-`aegis nlm:research "<topic>" [fast|deep]` initiates automated research inside Google NotebookLM, queries web and document sources, synthesizes architectural patterns, and stages the research note directly into GitHub Wiki.
+Aegis, karmaşık mimari kararlar ve kütüphane seçimlerinde LLM'lerin ezbere ve sıklıkla yanıltıcı cevaplar vermesini engellemek için **Google NotebookLM**'i birincil araştırma motoru olarak kullanır.
 
-### 2. Device Bound Session Credentials (DBSC) Resolution
-Google enforces partitioned cookies between `notebook.google.com` (Origin Session ID `OSID`) and `.google.com`. Aegis injects origin-scoped cookies with `secure: true`, guaranteeing authenticated `pli=1` session access.
+### 1. Zemin Gerçeği ve Kaynak Alıntıları (`[cite: x, y]`)
+Geleneksel LLM yanıtları kaynak belirtmezken, NotebookLM modelin ürettiği her mimari tespiti gerçek belgelere ve web kaynaklarına bağlar (`[cite: 1, 3, 12]`).
 
-_Published to Aegis Living Memory on: 2026-10-22T20:18:18.574Z_
+Bu sayede:
+- Ajanlar belirsiz bir API veya protokol hakkında karar verirken kanıtlanmış kaynaklara dayanır.
+- Mimari kararlar "varsayım" olmaktan çıkar, doğrulanabilir teknik kararlara (ADR) dönüşür.
+
+---
+
+### 2. DBSC (Device Bound Session Credentials) & Çerez Ayrımı
+Google servisleri, oturum güvenliği için DBSC (Cihaza Bağlı Oturum Kimlik Bilgileri) ve origin-scoped çerezler uygular.
+- `notebook.google.com` Origin Session ID (`OSID`) çerezi gerektirirken, genel Google servisleri `.google.com` üst alanında çalışır.
+- Aegis `NotebookLmBridge` katmanı, çerezleri `secure: true` ve doğru alan adlarına (`notebook.google.com`) göre bölümlendirerek `pli=1` doğrulanmış oturumunu güvenceye alır.
+
+---
+
+### 3. Otonom Araştırma Motoru (`aegis nlm:research`)
+Bir geliştirici veya ajan yeni bir mimari tasarım araştırması başlattığında:
+
+```powershell
+npm run aegis -- nlm:research "Multi-Worktree Git Locking Protocols" fast
+```
+
+1. **Konu Taraması:** NotebookLM seçilen konuda derin web ve kaynak araştırması başlatır.
+2. **Mimari Sentez:** Temel tasarım kalıpları, performans ödünleşimleri (trade-offs) ve alıntılar sentezlenir.
+3. **Kriter Çıkarımı:** Ajanların takip edeceği 3 somut kabul kriteri üretilir.
+4. **Otomatik Wiki Yayını:** Üretilen araştırma raporu doğrudan GitHub Wiki'de `research-<topic>` başlığıyla bir yaşayan bellek sayfası olarak kaydedilir ve pushlanır!
+
+---
+
+### 4. NotebookLM CLI Komutları
+
+| Komut | Açıklama |
+|---|---|
+| `npm run aegis -- nlm:query "<soru>"` | Doğrulanmış zemin alıntılarıyla NotebookLM'e soru sorar. |
+| `npm run aegis -- nlm:research "<konu>" [fast|deep]` | Otonom araştırma başlatır ve sonucu Wiki'ye aktarır. |
+| `npm run aegis -- nlm:sync` | Proje mimarisini ve yaşayan belleği NotebookLM ile eşitler. |
+
+_Published to Aegis Living Memory on: 2026-10-22T21:24:42.422Z_

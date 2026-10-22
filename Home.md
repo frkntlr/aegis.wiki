@@ -1,21 +1,53 @@
-# Aegis Autonomous Vibe Coding Engine Master Index
+# Aegis Otonom Vibe Coding Motoru Ana Dizini
 
 ## Living Memory (Three Bullets)
-• Multi-Worktree Autonomous Execution Harness for Alice, Bob & Contributors.
-• Universal Multi-IDE compatibility (Antigravity, Cursor, Windsurf, Zed, VS Code).
-• Deterministic Iron Cage Quality Gates with Zero-Token UI Telemetry & NotebookLM Grounding.
+• Alice, Bob ve Açık Kaynak Geliştiricileri İçin Çoklu-Çalışma Alanı (Multi-Worktree) Otonom Yürütme Koşumu.
+• Evrensel Çoklu-IDE ve Oyun Motoru Uyumluluğu (MultiGravity, Cursor, Windsurf, Zed, VS Code, Godot 4.x).
+• Deterministik Demir Kafes Kalite Kapıları, Sıfır-Token UI Telemetrisi ve NotebookLM Zemin Doğrulaması.
 
-## 🛡️ Welcome to the Aegis Living Architecture Wiki
+## 🛡️ Aegis Yaşayan Mimari Dokümantasyonuna Hoş Geldiniz
 
-Aegis is an enterprise-grade autonomous harness that transforms vibe coding from chaotic LLM hallucinations into a deterministic, surgical software engineering engine.
+Aegis, modern yapay zekâ destekli kodlamayı ("vibe coding") rastgele ve güvenilmez LLM halüsinasyonlarından kurtarıp; deterministik, cerrahi ve kurumsal düzeyde bir yazılım mühendisliği motoruna dönüştüren açık kaynaklı bir otonom koşum takımıdır (autonomous harness).
 
-### 📚 Living Architecture Modules
-- **[[Architecture]]:** Multi-worktree execution, isolated branches, AST skeleton prompt caching.
-- **[[Toolchain-and-IDEs]]:** MultiGravity, Cursor, Windsurf, Zed & Godot 4.x application runtime compatibility.
-- **[[MCP-and-Skills-Ecosystem]]:** Universal MCP server synchronization, Skill definitions, and security allowlists.
-- **[[Plugin-and-Extensibility]]:** Language extractors, custom IDE adapters, and community RFC triage pipeline.
-- **[[NotebookLM-Integration]]:** Deep research engine, DBSC origin-bound cookies, and ground-truth citations.
-- **[[Quality-Shields-and-Gates]]:** Deterministik Demir Kafes (<40 lines/fn, <300 lines/file), Mutation Testing & Oracle.
-- **[[Autonomous-Kanban-Protocol]]:** GitHub Projects v2 live synchronization and conflict-free file locking protocol.
+Geleneksel yapay zekâ asistanlarının aksine Aegis, kod tabanını körlemesine değiştirmek yerine fiziksel Git worktree izolasyonu, AST iskelet analizi, çatışmasız dosya kilitleme ve sıkı Demir Kafes kuralları uygulayarak birden fazla ajanın aynı anda güvenle çalışmasını sağlar.
 
-_Published to Aegis Living Memory on: 2026-10-22T20:18:18.572Z_
+---
+
+### 📚 Yaşayan Mimari Modülleri ve Konu Rehberi
+
+Aegis mimarisinin tüm bileşenleri doğrudan GitHub Wiki üzerinde yaşayan bellek (living memory) olarak korunmaktadır:
+
+- **[[Architecture]]:** Çekirdek sistem mimarisi, fiziksel Git worktree izolasyonu (`experimental/alice`, `experimental/bob`), AST iskelet prompt önbelleklemesi (~%82 tasarruf) ve 4 adımlı atomik birleştirme boru hattı.
+- **[[Toolchain-and-IDEs]]:** Antigravity (MultiGravity), Cursor, Windsurf, Zed, VS Code ve **Godot 4.x Oyun Motoru** için tam çalışma zamanı ve ayar izolasyonu uyumluluk matrisi.
+- **[[MCP-and-Skills-Ecosystem]]:** `aegis ide:sync` ile evrensel MCP ve Skill dağıtımı, MCP Güvenlik İzin Listesi, yıkıcı çağrıların engellenmesi ve uzman ajan rolleri (QA Hunter, Issue Solver, UI Specialist, Doc Architect).
+- **[[Plugin-and-Extensibility]]:** `LanguageExtractor` ve `IdeAdapter` eklenti arayüzleri, topluluk katkıları ve sıfır-token RFC değerlendirme boru hattı (`aegis rfc:triage`).
+- **[[NotebookLM-Integration]]:** Google NotebookLM derin araştırma motoru, doğrulanmış zemin kaynakları (`[cite: x, y]`), DBSC/OSID oturum yönetimi ve `aegis nlm:research` boru hattı.
+- **[[Quality-Shields-and-Gates]]:** Deterministik Demir Kafes kuralları (<40 satır/fonksiyon, <300 satır/dosya), %70 Mutasyon Test Kapısı, Değişmez Kâhin ve sıfır-token UI telemetrisi.
+- **[[Autonomous-Kanban-Protocol]]:** GitHub Projects v2 (Project 4) canlı GraphQL entegrasyonu, görev durum haritası (`ready`, `in_progress`, `done`) ve Tıkanma Önleyici Döngü Kırıcı.
+
+---
+
+### ⚡ Hızlı Başlangıç & Temel CLI Komutları
+
+| Komut | Açıklama |
+|---|---|
+| `npm run aegis -- status` | Aktif worktree durumlarını ve kilitli dosyaları denetler. |
+| `npm run aegis -- auto` | GitHub Projects v2 üzerinden hazır görevleri ajanlara dağıtır. |
+| `npm run aegis -- dashboard` | `localhost:3000` üzerinde canlı görsel komuta panosunu başlatır. |
+| `npm run aegis -- ide:sync` | MCP sunucularını ve becerileri tüm editörlere senkronize eder. |
+| `npm run aegis -- wiki:sync` | Canlı GitHub Wiki ile yerel yaşayan belleği çift yönlü eşitler. |
+| `npm run aegis -- cage:check` | Tüm kaynak kodları Demir Kafes standartlarına göre denetler. |
+| `npm run aegis -- skeleton:scan` | Projedeki AST token tasarrufunu hesaplar. |
+
+---
+
+### 🤖 Çoklu-Ajan Çalışma Modeli (Alice & Bob)
+
+Aegis ekosisteminde her ajan izole bir rol üstlenir:
+1. **Alice (Issue Solver):** `experimental/alice` worktree'sinde çalışır. TDD yaklaşımıyla test yazar, kodu onarır ve Demir Kafes sınırlarına sadık kalır.
+2. **Bob (QA Hunter / Telemetri):** `experimental/bob` worktree'sinde çalışır. Sıfır-token BoundingBox UI denetimi yapar, görsel regresyonları ve oyun motoru girdi simülasyonlarını test eder.
+3. **Doc Architect (Wiki & RFC):** Yaşayan GitHub Wiki sayfalarını ve mimari araştırma kararlarını güncel tutar.
+
+_Aegis Yaşayan Bellek Sistemi Tarafından Doğrudan GitHub Wiki Üzerinde Yönetilmektedir._
+
+_Published to Aegis Living Memory on: 2026-10-22T21:24:42.419Z_

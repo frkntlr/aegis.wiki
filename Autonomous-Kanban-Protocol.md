@@ -1,20 +1,51 @@
-# GitHub Projects v2 & Autonomous Task Protocol
+# GitHub Projects v2 & Otonom Görev Protokolü
 
 ## Living Memory (Three Bullets)
-• Real-time GraphQL integration with GitHub Projects v2 (Project 4: Aegis Autonomous Roadmap).
-• Bi-directional status mapping: Todo (`ready`), In Progress (`in_progress`), Done (`done`).
-• Anti-Stall Loop Breaker redirecting agents after 3 repeated failures and releasing locks.
+• GitHub Projects v2 (Project 4) ile canlı GraphQL iki yönlü görev senkronizasyonu.
+• Görev Durum Döngüsü: ready (Todo) -> in_progress -> review -> done (Tamamlandı).
+• Web Komuta Merkezi (localhost:3000): Gerçek zamanlı sürükle-bırak Kanban ve AST telemetrisi.
 
-## 📋 Autonomous Kanban & GitHub Projects v2 Protocol
+## 📋 GitHub Projects v2 & Otonom Görev Protokolü
 
-### 1. Live GitHub Projects v2 Sync
-Tasks created in the CLI or Web Dashboard immediately synchronize with GitHub Projects v2 via GraphQL mutations (`addProjectV2ItemById`, `updateProjectV2ItemFieldValue`).
+Aegis, görev yönetiminde yerel geçici listeler yerine doğrudan kurumsal **GitHub Projects v2** panosunu tek doğruluk kaynağı (single source of truth) olarak kullanır.
 
-### 2. Task Lifecycle States
-1. **`ready`:** Unclaimed tasks in `Todo` column with defined acceptance criteria.
-2. **`in_progress`:** Claimed by an agent; target files locked via `lock:<filepath>`.
-3. **`review`:** TDD tests pass locally; ready for atomic merge.
-4. **`done`:** 4-step merge completed; closed on GitHub and moved to `Done` column.
-5. **`blocked`:** Loop breaker triggered; locks released, telemetry logged to GitHub Issue.
+### 1. Canlı GraphQL Senkronizasyonu (Project 4)
+Aegis `@aegis/github-live` katmanı üzerinden GitHub GraphQL API v4 ile doğrudan haberleşir:
+- Proje Panosu: [Aegis Autonomous Roadmap (Project #4)](https://github.com/users/frkntlr/projects/4)
+- Görevler hem CLI (`aegis project:sync`) hem de Web Komuta Merkezi üzerinden dinamik olarak güncellenir.
 
-_Published to Aegis Living Memory on: 2026-10-22T20:18:18.575Z_
+---
+
+### 2. Görev Durum Yaşam Döngüsü (Task Lifecycle)
+
+| Durum | GitHub Kolonu | Anlamı ve İşleyişi |
+|---|---|---|
+| **`ready`** | **Todo** | Kabul kriterleri tanımlanmış, boşta duran ve herhangi bir ajan tarafından üstlenilmeye hazır görev. |
+| **`in_progress`** | **In Progress** | Bir ajan (Alice/Bob) tarafından üstlenilmiş; ilgili kaynak dosyalar `lock:<dosya-yolu>` ile kilitlenmiş görev. |
+| **`review`** | **In Progress** | TDD testleri ve Demir Kafes denetimi yerel worktree'de geçmiş; 4 adımlı atomik merge bekleyen görev. |
+| **`done`** | **Done** | Ana dala birleştirilmiş, test edilmiş, Issue'su kapatılmış ve panoda Done kolonuna taşınmış görev. |
+| **`blocked`** | **Blocked / Todo** | Ardışık 3 kez hata vererek Loop Breaker tetiklemiş; kilitleri açılmış ve hata telemetrisi Issue'ya yazılmış görev. |
+
+---
+
+### 3. Aegis Web Komuta Merkezi Panosu (`localhost:3000`)
+`npm run aegis -- dashboard` çalıştırıldığında yerel makinede modern bir web arayüzü açılır:
+
+1. **Canlı Sürükle-Bırak (Drag-and-Drop) Kanban:** Kartları sütunlar arasında sürüklemek, anında GitHub Projects v2 API'sini tetikleyerek uzaktaki panoyu günceller.
+2. **Ajan Oturum Algılayıcısı (`SessionDetector`):** Hangi worktree'de hangi ajanın aktif olduğunu, son kalp atışı (heartbeat) ve açık dosya kilitlerini canlı gösterir.
+3. **Gerçek Zamanlı AST & Token Tasarruf Telemetrisi:** Projedeki toplam satır sayısı, Demir Kafes uygunluk oranı ve prompt önbellekleme tasarruf yüzdesi hesaplanır.
+4. **Çekirdek Araç Koşucusu:** `ide:sync`, `wiki:sync`, `cage:check` ve `inspect` gibi araçlar tek tıkla arayüzden çalıştırılabilir.
+
+---
+
+### 4. Kanban CLI Komutları
+
+```powershell
+# Panoları listele
+npm run aegis -- project:list
+
+# Issue #15'i Project 4 üzerinde in_progress durumuna taşı
+npm run aegis -- project:sync 4 15 in_progress
+```
+
+_Published to Aegis Living Memory on: 2026-10-22T21:24:42.423Z_

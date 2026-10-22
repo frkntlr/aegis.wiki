@@ -1,19 +1,66 @@
-# Aegis Core Architecture & Multi-Worktree Harness
+# Aegis Çekirdek Sistem Mimarisi & Çoklu-Çalışma Alanı Koşumu
 
 ## Living Memory (Three Bullets)
-• Physical directory boundary isolation via Git worktrees (`experimental/alice`, `experimental/bob`).
-• AST Skeleton Prompt Caching reducing context token overhead by ~82%.
-• 4-Step Atomic Merge Pipeline: Local Verify -> Upstream Rebase -> Merge -> Sibling Sync.
+• Git Worktree fiziksel dizin izolasyonu ile sıfır dal kirliliği ve bağımsız çalışma alanları.
+• AST İskelet Prompt Önbelleklemesi ile ~%82 token tasarrufu ve kalıcı model sıcaklığı.
+• 4 Adımlı Atomik Birleştirme Boru Hattı: Yerel TDD -> Rebase -> Merge -> Kardeş Eşitleme.
 
-## 🏛️ System Architecture Specification
+## 🏛️ Aegis Çekirdek Sistem Mimarisi
 
-### 1. Multi-Worktree Isolation
-Autonomous agents never write to the root repository or shared branches. Each agent operates in an isolated physical worktree (`experimental/<agent>`) backed by an independent git branch (`aegis/<agent>`).
+Aegis, bağımsız LLM ajanlarının tek bir depoda kaos yaratmadan, eş zamanlı ve hatasız çalışmasını sağlamak üzere çok katmanlı deterministik bir mimari uygular.
 
-### 2. AST Skeleton Prompt Caching
-Aegis extracts structural AST skeletons (omitting function bodies while preserving types, signatures, and docstrings). This achieves ~82% token reduction, keeping prompt caches warm and eliminating context bloat.
+### 1. Fiziksel Worktree İzolasyonu
+Yapay zekâ ajanları ana depo çalışma dizinine (`root`) doğrudan kod yazamaz. Her ajan için ayrı bir fiziksel Git worktree dizini ve izole git dalı açılır:
+- **`experimental/alice`:** `aegis/alice` dalına bağlıdır.
+- **`experimental/bob`:** `aegis/bob` dalına bağlıdır.
+- **`experimental/contributor`:** Topluluk veya harici katkı dallarına bağlıdır.
 
-### 3. Conflict-Free Locking Protocol
-Before writing code, agents must acquire file lock tags (`lock:<filepath>`). Parallel sibling agents query active locks and skip any conflicting tasks, preventing merge collisions before code is written.
+Bu fiziksel ayrım sayesinde derleme artıkları (`dist/`), geçici dosyalar ve test çıktıları ana projeyi kirletmez; ajanların context arama alanı sadece kendi çalışma alanıyla sınırlı kalır.
 
-_Published to Aegis Living Memory on: 2026-10-22T20:18:18.573Z_
+---
+
+### 2. AST İskelet Prompt Önbelleklemesi (AST Skeleton Prompt Caching)
+LLM modellerine her seferinde yüz binlerce satırlık ham dosya içeriği göndermek maliyetli, yavaş ve prompt önbelleğini (prompt cache) geçersiz kılan bir yöntemdir.
+
+Aegis `@aegis/ast-skeleton` motoru ile:
+1. Fonksiyon gövdelerini çıkarır; yalnızca tipleri, arayüzleri, metot imzalarını ve JSDoc açıklamalarını korur.
+2. Ortalama **~%82 token tasarrufu** sağlar.
+3. Modelin önbelleğini sıcak (warm) tutarak yanıt süresini 5 kat hızlandırır.
+
+```typescript
+// Ham Dosya (120 token):
+export function calculateInterest(p: number, r: number, t: number): number {
+  const rate = r / 100;
+  return p * Math.exp(rate * t);
+}
+
+// Aegis AST İskeleti (18 token - %85 Tasarruf):
+export function calculateInterest(p: number, r: number, t: number): number /* skeleton */;
+```
+
+---
+
+### 3. Çatışmasız Dosya Kilitleme Protokolü
+Ajanlar bir görevi üstlenmeden önce (`TaskDispatcher`), görevin etkileyeceği kaynak dosyaları `lock:<dosya-yolu>` etiketi ile kilitler.
+- Alice `packages/core/watchdog` üzerinde bir dosyayı kilitlediğinde, Bob bu kilidi görür ve o dosya ile ilişkili görevleri atlar.
+- Böylece merge çakışmaları kod yazıldıktan sonra değil, **görev atanmadan önce** engellenir.
+
+---
+
+### 4. 4 Adımlı Atomik Birleştirme Boru Hattı
+Bir ajan görevini tamamladığında doğrudan ana dala (`master`/`main`) push yapamaz. Aegis 4 adımlı sıkı bir birleştirme süreci işletir:
+
+1. **Yerel Doğrulama:** İzole worktree üzerinde birim testler, Demir Kafes ve mutasyon testleri çalıştırılır.
+2. **Upstream Rebase:** Hedef dalın (`origin/master`) en son commitleri çekilir ve ajanın dalı rebase edilir.
+3. **Atomik Merge:** Dal ana dala entegre edilir; varsa dosya kilitleri otomatik serbest bırakılır.
+4. **Kardeş Eşitleme (Sibling Sync):** Diğer aktif ajanların worktree'leri bu yeni ana dal commit'i ile otomatik senkronize edilir.
+
+---
+
+### 5. Tıkanma Önleyici Döngü Kırıcı (Loop Breaker)
+Bir ajan aynı görevde ardışık 3 kez başarısız olursa (örneğin testler geçmezse veya Demir Kafes ihlali tekrarlanırsa):
+- Döngü Kırıcı devreye girer.
+- Ajanın görevi `blocked` durumuna çekilir ve dosya kilitleri serbest bırakılır.
+- Ajan başka bir göreve yönlendirilirken hata telemetrisi GitHub Issue üzerine raporlanır.
+
+_Published to Aegis Living Memory on: 2026-10-22T21:24:42.420Z_

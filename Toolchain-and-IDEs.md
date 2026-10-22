@@ -1,22 +1,57 @@
-# Multi-IDE & Application Runtime Compatibility Matrix
+# Çoklu-IDE & Oyun Motoru Çalışma Zamanı Uyumluluk Matrisi
 
 ## Living Memory (Three Bullets)
-• Simultaneous multi-agent support across Antigravity (MultiGravity), Cursor, Windsurf, Zed, and VS Code.
-• Native application runtime compatibility with Godot 4.x Game Engine via godot-mcp & godot-mcp-runtime.
-• Automated settings isolation preventing IDE indexers from scanning active agent worktrees.
+• Antigravity (MultiGravity), Cursor, Windsurf, Zed ve VS Code için eş zamanlı çoklu-editör orkestrasyonu.
+• Godot 4.x Oyun Motoru ile canlı çalışma zamanı entegrasyonu (godot-mcp & godot-mcp-runtime).
+• Otomatik ayar ve dizin izolasyonu ile IDE indeksleyicilerinin worktree kilitlenmelerinin önlenmesi.
 
-## 💻 Multi-IDE & Runtime Compatibility Matrix
+## 💻 Çoklu-IDE & Oyun Motoru Uyumluluk Matrisi
 
-### 1. Supported Environments
-| Environment | Capabilities | Config Path | Multi-Agent Mode |
-|---|---|---|---|
-| **Google Antigravity** | ✅ MCP, ✅ Skills, ✅ Subagents | `.gemini/config/mcp_config.json` | MultiGravity Native |
-| **Cursor AI** | ✅ MCP, ✅ Skills, ❌ Subagents | `.cursor/mcp.json` | Isolated Worktree |
-| **Codeium Windsurf** | ✅ MCP, ✅ Skills, ❌ Subagents | `.codeium/windsurf/mcp_config.json` | Isolated Worktree |
-| **Zed Editor** | ✅ MCP, ❌ Skills, ❌ Subagents | `.zed/settings.json` | Single-Agent Focus |
-| **Visual Studio Code** | ✅ MCP, ❌ Skills, ❌ Subagents | `.vscode/mcp.json` | Single-Agent Focus |
+Aegis, geliştiricileri ve otonom ajanları tek bir kod editörüne hapsetmez. Antigravity'nin çoklu-oturum gücünden (MultiGravity) Cursor, Windsurf, Zed ve VS Code'a kadar tüm modern geliştirme ortamlarını tek bir orkestrasyon çatısı altında birleştirir.
 
-### 2. Application Runtime Compatibility: Godot 4.x
-Aegis provides native game runtime integration with Godot 4.x using both `godot-mcp-runtime` (live process simulation, screenshots, profiling) and `godot-mcp` (deep scene node management and GDScript validation).
+### 1. Desteklenen Editörler & Yetenek Tablosu
 
-_Published to Aegis Living Memory on: 2026-10-22T20:18:18.573Z_
+| Geliştirme Ortamı | MCP Desteği | Skills Desteği | Alt-Ajan (Subagent) | Ayar Dosyası Yolu | Çoklu-Ajan Modu |
+|---|---|---|---|---|---|
+| **Google Antigravity** | ✅ Tam Uyum | ✅ Yerleşik | ✅ Yerleşik | `.gemini/config/mcp_config.json` | **MultiGravity Doğal** |
+| **Cursor AI** | ✅ Tam Uyum | ✅ Destekli | ❌ Harici | `.cursor/mcp.json` | İzole Worktree |
+| **Codeium Windsurf** | ✅ Tam Uyum | ✅ Destekli | ❌ Harici | `.codeium/windsurf/mcp_config.json` | İzole Worktree |
+| **Zed Editor** | ✅ Tam Uyum | ❌ Kural Dışı | ❌ Harici | `.zed/settings.json` | Tekil Ajan Odaklı |
+| **Visual Studio Code** | ✅ Tam Uyum | ❌ Kural Dışı | ❌ Harici | `.vscode/mcp.json` | Tekil Ajan Odaklı |
+
+---
+
+### 2. Otomatik Ayar ve Dizin İzolasyonu
+Birden fazla ajan paralel worktree'lerde (`experimental/alice`, `experimental/bob`) çalışırken, modern IDE'lerin (özellikle VS Code ve Cursor) dosya izleyicileri ve dil sunucuları (LSP) tüm worktree'leri taramaya çalışarak işlemciyi kilitleyebilir.
+
+Aegis `IdeAdapter` katmanı, her editör yapılandırmasına otomatik olarak şu izolasyon kurallarını enjekte eder:
+```json
+{
+  "files.exclude": { "**/experimental/**": true },
+  "search.exclude": { "**/experimental/**": true },
+  "files.watcherExclude": { "**/experimental/**": true }
+}
+```
+Bu sayede ana editör yalnızca ana çalışma alanına odaklanırken, her ajanın kendi worktree'sindeki LSP ve MCP araçları bağımsız çalışır.
+
+---
+
+### 3. Oyun Motoru Uyumluluğu: Godot 4.x Entegrasyonu
+Aegis, yalnızca geleneksel web veya API projelerini değil, **Godot 4.x oyun motorunu** da birinci sınıf bir çalışma zamanı hedefi olarak destekler.
+
+İki tamamlayıcı MCP sunucusu entegre edilmiştir:
+1. **`godot-mcp-runtime` (39 Araç):**
+   - Canlı oyun sürecini arka planda başlatma (`run_project`) ve durdurma (`stop_project`).
+   - Canlı ekran görüntüsü alma (`take_screenshot`) ve UI elemanlarını yakalama (`get_ui_elements`).
+   - Fare/klavye girdi simülasyonu (`simulate_input`) ile oynanış mekaniklerini otomatik test etme.
+   - Profiler ve FPS izleme (`start_profiler`, `get_debug_output`).
+
+2. **`godot-mcp` (157 Araç):**
+   - Derin sahne ağacı yönetimi (`game_get_scene_tree`, `modify_scene_node`, `save_scene`).
+   - GDScript sözdizimi ve çalışma zamanı doğrulama (`validate_script`).
+   - Tema, animasyon ve kaynak (*.tres) yönetimi.
+
+### 🎮 Playtest-Before-PR Kuralı
+Oyun projelerinde çalışan bir ajan (`Issue Solver` veya `QA Hunter`), bir pull request açmadan önce mutlaka oyunu canlı başlatmalı (`run_project`), ekran görüntüsü alarak arayüzü doğrulamalı ve girdileri test etmelidir.
+
+_Published to Aegis Living Memory on: 2026-10-22T21:24:42.421Z_

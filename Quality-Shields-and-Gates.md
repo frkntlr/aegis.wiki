@@ -1,21 +1,54 @@
-# Deterministic Demir Kafes & Quality Shield Protocol
+# Deterministik Demir Kafes & Kalite Kalkanları Protokolü
 
 ## Living Memory (Three Bullets)
-• Demir Kafes constraints: Max 40 lines per function, max 300 lines per source file.
-• Mutation Testing Gate requiring minimum 70% mutant kill score before commit approval.
-• Immutable Oracle detecting test tampering and rejecting vacuous assertion gaming.
+• Demir Kafes Standartları: Fonksiyon başına maksimum 40 satır, dosya başına maksimum 300 satır.
+• Mutasyon Test Kapısı: En az %70 mutant imha puanı şartıyla onaylanan commitler.
+• Değişmez Kâhin (Immutable Oracle) ve Sıfır-Token BoundingBox UI Geometri Denetimi.
 
-## 🛡️ Quality Shields & Pre-Commit Gates
+## 🛡️ Deterministik Demir Kafes & Kalite Kapıları
 
-### 1. Deterministik Demir Kafes (Iron Cage)
-1. **File Length:** Maximum 300 lines per source file.
-2. **Function Length:** Maximum 40 lines per function.
-3. **Surgical Diff:** Full-file rewrites are rejected; unified surgical diffs only.
+Aegis, LLM tabanlı yazılım geliştirmede en büyük tehlike olan kontrolsüz büyüme, kod şişmesi (bloat) ve sahte test başarılarını önlemek için deterministik ve pazarlıksız kalite kapıları uygular.
 
-### 2. Mutation Testing Gate
-Generates mutants (operator swaps, condition inversions). A commit is approved only if unit tests kill >= 70% of mutants.
+### 1. Deterministik Demir Kafes (Iron Cage) Kuralları
+Aegis ekosistemindeki tüm kaynak kodlar Git commit aşamasında otomatik olarak şu 3 kurala göre denetlenir (`aegis cage:check`):
 
-### 3. Zero-Token Telemetry UI Inspection
-`aegis inspect` performs deterministic geometric BoundingBox intersection checks across viewports (Mobile, Tablet, Desktop) without consuming LLM vision tokens.
+1. **Maksimum 300 Satır / Dosya:** Hiçbir kaynak dosya 300 satırı aşamaz. Dosya büyüdüğünde modüler alt parçalara bölünmelidir.
+2. **Maksimum 40 Satır / Fonksiyon:** Hiçbir fonksiyon veya metot 40 satırı aşamaz. Uzayan mantıklar yardımcı (helper) fonksiyonlara ayrılmalıdır.
+3. **Cerrahi Birleşik Farklar (Surgical Diffs):** Tam dosya yeniden yazımları (full rewrite) reddedilir. Ajanlar yalnızca değiştirmek istedikleri satırları cerrahi diff formatında sunmalıdır.
 
-_Published to Aegis Living Memory on: 2026-10-22T20:18:18.575Z_
+```powershell
+npm run aegis -- cage:check packages
+```
+
+---
+
+### 2. Mutasyon Test Kapısı (`MutationGate`)
+Birim testlerin kod kapsamı (coverage) yüksek olsa bile testlerin gerçekten hataları yakalayıp yakalamadığı mutasyon analizi ile test edilir:
+- Kod üzerinde yapay hatalar ("mutantlar") üretilir (örneğin `>` yerine `<`, `true` yerine `false`, `+` yerine `-`).
+- Test paketi çalıştırılır.
+- Bir commit'in onaylanması için testlerin üretilen mutantların **en az %70'ini yakalayıp öldürmesi** zorunludur.
+
+```powershell
+npm run aegis -- mutate packages/core/watchdog/src/pre-execution-estimator.ts
+```
+
+---
+
+### 3. Değişmez Kâhin (`ImmutableOracle`)
+Bazı yapay zekâ modelleri testleri geçebilmek için test dosyalarındaki iddiaları yumuşatabilir ya da `expect(true).toBe(true)` gibi anlamsız (vacuous) iddialar ekleyebilir.
+
+Aegis `ImmutableOracle` motoru:
+- Mevcut test dosyalarındaki yetkisiz değişiklikleri tespit eder ve insan incelemesi talep eder.
+- Hileli ve boş iddiaları statik analizle saptayarak commiti derhal reddeder.
+
+---
+
+### 4. Sıfır-Token UI Telemetri Denetimi (`BoundingBoxInspector`)
+Arayüz geliştirmelerinde (Web veya Godot 4.x) ekran görüntülerini her seferinde LLM'e görsel token olarak göndermek çok pahalı ve yavaştır.
+
+Aegis `aegis inspect` aracı ile:
+- UI elemanlarının koordinatlarını ve BoundingBox boyutlarını çıkarır.
+- Aynı Z-index katmanındaki çakışmaları (overlap) ve ekran taşmalarını (overflow) matematiksel olarak hesaplar.
+- Mobil (375x667), Tablet (768x1024) ve Masaüstü (1920x1080) çözünürlüklerinde **0 LLM tokeni harcayarak** piksel ve yerleşim kusurlarını saptar!
+
+_Published to Aegis Living Memory on: 2026-10-22T21:24:42.423Z_

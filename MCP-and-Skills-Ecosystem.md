@@ -1,23 +1,40 @@
-# Universal MCP & Skills Synchronization Engine
+# Evrensel MCP & Beceri (Skills) Senkronizasyon Motoru
 
 ## Living Memory (Three Bullets)
-• Single-command cross-IDE toolchain synchronization via `aegis ide:sync`.
-• Deterministic MCP Security Manager enforcing allowlists, rate limiting, and blocking destructive calls.
-• Agent role orchestration binding specialized skills (QA Hunter, Issue Solver, UI Specialist, Doc Architect).
+• Tek komutla tüm editörlerde araç ve beceri eşitleme: aegis ide:sync.
+• MCP Güvenlik Yöneticisi: İzin listesi, hız sınırlaması ve yıkıcı komut engelleme.
+• Özel Ajan Rolleri: QA Hunter, Issue Solver, UI Specialist ve Doc Architect.
 
-## 🔌 MCP Servers & Skills Ecosystem
+## 🔌 Evrensel MCP & Beceriler (Skills) Ekosistemi
 
-### 1. Cross-IDE MCP Synchronization
-Executing `aegis ide:sync` discovers active MCP servers in the environment (including `notebooklm-mcp-server` and `godot-mcp`) and synchronizes their definitions across all supported IDE configuration files.
+Model Context Protocol (MCP) ve Ajan Becerileri (Skills), yapay zekâ modellerinin dış dünya ile etkileşim kurmasını sağlayan temel sinir uçlarıdır. Aegis, bu araçların güvenli, kontrollü ve tüm editörlerde senkronize biçimde çalışmasını yönetir.
 
-### 2. MCP Security Manager
-- **Allowlist Enforcement:** Agents can only invoke explicitly approved MCP tools.
-- **Destructive Tool Denial:** System commands that modify unreserved files or branch states are blocked.
-- **Adaptive Rate Limiting:** Prevents API throttling against GitHub and external model providers.
+### 1. Çapraz-Editör Senkronizasyonu (`aegis ide:sync`)
+Geliştirici ortamında `aegis ide:sync` çalıştırıldığında:
+1. Sistemdeki global ve yerel MCP sunucularını (`notebooklm-mcp-server`, `godot-mcp`, `godot-mcp-runtime`, `github` vb.) keşfeder.
+2. Projede tanımlı olan tüm uzman becerileri (`.gemini/config/skills/*`) listeler.
+3. Desteklenen tüm IDE yapılandırmalarına (`.cursor/mcp.json`, `.codeium/windsurf/mcp_config.json`, `.vscode/mcp.json`) tek bir komutla eksiksiz aktarır.
 
-### 3. Agent Specialization Matrix
-- **`alice` (Issue Solver):** Worktree development, test execution, Demir Kafes compliance.
-- **`bob` (QA Hunter / Telemetry):** Zero-token bounding box layout inspection and regression hunting.
-- **`contributor` (Doc Architect):** Living wiki documentation, RFC triage, and GitHub Discussions synchronization.
+---
 
-_Published to Aegis Living Memory on: 2026-10-22T20:18:18.574Z_
+### 2. Deterministik MCP Güvenlik Yöneticisi (`MCPSecurityManager`)
+Otonom ajanların harici araçları rastgele çağırması sisteme veya depoya zarar verebilir. Aegis şu güvenlik katmanlarını zorunlu kılar:
+
+- **İzin Listesi (Allowlist):** Ajanlar yalnızca önceden yetkilendirilmiş araçları çağırabilir. Yetkisiz araç çağrıları engellenir ve uyarılır.
+- **Yıkıcı Komut Engeli:** Dosya sistemini kökten silen (`rm -rf`, formatlama), git geçmişini bozan veya kilitlenmemiş dosyaları değiştirmeye kalkan çağrılar anında reddedilir.
+- **Hız Sınırlaması (Rate Limiting):** GitHub REST/GraphQL ve harici LLM sağlayıcılarına aşırı istek gönderilmesini önlemek amacıyla token-bucket hız sınırlayıcı uygulanır.
+
+---
+
+### 3. Uzmanlaşmış Ajan Rolleri Matrisi
+
+| Ajan Rolü | Birincil Beceriler | Görev Tanımı | Çalışma Alanı |
+|---|---|---|---|
+| **`alice` (Issue Solver)** | `solver`, `godot-runtime`, `ast-skeleton` | Hata çözümü, TDD testleri, Demir Kafes uyumu | `experimental/alice` |
+| **`bob` (QA Hunter)** | `qa`, `telemetry-tester`, `godot-runtime` | Görsel UI denetimi, BoundingBox çakışma tespiti, girdi simülasyonu | `experimental/bob` |
+| **`contributor` (Doc Architect)** | `docs`, `github-live`, `notebooklm` | Yaşayan Wiki bakımı, topluluk RFC değerlendirmesi, karar kayıtları | `experimental/contributor` |
+| **`ui-specialist`** | `ui`, `godot-runtime` | Container/Anchor standartları, tema (*.tres) ve CSS düzenlemeleri | İzole UI Worktree |
+
+Bu rol matrisi sayesinde bir hata çözülürken QA Hunter oyunu veya arayüzü denetler, Doc Architect ise yapılan değişiklikleri yaşayan GitHub Wiki belleğine kaydeder.
+
+_Published to Aegis Living Memory on: 2026-10-22T21:24:42.421Z_
