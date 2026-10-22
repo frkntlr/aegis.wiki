@@ -47,4 +47,4 @@ npm run aegis -- nlm:research "Multi-Worktree Git Locking Protocols" fast
 | `npm run aegis -- nlm:research "<konu>" [fast|deep]` | Otonom araştırma başlatır ve sonucu Wiki'ye aktarır. |
 | `npm run aegis -- nlm:sync` | Proje mimarisini ve yaşayan belleği NotebookLM ile eşitler. |
 
-_Published to Aegis Living Memory on: 2026-10-22T21:52:22.000Z_
+_Published to Aegis Living Memory on: 2026-10-22T22:36:25.195Z_

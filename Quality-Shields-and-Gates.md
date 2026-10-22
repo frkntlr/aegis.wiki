@@ -3,7 +3,7 @@
 ## Living Memory (Three Bullets)
 • Demir Kafes Standartları: Fonksiyon başına maksimum 40 satır, dosya başına maksimum 300 satır.
 • Mutasyon Test Kapısı: En az %70 mutant imha puanı şartıyla onaylanan commitler.
-• Değişmez Kâhin (Immutable Oracle) ve Sıfır-Token BoundingBox UI Geometri Denetimi.
+• Kendi Kendini Onaran Görev Nöbetçisi (OrphanTaskReclaimer) ve Değişmez Kâhin güvenliği.
 
 ## 🛡️ Deterministik Demir Kafes & Kalite Kapıları
 
@@ -51,4 +51,12 @@ Aegis `aegis inspect` aracı ile:
 - Aynı Z-index katmanındaki çakışmaları (overlap) ve ekran taşmalarını (overflow) matematiksel olarak hesaplar.
 - Mobil (375x667), Tablet (768x1024) ve Masaüstü (1920x1080) çözünürlüklerinde **0 LLM tokeni harcayarak** piksel ve yerleşim kusurlarını saptar!
 
-_Published to Aegis Living Memory on: 2026-10-22T21:52:22.000Z_
+---
+
+### 5. Kendi Kendini Onaran Görev Nöbetçisi (`OrphanTaskReclaimer`)
+Ajanların yarıda bıraktığı, oturumun çöktüğü veya dosya kilidi tutulmadan `in_progress` statüsünde asılı kalan "hayalet" görevleri otomatik olarak kurtarır:
+- **Kilit Doğrulaması:** Ajanın hedef dosyalarda aktif `lock:<dosya>` tutup tutmadığını kontrol eder.
+- **Kalp Atışı (Heartbeat) Denetimi:** 10 dakikadan uzun süredir telemetri üretmeyen ajanların görevlerini serbest bırakır.
+- **Otomatik Sıfırlama:** Sahipsiz veya terk edilmiş görevleri `ready` (Todo) statüsüne geri döndürerek diğer ajanların almasını sağlar.
+
+_Published to Aegis Living Memory on: 2026-10-22T22:36:25.195Z_

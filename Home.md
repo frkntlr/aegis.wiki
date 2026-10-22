@@ -50,4 +50,4 @@ Aegis ekosisteminde her ajan alanına göre uzmanlaşmış bir rol üstlenir:
 
 _Aegis Yaşayan Bellek Sistemi Tarafından Doğrudan GitHub Wiki Üzerinde Yönetilmektedir._
 
-_Published to Aegis Living Memory on: 2026-10-22T21:52:21.998Z_
+_Published to Aegis Living Memory on: 2026-10-22T22:36:25.193Z_

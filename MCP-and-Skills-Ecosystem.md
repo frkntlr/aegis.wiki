@@ -36,4 +36,4 @@ Otonom ajanların harici araçları rastgele çağırması sisteme veya depoya z
 
 Bu rol matrisi sayesinde bir hata çözülürken QA Hunter oyunu veya arayüzü denetler, Doc Architect ise yapılan değişiklikleri yaşayan GitHub Wiki belleğine kaydeder.
 
-_Published to Aegis Living Memory on: 2026-10-22T21:52:21.999Z_
+_Published to Aegis Living Memory on: 2026-10-22T22:36:25.194Z_

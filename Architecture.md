@@ -63,4 +63,4 @@ Bir ajan aynı görevde ardışık 3 kez başarısız olursa (örneğin testler 
 - Ajanın görevi `blocked` durumuna çekilir ve dosya kilitleri serbest bırakılır.
 - Ajan başka bir göreve yönlendirilirken hata telemetrisi GitHub Issue üzerine raporlanır.
 
-_Published to Aegis Living Memory on: 2026-10-22T21:52:21.999Z_
+_Published to Aegis Living Memory on: 2026-10-22T22:36:25.194Z_

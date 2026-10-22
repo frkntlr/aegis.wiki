@@ -54,4 +54,4 @@ Aegis, yalnızca geleneksel web veya API projelerini değil, **Godot 4.x oyun mo
 ### 🎮 Playtest-Before-PR Kuralı
 Oyun projelerinde çalışan bir ajan (`Issue Solver` veya `QA Hunter`), bir pull request açmadan önce mutlaka oyunu canlı başlatmalı (`run_project`), ekran görüntüsü alarak arayüzü doğrulamalı ve girdileri test etmelidir.
 
-_Published to Aegis Living Memory on: 2026-10-22T21:52:21.999Z_
+_Published to Aegis Living Memory on: 2026-10-22T22:36:25.194Z_
