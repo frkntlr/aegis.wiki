@@ -60,4 +60,4 @@ Açık kaynak topluluğu GitHub Discussions üzerinden yeni bir özellik veya di
 npm run aegis -- rfc:triage "RFC: Add Zig Language Extractor" "Support .zig files with AST skeleton mapping"
 ```
 
-_Published to Aegis Living Memory on: 2026-10-22T22:36:25.195Z_
+_Published to Aegis Living Memory on: 2026-10-25T18:41:36.693Z_

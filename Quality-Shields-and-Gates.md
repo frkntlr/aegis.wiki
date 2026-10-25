@@ -1,20 +1,23 @@
 # Deterministik Demir Kafes & Kalite Kalkanları Protokolü
 
 ## Living Memory (Three Bullets)
-• Demir Kafes Standartları: Fonksiyon başına maksimum 40 satır, dosya başına maksimum 300 satır.
+• Demir Kafes Standartları: Fonksiyon başına maksimum 40 satır, dosya başına maksimum 300 satır, max 10 karmaşıklık.
 • Mutasyon Test Kapısı: En az %70 mutant imha puanı şartıyla onaylanan commitler.
-• Kendi Kendini Onaran Görev Nöbetçisi (OrphanTaskReclaimer) ve Değişmez Kâhin güvenliği.
+• Kanıt Tabanlı Bug Triyajı (aegis triage), RTK Token Killer ve Değişmez Kâhin Güvencesi.
 
 ## 🛡️ Deterministik Demir Kafes & Kalite Kapıları
 
 Aegis, LLM tabanlı yazılım geliştirmede en büyük tehlike olan kontrolsüz büyüme, kod şişmesi (bloat) ve sahte test başarılarını önlemek için deterministik ve pazarlıksız kalite kapıları uygular.
 
+---
+
 ### 1. Deterministik Demir Kafes (Iron Cage) Kuralları
-Aegis ekosistemindeki tüm kaynak kodlar Git commit aşamasında otomatik olarak şu 3 kurala göre denetlenir (`aegis cage:check`):
+Aegis ekosistemindeki tüm kaynak kodlar Git commit aşamasında otomatik olarak şu kurallara göre denetlenir (`aegis cage:check`):
 
 1. **Maksimum 300 Satır / Dosya:** Hiçbir kaynak dosya 300 satırı aşamaz. Dosya büyüdüğünde modüler alt parçalara bölünmelidir.
 2. **Maksimum 40 Satır / Fonksiyon:** Hiçbir fonksiyon veya metot 40 satırı aşamaz. Uzayan mantıklar yardımcı (helper) fonksiyonlara ayrılmalıdır.
-3. **Cerrahi Birleşik Farklar (Surgical Diffs):** Tam dosya yeniden yazımları (full rewrite) reddedilir. Ajanlar yalnızca değiştirmek istedikleri satırları cerrahi diff formatında sunmalıdır.
+3. **Maksimum 10 Karmaşıklık (Cyclomatic Complexity):** Aşırı iç içe `if/else` veya döngü içeren mantıklar reddedilir.
+4. **Cerrahi Birleşik Farklar (Surgical Diffs):** Tam dosya yeniden yazımları (full rewrite) reddedilir. Ajanlar yalnızca cerrahi unified diff sunmalıdır.
 
 ```powershell
 npm run aegis -- cage:check packages
@@ -24,9 +27,8 @@ npm run aegis -- cage:check packages
 
 ### 2. Mutasyon Test Kapısı (`MutationGate`)
 Birim testlerin kod kapsamı (coverage) yüksek olsa bile testlerin gerçekten hataları yakalayıp yakalamadığı mutasyon analizi ile test edilir:
-- Kod üzerinde yapay hatalar ("mutantlar") üretilir (örneğin `>` yerine `<`, `true` yerine `false`, `+` yerine `-`).
-- Test paketi çalıştırılır.
-- Bir commit'in onaylanması için testlerin üretilen mutantların **en az %70'ini yakalayıp öldürmesi** zorunludur.
+- Kod üzerinde yapay hatalar ("mutantlar") üretilir (`>` yerine `<`, `true` yerine `false`, `+` yerine `-`).
+- Test paketinin üretilen mutantların **en az %70'ini yakalayıp öldürmesi** zorunludur.
 
 ```powershell
 npm run aegis -- mutate packages/core/watchdog/src/pre-execution-estimator.ts
@@ -35,28 +37,28 @@ npm run aegis -- mutate packages/core/watchdog/src/pre-execution-estimator.ts
 ---
 
 ### 3. Değişmez Kâhin (`ImmutableOracle`)
-Bazı yapay zekâ modelleri testleri geçebilmek için test dosyalarındaki iddiaları yumuşatabilir ya da `expect(true).toBe(true)` gibi anlamsız (vacuous) iddialar ekleyebilir.
-
-Aegis `ImmutableOracle` motoru:
-- Mevcut test dosyalarındaki yetkisiz değişiklikleri tespit eder ve insan incelemesi talep eder.
-- Hileli ve boş iddiaları statik analizle saptayarak commiti derhal reddeder.
+Yapay zekâ modellerinin test dosyalarındaki iddiaları yumuşatmasını veya `assert.ok(true)` gibi anlamsız (vacuous) testler eklemesini statik analizle engeller. Şüpheli test değişikliklerinde commit anında reddedilir.
 
 ---
 
-### 4. Sıfır-Token UI Telemetri Denetimi (`BoundingBoxInspector`)
-Arayüz geliştirmelerinde (Web veya Godot 4.x) ekran görüntülerini her seferinde LLM'e görsel token olarak göndermek çok pahalı ve yavaştır.
-
-Aegis `aegis inspect` aracı ile:
-- UI elemanlarının koordinatlarını ve BoundingBox boyutlarını çıkarır.
-- Aynı Z-index katmanındaki çakışmaları (overlap) ve ekran taşmalarını (overflow) matematiksel olarak hesaplar.
-- Mobil (375x667), Tablet (768x1024) ve Masaüstü (1920x1080) çözünürlüklerinde **0 LLM tokeni harcayarak** piksel ve yerleşim kusurlarını saptar!
+### 4. Kanıt Bazlı Hata Triyajı (`aegis triage`)
+Modelin "burada bir bug olabilir" şeklindeki varsayımsal halüsinasyonlarını ortadan kaldırır:
+- Gerçek bir test hatası veya motor çıktısı kanıtı bulunmayan sorunlar için bloklayıcı bug raporu açılmaz.
+- Sıfır sahte alarm garantisi sağlar.
 
 ---
 
-### 5. Kendi Kendini Onaran Görev Nöbetçisi (`OrphanTaskReclaimer`)
-Ajanların yarıda bıraktığı, oturumun çöktüğü veya dosya kilidi tutulmadan `in_progress` statüsünde asılı kalan "hayalet" görevleri otomatik olarak kurtarır:
-- **Kilit Doğrulaması:** Ajanın hedef dosyalarda aktif `lock:<dosya>` tutup tutmadığını kontrol eder.
-- **Kalp Atışı (Heartbeat) Denetimi:** 10 dakikadan uzun süredir telemetri üretmeyen ajanların görevlerini serbest bırakır.
-- **Otomatik Sıfırlama:** Sahipsiz veya terk edilmiş görevleri `ready` (Todo) statüsüne geri döndürerek diğer ajanların almasını sağlar.
+### 5. RTK (Response Token Killer) Log Sıkıştırıcı (`aegis rtk:compress`)
+Test ve terminal çıktılarındaki ANSI kodlarını, gereksiz progress barlarını ve tekrar eden satırları temizleyerek **%90 prompt token tasarrufu** sağlar.
 
-_Published to Aegis Living Memory on: 2026-10-22T22:36:25.195Z_
+---
+
+### 6. Sıfır-Token UI Telemetri Denetimi (`BoundingBoxInspector`)
+Ekran görüntülerini pahalı görsel modellere göndermek yerine, UI eleman koordinatlarından matematiksel çakışma ve taşma denetimi yapar (0 LLM Tokeni).
+
+---
+
+### 7. Kendi Kendini Onaran Görev Nöbetçisi (`OrphanTaskReclaimer`)
+Terk edilmiş veya oturumu çökmüş asılı görevleri kilit ve kalp atışı takibiyle `ready` sütununa geri kazandırır.
+
+_Published to Aegis Living Memory on: 2026-10-25T18:41:36.693Z_
