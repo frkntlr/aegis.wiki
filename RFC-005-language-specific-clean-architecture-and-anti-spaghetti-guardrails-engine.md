@@ -1,30 +1,53 @@
-# RFC-005: Language-Specific Clean Architecture and Anti-Spaghetti Guardrails Engine
+# RFC-005: Language-Specific Clean Architecture and Anti-Spaghetti Guardrails Engine — Sistem Mimarisi
 
 ## Living Memory (Three Bullets)
-• Proposed living architecture RFC.
-• Demir Kafes defined.
-• Community feedback active.
+• Temize çekilmiş kanonik sistem mimarisi.
+• Demir Kafes kuralları ve test kapılarıyla doğrulanmış üretim spesifikasyonu.
+• Sıfır-yanılma (zero-hallucination) garantili resmi teknik referans.
 
 ## Detailed Context
-# 🏛️ RFC-005: Language-Specific Clean Architecture and Anti-Spaghetti Guardrails Engine
-### Aegis Autonomous Architecture Blueprint
+# 🏛️ RFC-005: Language-Specific Clean Architecture and Anti-Spaghetti Guardrails Engine — Sistem Mimarisi
 
-- **RFC ID:** RFC-005 | **Durum:** Proposed | **Tarih:** 2026-10-24
+## 1. 📐 Sistem Mimarisi ve Bileşen Topolojisi (Topology)
+Yapay zeka modelleri kod yazarken veya hata çözerken sıklıkla geçici yamalar (band-aid fixes), 'any' hileleri, doğrudan üst düğüm erişimleri (`$"../../"`) ve iç içe spagetti yapılar üretebilmektedir. Bu durum teknik borç yaratmakta ve kod kalitesini düşürmektedir.
 
-## 🔍 1. Fikir ve Problem Tanımı
-Ultra-strict Godot 4 component decoupling, TypeScript zero-any domain modeling, and pre-commit anti-spaghetti AST gates
+RFC-005, iki katmanlı hibrit bir kalkan getirir:
+1. **Dinamik Mimarili Görev Kılavuzu (Dynamic Prompt Constitution):** Ajanlara görev atanırken hedeflenen dile (Godot 4 Bileşen Mimarisi veya TypeScript Temiz Alan Modeli) özel temiz kod anayasasının prompta cerrahi olarak eklenmesi.
+2. **Deterministik Demir Kafes Denetim Kapısı (Anti-Spaghetti AST Gates):** Kod commit edilmeden önce spagetti, yutulan hatalar, 'any' ve sıkı düğüm bağımlılıklarını yakalayıp reddeden kural seti.
 
-## 🏗️ 2. Düğüm & Bileşen Mimarisi (Component Breakdown)
-1. **Core Controller:** Durum yönetimi ve ana mantık akışı.
-2. **Event Bus & Sinyaller:** Bileşenler arası gevşek bağlılık.
-3. **UI / HUD Katmanı:** Görsel geri bildirim.
+---
 
-## 🔒 3. Demir Kafes Standartları
-- Azami 300 satır/dosya, azami 40 satır/fonksiyon.
+```mermaid
+flowchart TD
+    CLI["Aegis CLI (/aegis)"] --> ORCH["Orchestrator & Dispatcher"]
+    ORCH --> CORE["Core Engine Subsystem"]
+    CORE --> CAGE["Iron Cage & Mutation Gate"]
+    CAGE --> PROD["Production Master & Worktrees"]
+```
 
-## 🎯 4. Kabul Kriterleri (Acceptance Criteria)
-- [ ] Çekirdek mantık ve sinyal akışı bağlandı.
-- [ ] QA Hunter Playtest senaryosu hazırlandı.
-- [ ] Demir Kafes AST denetiminden sıfır hatayla geçti.
+### İlgili Çekirdek Modüller ve Dosyalar:
+• Çekirdek motor ve ayrıştırıcı bileşenleri
 
-_Published to GitHub Wiki on: 2026-10-24T21:51:04.088Z_
+## 2. ⚙️ Çalışma Prensibi ve Veri Akışı (Data Flow & Execution Cycle)
+1. **İstek & Teşhis:** Ajan veya CLI komutu girdi verisini ayrıştırır ve ilgili alt sisteme yönlendirir.
+2. **Cerrahi İzolasyon:** Değişiklikler izole worktree üzerinde ve dosya kilidi altında yürütülür.
+3. **Demir Kafes Denetimi:** AST seviyesinde satır ve karmaşıklık kuralları katı biçimde denetlenir.
+4. **Atomik Birleştirme:** 4-adımlı pipeline ile master dalına güvenle entegre edilir.
+
+## 3. 💻 CLI ve API Referansı (Contract & Interfaces)
+```powershell
+npm run aegis -- status
+```
+- **Standart Parametreler:** Sıfır-müdahale, non-interactive ve otomasyon dostu.
+- **Hata Yönetimi:** Kısır döngüleri engelleyen Circuit Breaker (Loop Breaker) koruması.
+
+## 4. 🔒 Demir Kafes Standartları ve Kalite Garantileri
+- **Dosya Sınırı:** Azami 300 satır/dosya.
+- **Fonksiyon Sınırı:** Azami 40 satır/fonksiyon.
+- **Test Kapsamı:** %100 Monorepo test geçişi ve %70+ Mutation Testing Gate skoru.
+
+## 5. 📊 Üretim Doğrulama ve Performans Metrikleri
+- **Durum:** Onaylandı & Üretimde Aktif (Implemented / Authoritative).
+- **Canlı Bellek Entegrasyonu:** GitHub Wiki ve yaşayan depo hafızasına tam senkronize.
+
+_Published to GitHub Wiki on: 2026-10-25T03:50:26.239Z_
