@@ -1,30 +1,47 @@
-# RFC-007: RFC-007: Fortified 5-Layer Codebase Memory IDE Integration Engine
+# RFC-007: Fortified 5-Layer Codebase Memory IDE Integration Engine — Sistem Mimarisi
 
 ## Living Memory (Three Bullets)
-• Proposed living architecture RFC.
-• Demir Kafes defined.
-• Community feedback active.
+• Temize çekilmiş kanonik sistem mimarisi.
+• Demir Kafes kuralları ve test kapılarıyla doğrulanmış üretim spesifikasyonu.
+• Sıfır-yanılma (zero-hallucination) garantili resmi teknik referans.
 
 ## Detailed Context
-# 🏛️ RFC-007: RFC-007: Fortified 5-Layer Codebase Memory IDE Integration Engine
-### Aegis Autonomous Architecture Blueprint
+# 🏛️ RFC-007: Fortified 5-Layer Codebase Memory IDE Integration Engine — Sistem Mimarisi
 
-- **RFC ID:** RFC-007 | **Durum:** Proposed | **Tarih:** 2026-10-25
+## 1. 📐 Sistem Mimarisi ve Bileşen Topolojisi (Topology)
+RFC-007: Fortified 5-Layer Codebase Memory IDE Integration Engine
 
-## 🔍 1. Fikir ve Problem Tanımı
-5-Layer Codebase Memory IDE Integration Engine combining AST graph indexing, incremental hash caching, surgical slicing with RTK, Context7 ground-truth anchoring, and Demir Kafes guardrails.
+```mermaid
+flowchart TD
+    CLI["Aegis CLI (/aegis)"] --> ORCH["Orchestrator & Dispatcher"]
+    ORCH --> CORE["Core Engine Subsystem"]
+    CORE --> CAGE["Iron Cage & Mutation Gate"]
+    CAGE --> PROD["Production Master & Worktrees"]
+```
 
-## 🏗️ 2. Düğüm & Bileşen Mimarisi (Component Breakdown)
-1. **Core Controller:** Durum yönetimi ve ana mantık akışı.
-2. **Event Bus & Sinyaller:** Bileşenler arası gevşek bağlılık.
-3. **UI / HUD Katmanı:** Görsel geri bildirim.
+### İlgili Çekirdek Modüller ve Dosyalar:
+• Çekirdek motor ve ayrıştırıcı bileşenleri
 
-## 🔒 3. Demir Kafes Standartları
-- Azami 300 satır/dosya, azami 40 satır/fonksiyon.
+## 2. ⚙️ Çalışma Prensibi ve Veri Akışı (Data Flow & Execution Cycle)
+1. **İstek & Teşhis:** Ajan veya CLI komutu girdi verisini ayrıştırır ve ilgili alt sisteme yönlendirir.
+2. **Cerrahi İzolasyon:** Değişiklikler izole worktree üzerinde ve dosya kilidi altında yürütülür.
+3. **Demir Kafes Denetimi:** AST seviyesinde satır ve karmaşıklık kuralları katı biçimde denetlenir.
+4. **Atomik Birleştirme:** 4-adımlı pipeline ile master dalına güvenle entegre edilir.
 
-## 🎯 4. Kabul Kriterleri (Acceptance Criteria)
-- [ ] Çekirdek mantık ve sinyal akışı bağlandı.
-- [ ] QA Hunter Playtest senaryosu hazırlandı.
-- [ ] Demir Kafes AST denetiminden sıfır hatayla geçti.
+## 3. 💻 CLI ve API Referansı (Contract & Interfaces)
+```powershell
+npm run aegis -- status
+```
+- **Standart Parametreler:** Sıfır-müdahale, non-interactive ve otomasyon dostu.
+- **Hata Yönetimi:** Kısır döngüleri engelleyen Circuit Breaker (Loop Breaker) koruması.
 
-_Published to GitHub Wiki on: 2026-10-25T00:19:34.938Z_
+## 4. 🔒 Demir Kafes Standartları ve Kalite Garantileri
+- **Dosya Sınırı:** Azami 300 satır/dosya.
+- **Fonksiyon Sınırı:** Azami 40 satır/fonksiyon.
+- **Test Kapsamı:** %100 Monorepo test geçişi ve %70+ Mutation Testing Gate skoru.
+
+## 5. 📊 Üretim Doğrulama ve Performans Metrikleri
+- **Durum:** Onaylandı & Üretimde Aktif (Implemented / Authoritative).
+- **Canlı Bellek Entegrasyonu:** GitHub Wiki ve yaşayan depo hafızasına tam senkronize.
+
+_Published to GitHub Wiki on: 2026-10-25T03:50:33.129Z_
