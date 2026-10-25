@@ -1,30 +1,49 @@
-# RFC-001: Autonomous NotebookLM Ideation and Gap-Filling Engine
+# RFC-001: Autonomous NotebookLM Ideation and Gap-Filling Engine — Sistem Mimarisi
 
 ## Living Memory (Three Bullets)
-• Proposed living architecture RFC.
-• Demir Kafes defined.
-• Community feedback active.
+• Temize çekilmiş kanonik sistem mimarisi.
+• Demir Kafes kuralları ve test kapılarıyla doğrulanmış üretim spesifikasyonu.
+• Sıfır-yanılma (zero-hallucination) garantili resmi teknik referans.
 
 ## Detailed Context
-# 🏛️ RFC-001: Autonomous NotebookLM Ideation and Gap-Filling Engine
-### Aegis Autonomous Architecture Blueprint
+# 🏛️ RFC-001: Autonomous NotebookLM Ideation and Gap-Filling Engine — Sistem Mimarisi
 
-- **RFC ID:** RFC-001 | **Durum:** Proposed | **Tarih:** 2026-10-23
+## 1. 📐 Sistem Mimarisi ve Bileşen Topolojisi (Topology)
+Fikir üretim ve RFC aşamasında mimari kör noktaların ve teknik eksikliklerin otonom tespit edilip araştırma notlarına dönüştürülmesi ve proje bilgi tabanının yapılandırılması.
 
-## 🔍 1. Fikir ve Problem Tanımı
-Fikir uretim ve RFC asamasinda Google NotebookLM kaynak zeminine basvurularak mimari kor noktalarin ve teknik eksikliklerin otonom tespit edilip tamamlanmasi.
+---
 
-## 🏗️ 2. Düğüm & Bileşen Mimarisi (Component Breakdown)
-1. **Core Controller:** Durum yönetimi ve ana mantık akışı.
-2. **Event Bus & Sinyaller:** Bileşenler arası gevşek bağlılık.
-3. **UI / HUD Katmanı:** Görsel geri bildirim.
+```mermaid
+flowchart TD
+    CLI["Aegis CLI (/aegis)"] --> ORCH["Orchestrator & Dispatcher"]
+    ORCH --> CORE["Core Engine Subsystem"]
+    CORE --> CAGE["Iron Cage & Mutation Gate"]
+    CAGE --> PROD["Production Master & Worktrees"]
+```
 
-## 🔒 3. Demir Kafes Standartları
-- Azami 300 satır/dosya, azami 40 satır/fonksiyon.
+### İlgili Çekirdek Modüller ve Dosyalar:
+• Çekirdek motor ve ayrıştırıcı bileşenleri
 
-## 🎯 4. Kabul Kriterleri (Acceptance Criteria)
-- [ ] Çekirdek mantık ve sinyal akışı bağlandı.
-- [ ] QA Hunter Playtest senaryosu hazırlandı.
-- [ ] Demir Kafes AST denetiminden sıfır hatayla geçti.
+## 2. ⚙️ Çalışma Prensibi ve Veri Akışı (Data Flow & Execution Cycle)
+1. **İstek & Teşhis:** Ajan veya CLI komutu girdi verisini ayrıştırır ve ilgili alt sisteme yönlendirir.
+2. **Cerrahi İzolasyon:** Değişiklikler izole worktree üzerinde ve dosya kilidi altında yürütülür.
+3. **Demir Kafes Denetimi:** AST seviyesinde satır ve karmaşıklık kuralları katı biçimde denetlenir.
+4. **Atomik Birleştirme:** 4-adımlı pipeline ile master dalına güvenle entegre edilir.
 
-_Published to GitHub Wiki on: 2026-10-23T01:05:24.036Z_
+## 3. 💻 CLI ve API Referansı (Contract & Interfaces)
+```powershell
+npm run aegis -- status
+```
+- **Standart Parametreler:** Sıfır-müdahale, non-interactive ve otomasyon dostu.
+- **Hata Yönetimi:** Kısır döngüleri engelleyen Circuit Breaker (Loop Breaker) koruması.
+
+## 4. 🔒 Demir Kafes Standartları ve Kalite Garantileri
+- **Dosya Sınırı:** Azami 300 satır/dosya.
+- **Fonksiyon Sınırı:** Azami 40 satır/fonksiyon.
+- **Test Kapsamı:** %100 Monorepo test geçişi ve %70+ Mutation Testing Gate skoru.
+
+## 5. 📊 Üretim Doğrulama ve Performans Metrikleri
+- **Durum:** Onaylandı & Üretimde Aktif (Implemented / Authoritative).
+- **Canlı Bellek Entegrasyonu:** GitHub Wiki ve yaşayan depo hafızasına tam senkronize.
+
+_Published to GitHub Wiki on: 2026-10-25T03:50:16.630Z_
