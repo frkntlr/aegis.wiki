@@ -25,6 +25,14 @@
 - [[RFC-007|RFC-007-fortified-5-layer-codebase-memory-ide-integration-engine]]
 - [[RFC-008|RFC-008-comprehensive-5-layer-codebase-memory-ide-gap-remediation-engine]]
 - [[RFC-009|RFC-009-deep-logic-defects-remediation-autonomous-execution-hardening-engine]]
+- [[RFC-010|RFC-010-deterministic-context-memory-auto-sync-cold-start-indexing-post-edit-write-through]]
+- [[RFC-012|RFC-012-demir-kafes-autonomous-architectural-decomposition-anti-degradation-engine]]
+- [[RFC-013|RFC-013-autonomous-resilient-branch-reconciliation-multi-strategy-master-merge-engine]]
+- [[RFC-014|RFC-014-socratic-evidence-based-diagnostic-dialogue-engine]]
+- [[RFC-016|RFC-016-symbiotic-substrate-2.0-hardening-and-contract-drift-radar]]
+- [[RFC-021|RFC-021-universal-chromium-browser-bridge-and-interactive-cdp-substrate]]
+- [[RFC-022|RFC-022-ambient-harvester-and-conversational-account-switching]]
+- [[RFC-023|RFC-023-autonomous-knowledge-lifecycle-management-quota-sentinel-source-freshness-radar]]
 
 ---
 
@@ -32,3 +40,5 @@
 - **[[Research-Index]]**
 - [[Diyalog Durum Makinesi|research-interactive-dialogue-engine]]
 - [[Git Worktree Kilitleme|research-multi-worktree-git-locking-protocols]]
+- [[Multi-Agent Konsensüs|research-autonomous-multi-agent-coordination-and-consensus]]
+- [[Turnuva Doğrulaması|research-speculative-multi-agent-execution-and-tournament-verification]]

@@ -1,63 +1,11 @@
-# Aegis Çekirdek Sistem Mimarisi & Çoklu-Çalışma Alanı Koşumu
+# General Arch
 
 ## Living Memory (Three Bullets)
-• Git Worktree fiziksel dizin izolasyonu (solver, qa, docs, ui, contributor) ile sıfır dal kirliliği.
-• 14 Paket Modüler Monorepo Mimarisi ve Çakışmasız Kalıcı Dosya Kilitleri (.aegis/locks.json).
-• 4 Adımlı Atomik Birleştirme Boru Hattı: Yerel TDD -> Rebase -> Merge -> Kardeş Eşitleme.
+• Arch 1
+• Arch 2
+• Arch 3
 
-## 🏛️ Aegis Çekirdek Sistem Mimarisi
+## Detailed Context
+_Direct GitHub Wiki Living Memory._
 
-Aegis, bağımsız LLM ajanlarının tek bir depoda kaos yaratmadan, eş zamanlı ve hatasız çalışmasını sağlamak üzere çok katmanlı deterministik bir mimari uygular.
-
----
-
-### 1. 14-Paket Modüler Monorepo Mimarisi
-Aegis, Turborepo ve npm workspaces altyapısı üzerinde 14 bağımsız pakete ayrılmıştır:
-
-- **`@aegis/core/ast-skeleton`:** 5-Katmanlı hafıza, çok dilli AST iskeletleme (TS, JS, PY, GD, RS, Go, C), sembol indeksi ve canlı dosya izleyici.
-- **`@aegis/core/compound-checker`:** Kaskad hata ve ardışık regresyon önleyici.
-- **`@aegis/core/github-live`:** Canlı GitHub REST/GraphQL istemcisi, Context7 köprüsü, Projects v2, RFC triyajı ve Wiki senkronizasyonu.
-- **`@aegis/core/iron-cage`:** Deterministik Demir Kafes (300 satır/dosya, 40 satır/fonksiyon), temiz mimari ve bug triyaj kapısı.
-- **`@aegis/core/mcp-security`:** Rol tabanlı MCP RBAC ve hız sınırlama katmanı.
-- **`@aegis/core/orchestrator`:** Git worktree yönetimi, çakışmasız kilitler, görev dağıtıcısı ve 4 adımlı atomik merge pipeline.
-- **`@aegis/core/trust-verifier`:** Immutable Oracle (test tahrif koruması) ve test güvenilirlik denetçisi.
-- **`@aegis/core/watchdog`:** 3-fazlı adaptif timeout, devre kesici (Circuit Breaker) ve RTK Token Killer.
-- **`@aegis/plugins/godot-bridge`:** Godot 4.x köprüsü, ClassDB Oracle, RPC (:4242), doctool ve playtesting.
-- **`@aegis/plugins/telemetry-tester`:** Sıfır-token BoundingBox UI layout inspector ve mutasyon testi kapısı.
-- **`@aegis/dialogue-engine`:** 3-fazlı etkileşimli teşhis ve reçete motoru.
-- **`@aegis/web-dashboard`:** SSE destekli gerçek zamanlı komuta merkezi web paneli (`localhost:3000`).
-- **`@aegis/shared`:** Paketler arası paylaşılan TypeScript tipleri ve IDE sözleşmeleri.
-- **`@aegis/cli`:** `aegis` komut satırı arayüzü ve yerel stdio MCP sunucusu (`aegis mcp`).
-
----
-
-### 2. Fiziksel Worktree İzolasyonu
-Ajanlar ana depo kök dizinine doğrudan dokunamaz. Her ajan için izole Git worktree dizinleri açılır:
-- **`experimental/solver`:** `aegis/solver` dalında kod geliştirme ve hata onarımı.
-- **`experimental/qa`:** `aegis/qa` dalında test, arayüz denetimi ve telemetri doğrulama.
-- **`experimental/docs`:** `aegis/docs` dalında mimari dokümantasyon ve Wiki yönetimi.
-- **`experimental/ui`:** `aegis/ui` dalında görsel bileşenler ve temalar.
-- **`experimental/contributor`:** Dış katkıcılar için güvenli sandbox.
-
----
-
-### 3. Çatışmasız Kalıcı Dosya Kilitleri (`.aegis/locks.json`)
-Ajanlar bir görevi üstlenirken hedeflenen dosyaları `lock:<dosya-yolu>` ile kilitler.
-- Bir dosya kilitliyken diğer ajanlar o dosyaya dokunamaz ve kesişen görevleri atlar.
-- Merge çakışmaları oluşmadan önce engellenir.
-
----
-
-### 4. 4 Adımlı Atomik Birleştirme Boru Hattı
-Ajanın tamamladığı iş ana dala entegre edilirken 4 sıkı adım uygulanır:
-1. **Yerel Doğrulama:** Demir Kafes, birim testler ve mutasyon testi (%70 barajı) denetlenir.
-2. **Upstream Rebase:** `git rebase master` ile güncel commitler çekilir.
-3. **Atomik Merge:** Dal ana dala entegre edilir; dosya kilitleri serbest bırakılır.
-4. **Kardeş Eşitleme (Sibling Sync):** Diğer aktif worktree'ler yeni master durumuyla eşitlenir.
-
----
-
-### 5. Tıkanma Önleyici Devre Kesici (Loop Breaker)
-Bir ajan aynı hatayı ardışık 3 kez tekrarlarsa döngü kırıcı devreye girer; görev `blocked` yapılır, kilitler açılır ve hata GitHub Issue'ya raporlanır.
-
-_Published to Aegis Living Memory on: 2026-10-25T18:41:36.690Z_
+_Published to GitHub Wiki on: 2026-10-27T06:25:40.536Z_
