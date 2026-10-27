@@ -1,2 +1,4 @@
 ---
-_🛡️ Aegis Autonomous Vibe Coding Engine — [Ana Depo](https://github.com/frkntlr/aegis) | [GitHub Projects v2](https://github.com/users/frkntlr/projects/4) | [Discussions (RFC)](https://github.com/frkntlr/aegis/discussions)_
+**Aegis Autonomous Vibe Coding & Codebase Memory Engine** • Living Architecture Specification
+• 100% Deterministik Demir Kafes Standartları & Sokratik Teşhis Mimarisi
+• Resmî GitHub Deposu: [frkntlr/aegis](https://github.com/frkntlr/aegis) • Lisans: MIT
