@@ -1,0 +1,65 @@
+# Godot 4.x Oyun Motoru Köprüsü & ClassDB Oracle
+
+## Living Memory (Three Bullets)
+• ClassDB Oracle ile Godot 4 yerleşik sınıfları, metodları ve sinyalleri için sıfır-halüsinasyon doğrulaması.
+• Çift Yönlü JSON-RPC Sunucusu (Port 4242) ve Sıfır-Token BoundingBox UI Düzen Denetimi.
+• Multimodal Kalite Kapısı (aegis verify:task), Headless Playtesting ve GDScript Statik Doğrulama.
+
+## 🎮 Godot 4.x Oyun Motoru Köprüsü (`@aegis/godot-bridge`)
+
+Aegis, modern oyun geliştirme projelerinde yapay zekâ modellerinin yaşadığı sözdizimi karışıklıklarını ve halüsinasyonları önlemek için Godot 4.x motorunu derinlemesine destekler.
+
+---
+
+### 1. ClassDB Oracle (`aegis godot query <Class>`)
+Yapay zekâ modelleri sıklıkla Godot 3 ile Godot 4 API'lerini karıştırır veya var olmayan sinyal/metot isimleri uydurur.
+- **Çevrimdışı ve Canlı Veritabanı:** Godot 4 motorunun tüm yerleşik sınıfları (`Node`, `Control`, `CharacterBody2D`, `Tween`, `Camera3D` vb.) metod ve sinyal imzalarıyla önbelleklenmiştir.
+- **Sözdizimi Koruması:** Ajan kod yazarken veya GDScript doğrulanırken ClassDB Oracle referans alınır; geçersiz çağrılar anında yakalanır.
+
+---
+
+### 2. Çift Yönlü JSON-RPC Köprüsü (Port 4242)
+Aegis, çalışan Godot editörü ve oyun örneği ile canlı TCP/JSON-RPC üzerinden haberleşir:
+- Sahne ağacı telemetrisini ve runtime durumunu anlık çeker.
+- Hata durumunda motor loglarını ve yığın izlerini yakalayarak Sokratik hata ayıklama motoruna aktarır.
+
+---
+
+### 3. Sıfır-Token BoundingBox UI Inspector (`aegis godot inspect`)
+Arayüz elemanlarının (`Control`, `Container`, `Label`, `Button`) yerleşimlerini kontrol etmek için pahalı görsel modeller yerine matematiksel sınır kutusu analizi yapılır:
+- UI bileşenlerinin çakışması (overlapping) ve görünüm alanı taşmaları (viewport overflow) 0 LLM token maliyetiyle tespit edilir.
+- Çoklu en-boy oranları (16:9, 18:9, 21:9) `aegis.config.json` standartlarına göre otomatik test edilir.
+
+---
+
+### 4. Multimodal Kalite Kapısı & Playtest-Before-PR (`aegis verify:task`)
+Pull Request açılmadan önce `Playtest-Before-PR` standardını uygular:
+- Hedef sahneyi headless modda başlatır.
+- Sanal girdi senaryolarını (klavye, fare tıklaması) koşturur.
+- Runtime çökmelerini (crash) ve GDScript çalışma zamanı hatalarını raporlar.
+- Hem Demir Kafes AST sınırlarını hem de headless playtesti tek komutta doğrular (`aegis verify:task`).
+
+---
+
+### 5. GDScript Statik Doğrulama & DocTool Senkronizasyonu
+- **`aegis godot validate <dosya>`:** Tip güvenliği, sinyal tanımları, isimlendirme kuralları ve Demir Kafes GDScript sınırlarını denetler.
+- **`aegis godot doctool`:** Godot yerleşik dokümantasyonunu motorla senkronize eder.
+- **`aegis godot init`:** Projeye `addons/aegis_bridge/` köprü eklentisini kurar ve `project.godot` yapılandırmasını tamamlar.
+
+---
+
+### 💻 Godot Köprüsü CLI Komutları
+
+| Komut | Açıklama |
+|---|---|
+| `aegis godot init` | Godot projesine Aegis Bridge eklentisini kurar. |
+| `aegis godot status` | Godot editörü ve RPC bağlantı durumunu kontrol eder. |
+| `aegis godot query <Sınıf>` | ClassDB Oracle üzerinden sınıf API'sini sorgular. |
+| `aegis godot validate <dosya>` | GDScript dosyasını statik olarak doğrular. |
+| `aegis godot inspect` | Sahne ağacını ve UI kontrol düğümlerini sıfır-token ile denetler. |
+| `aegis godot run <sahne>` | Belirtilen sahneyi Godot motorunda çalıştırır. |
+| `aegis godot doctool` | Godot motor dokümantasyonunu senkronize eder. |
+| `aegis godot playtest <sahne>` | Sahneyi headless modda başlatıp otomatik test senaryolarını koşturur. |
+| `aegis verify:task [dosya]` | Demir Kafes AST ve Headless Playtesti bir arada doğrular. |
+
+_Published to Aegis Living Memory on: 2026-10-27T22:07:26.554Z_
