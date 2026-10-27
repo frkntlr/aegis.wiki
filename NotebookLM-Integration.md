@@ -1,31 +1,13 @@
 # Google NotebookLM Derin Araştırma & Yaşayan Zemin Gerçeği
 
 ## Living Memory (Three Bullets)
-• Doğrulanmış zemin kaynakları ([cite: x, y]) ile halüsinasyonsuz mimari sentez ve 3 katmanlı Unified Knowledge Oracle.
-• Sıfır-Tıklama Ortam Hasatçısı (CDP port 9222-9229, Chromium DPAPI & Firefox SQLite) ve Konuşma Odaklı Hesap Değiştirme (aegis nlm:switch).
-• Tri-State Etkileşimli Yetkilendirme Protokolü (ask_question modalı) ile sıfır sessiz düşüş ve geliştirici rızası.
+• Doğrulanmış zemin kaynakları ([cite: x, y]) ile halüsinasyonsuz mimari sentez ve 3 katmanlı zemin bilgisi.
+• Otonom Bilgi Yönetimi (AKG): 50-kaynak Quota Sentinel, MFCS budama ve Mezar Taşı Mahzeni (nlm:prune, nlm:restore).
+• Sıfır-Tıklama Ortam Hasatçısı (CDP portları, DPAPI kasaları), Hesap Değiştirme (nlm:switch) ve Tri-State Protokolü.
 
 ## 🔬 Google NotebookLM Entegrasyonu & Zemin Gerçeği
 
-Aegis, karmaşık mimari kararlar ve kütüphane seçimlerinde LLM'lerin ezbere ve sıklıkla yanıltıcı cevaplar vermesini engellemek için **Google NotebookLM**'i birincil araştırma motoru olarak kullanır.
-
-```
-┌────────────────────────────────────────────────────────┐
-│ Unified Knowledge Oracle                               │
-├────────────────────────────────────────────────────────┤
-│ Tier 1: Google NotebookLM (Zemin Gerçeği & Alıntılar)  │
-│    ▲                                                   │
-│    ├── Sıfır-Tıklama Ortam Hasatçısı (CDP & DPAPI Vault)│
-│    ├── aegis nlm:switch (Konuşma Odaklı Hesap Değişimi) │
-│    └── Tri-State Interactive Auth (ask_question Modalı)│
-├────────────────────────────────────────────────────────┤
-│ Tier 2: Context7 Ground Truth Library Documentation    │
-├────────────────────────────────────────────────────────┤
-│ Tier 3: Local AST Codebase Memory (Offline Fallback)   │
-└────────────────────────────────────────────────────────┘
-```
-
----
+Aegis, karmaşık mimari kararlar ve kütüphane seçimlerinde LLM'lerin ezbere ve sıklıkla yanıltıcı cevaplar vermesini engellemek için **Google NotebookLM**'i birincil zemin gerçeği araştırma motoru olarak kullanır.
 
 ### 1. Zemin Gerçeği ve Kaynak Alıntıları (`[cite: x, y]`)
 Geleneksel LLM yanıtları kaynak belirtmezken, NotebookLM modelin ürettiği her mimari tespiti gerçek belgelere ve web kaynaklarına bağlar (`[cite: 1, 3, 12]`).
@@ -34,27 +16,33 @@ Geleneksel LLM yanıtları kaynak belirtmezken, NotebookLM modelin ürettiği he
 
 ---
 
-### 2. Sıfır-Tıklama Ortam Oturum Hasatçısı (Ambient Harvester)
-Geliştiricinin sürekli manuel çerez yapıştırmasını engellemek için 3 kademeli otonom oturum keşfi çalışır:
-1. **CDP Debug Port Taraması (9222 - 9229):** Açık olan Chromium tarayıcılarındaki Google sekmelerini <100ms içinde tespit eder.
-2. **Chromium DPAPI Çerez Kasası:** Chrome, Edge, Brave, Opera ve Vivaldi profil veritabanlarını Windows DPAPI / Master Key ile çözerek oturum jetonlarını ayıklar.
-3. **Firefox SQLite Kasası:** Firefox profil dizinindeki `cookies.sqlite` dosyasından Google çerezlerini toplar.
+### 2. Otonom Bilgi Yönetimi (AKG) & Mezar Taşı Mahzeni (RFC-023)
+NotebookLM projelerinde 50 kaynak sınırını yönetmek için otonom bilgi döngüsü uygulanır:
+- **50-Kaynak Quota Sentinel:** Kaynak sayısı 45'i aştığında sistem otomatik uyarır; 50 tavanında yeni kaynak eklenmesini durdurur.
+- **Source Freshness Radar:** 30 günden eski veya projenin güncel mimarisiyle ilgisizleşen bayat kaynakları tespit eder.
+- **MFCS (Multi-Factor Content Scoring) Budama:** Alıntı sıklığı, tazelik ve konu alaka puanına göre en zayıf kaynakları belirler (`aegis nlm:prune`).
+- **Yerel Mezar Taşı Mahzeni (Tombstone Vault):** Budanan kaynaklar silinmeden önce `.aegis/tombstones/` altında meta verileriyle arşivlenir; istendiğinde `aegis nlm:restore <id>` ile anında geri yüklenir.
 
 ---
 
-### 3. Konuşma Odaklı Hesap Değiştirme (`aegis nlm:switch`)
-Kullanıcı sohbette hesap değiştirmek istediğini belirttiğinde:
-- Mevcut oturum `.notebooklm-mcp/auth.backup-<timestamp>.json` içine güvenle yedeklenir.
-- Sistem sıfır-tıklama ortam tarayıcılarıyla diğer hesapları arar veya `--browser` ile yeni oturum akışını başlatır.
+### 3. Sıfır-Tıklama Ortam Hasatçısı & Hesap Değiştirme (RFC-021, RFC-022)
+- **Sıfır-Tıklama Keşif (Zero-Click Ambient Discovery):** Çalışan Chrome, Edge veya Brave tarayıcılarının CDP hata ayıklama portlarını (9222-9229) ve işletim sistemi şifreli çerez kasalarını (DPAPI) arka planda otomatik tarayarak oturumu kendiliğinden çözer.
+- **Konuşma Odaklı Hesap Değiştirme (`aegis nlm:switch`):** Geliştirici "başka hesaba geç" dediğinde mevcut oturum `.notebooklm-mcp/auth.backup-<ts>.json` içerisine yedeklenir ve yeni oturum açılır.
+- **Tri-State Etkileşimli Yetkilendirme:** Oturum süresi dolduğunda motor asla sessizce çevrimdışı moda düşmez; Antigravity modalı açarak geliştiriciye seçenek sunar (Yenile, Çevrimdışı Devam Et, İptal Et).
 
 ---
 
-### 4. Tri-State Etkileşimli Yetkilendirme Protokolü
-Oturum düştüğünde veya bağlantı koptuğunda motor **asla sessizce offline moda düşmez**:
-- Antigravity IDE `ask_question` interaktif modalı devreye girer:
-  1. `"(Recommended) NotebookLM'e tekrar giriş yap / oturumu yenile"` -> Oturum yenilenir ve işlem devam eder.
-  2. `"NotebookLM olmadan (Yerel AST ve Context7 ile) devam et"` -> Yerel zemin gerçeği ile devam edilir.
-  3. `"Görevi iptal et"` -> Güvenli biçimde kilitler açılarak durdurulur.
+### 4. Otonom Araştırma Motoru (`aegis nlm:research`)
+Bir geliştirici veya ajan yeni bir mimari tasarım araştırması başlattığında:
+
+```powershell
+aegis nlm:research "Multi-Worktree Git Locking Protocols" --deep
+```
+
+1. **Konu Taraması:** NotebookLM seçilen konuda derin web ve kaynak araştırması başlatır.
+2. **Mimari Sentez:** Temel tasarım kalıpları, performans ödünleşimleri (trade-offs) ve alıntılar sentezlenir.
+3. **Kriter Çıkarımı:** Ajanların takip edeceği 3 somut kabul kriteri üretilir.
+4. **Otomatik Wiki Yayını:** Üretilen araştırma raporu doğrudan GitHub Wiki'de `research-<topic>` başlığıyla bir yaşayan bellek sayfası olarak kaydedilir ve pushlanır!
 
 ---
 
@@ -62,11 +50,13 @@ Oturum düştüğünde veya bağlantı koptuğunda motor **asla sessizce offline
 
 | Komut | Açıklama |
 |---|---|
-| `npm run aegis -- nlm:query "<soru>"` | Doğrulanmış zemin alıntılarıyla NotebookLM'e soru sorar. |
-| `npm run aegis -- nlm:research "<konu>" [fast|deep]` | Otonom araştırma başlatır ve sonucu Wiki'ye aktarır. |
-| `npm run aegis -- nlm:auth [args]` | Oturumu denetler, tarayıcı veya token modunda yeniler. |
-| `npm run aegis -- nlm:switch` | Aktif Google hesabını yedekleyip sıfır-tıklama veya tarayıcı ile değiştirir. |
-| `npm run aegis -- nlm:sync` | Proje mimarisini ve yaşayan belleği NotebookLM ile eşitler. |
+| `aegis nlm:query "<soru>"` | Doğrulanmış zemin alıntılarıyla NotebookLM'e soru sorar. |
+| `aegis nlm:research "<konu>" [--deep]` | Otonom araştırma başlatır ve sonucu Wiki'ye aktarır. |
+| `aegis nlm:prune [--dry-run]` | Otonom MFCS puanlamasıyla bayat kaynakları budar ve mahzene arşivler. |
+| `aegis nlm:restore <id>` | Arşivlenmiş bir kaynağı mezar taşı mahzeninden geri yükler. |
+| `aegis nlm:sources` | Aktif kaynakları, tazelik durumlarını ve alıntı sayılarını listeler. |
+| `aegis nlm:auth [--browser|--paste]` | NotebookLM oturumunu denetler ve kimlik doğrulaması yapar. |
+| `aegis nlm:switch [tarayıcı]` | Hesabı güvenle yedekleyip sıfır tıklamayla değiştirir. |
+| `aegis nlm:sync` | Proje mimarisini ve yaşayan belleği NotebookLM ile eşitler. |
 
----
-_Published to Aegis Living Memory on: 2026-10-27T03:55:00.000Z_
+_Published to Aegis Living Memory on: 2026-10-27T22:07:26.556Z_

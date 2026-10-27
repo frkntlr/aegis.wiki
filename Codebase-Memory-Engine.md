@@ -19,21 +19,19 @@ Aegis, LLM modellerinin büyük kod depolarında yaşadığı en büyük handika
 ├─────────────────────────────────────────────────────────────────┤
 │ Layer 2: Relational Call-Graph, Signals & Scene Topology        │
 ├─────────────────────────────────────────────────────────────────┤
-│ Layer 1: Polyglot AST Skeletons & Bounded Transitive Closure    │
+│ Layer 1: Polyglot AST Skeletons & Symbiotic Substrate 2.0       │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-### 1. Katman 1: Çok Dilli AST İskeletleme & Bounded Transitive Type Closure
+### 1. Katman 1: Çok Dilli AST İskeletleme & Symbiotic Substrate 2.0
 Ham kod dosyalarındaki fonksiyon gövdelerini atar; yalnızca tip, arayüz, sınıf, metot imzaları ve JSDoc açıklamalarını korur.
 - **Desteklenen Diller:** TypeScript, JavaScript, GDScript, Python, Rust, C/C++, Go ve Godot `.tscn` sahneleri.
-- **Symbiotic Substrate 2.0 (Transitive Type Closure):**
-  - **1. Derece Somut Tipler:** Fonksiyonun parametre ve dönüş tiplerinin somut bildirimleri açılır.
-  - **Nominal Opaque Stubbing:** 2. ve 3. derece geçişli tipler tek satırlık markalı stübler (`export type T = { readonly __opaque: 'T' }`) olarak katlanır.
-  - **Barrel Re-Export Çözümleme:** `export { X } from ...` ve `export * from ...` yapıları taranarak gerçek deklarasyon bulunur.
-  - **Global Type Shield:** `Buffer`, `URL`, `ReadableStream`, `Headers`, `AbortSignal` gibi standart runtime tipleri stüblenmeye karşı korunur.
-  - **50 Satır Devre Kesici:** Tip deklarasyonları 50 satırı aştığında token frenine basılarak bağlam korunur.
+- **Symbiotic Substrate 2.0:** TransitiveTypeClosure ile 1. derece somut imzalar korunurken 2.+ derece geçişli tipler tek satırlık markalı nominal stübler (`__opaque`) olarak katlanır.
+- **Barrel Re-export & Global Type Shield:** Barrel re-export zincirleri çözülür; yerleşik global tipler (`Buffer`, `URL`, `AbortSignal`) korunur.
+- **50 Satırlık Devre Kesici:** Tip patlaması riski taşıyan monolitik tanımlar 50 satırda sınırlandırılarak bağlam taşması fiziksel olarak engellenir.
+- **Token Verimi:** %67 - %95 oranında token tasarrufu sağlar; prompt cache dostudur.
 
 ---
 
@@ -45,31 +43,41 @@ Statik kod yapısını canlı bir ilişki grafına dönüştürür (`aegis trace
 
 ---
 
-### 3. Katman 3: Context7 Canlı Kütüphane Dokümantasyonu & Contract Drift Radar
+### 3. Katman 3: Context7 & Sözleşme Kayması Radarı (`aegis deps:drift`)
 Yapay zekâ modellerinin kütüphane API'lerini ezbere uydurmasını engellemek için Context7 zemin doğrulaması ve Contract Drift Radar uygulanır:
-- **Resmi Güncel Belgeler:** Godot, React, TypeScript, Fastify vb. kütüphanelerin resmi zemin gerçeği hafızaya bağlanır.
-- **Contract Drift Radar (`aegis deps:drift`):**
-  - Bağımlılık kilit dosyalarındaki versiyon kaymalarını kod yazılmadan önce proaktif olarak denetler.
-  - `CrlfNormalizerStream` ile Windows ve Linux ortamlarında satır sonu bayt farklarını (`\r\n` vs `\n`) normalize ederek sahte drift alarmlarını sıfırlar.
-  - Kaldırılan metotlar, parametre sayısı ve dönüş tipi değişiklikleri önceden tespit edilerek ajan uyarılır ya da iş bloke edilir.
-- **Multi-Language Metadata Manager (`metadata.lock`):**
-  - `npm`, `godot` ve `nuget` ekosistemleri izole delta önbellekleriyle bağımsız takip edilir.
+- **Resmi Zemin Belgeleri:** Godot, React, TypeScript, Fastify, Turbo kütüphanelerinin resmi güncel belgeleri hafızaya bağlanır.
+- **Contract Drift Radar:** `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `project.godot` dosyalarını $O(1)$ akış tamponu ve `CrlfNormalizerStream` ile satır sonu (`\r\n` vs `\n`) farklarından bağımsız deterministik SHA-256 ile tarar.
+- **metadata.lock:** Bağımlılık ekosistemlerinde sürüm veya sözleşme kayması yaşandığında proaktif uyarı üretir ve hafıza önbelleğini izole biçimde geçersiz kılar.
 
 ---
 
 ### 4. Katman 4: Deterministik Demir Kafes & Diff Bütçeleme
 Ajan bir dosyayı değiştirmeden önce, hafıza motoru dosyanın kalan satır bütçesini ve fonksiyon limitlerini hesaplar:
-- Dosya için maksimum 300 satır kotası.
+- Dosya için maksimum 300 satır kotası (kalan satır hakkı).
 - Fonksiyon için maksimum 40 satır kotası.
-- Cerrahi Unified Diff bütçesi aşılacaksa işlem Git kancasında engellenir.
+- Cerrahi diff bütçesini aşacak öneriler henüz prompt aşamasındayken budanır.
 
 ---
 
-### 5. Katman 5: Bellek İçi LRU Önbellek & Artımlı Dosya İzleyici
-`aegis memory:watch` komutu arka planda çalışarak dosya sistemindeki değişiklikleri yakalar:
-- Dosya kaydedildiği an hash kontrolü yapılır.
-- Sadece değişen sembollerin AST grafı artımlı (incremental) olarak yenilenir.
-- 0-token maliyetle güncel kalır.
+### 5. Katman 5: Bellek İçi LRU Önbellek, Canlı İzleyici & Kapsamlı Soğuk Başlangıç
+`aegis memory:watch` ve `aegis memory:cold-start` motorları:
+- **İzole Worktree İndeksleme:** Worktree dizinlerini (`experimental/*`) izole ederek gereksiz AST taramalarını eler (RFC-026).
+- **Kapsamlı Soğuk Başlangıç (`memory:cold-start`):** Depo ilk açıldığında hedef dizinleri paralel ayrıştırıp hafızayı sıfır gecikmeyle hazırlar.
+- **Artımlı İzleyici Daemon:** Yalnızca değişen dosyaları yeniden ayrıştırarak LRU önbelleğini 1-5 milisaniyede günceller.
 
 ---
-_Published to Aegis Living Memory on: 2026-10-27T03:55:00.000Z_
+
+### 💻 Hafıza CLI Komutları
+
+| Komut | Açıklama |
+|---|---|
+| `aegis memory:query <sym> [wt]` | Sembolün AST dilimini, çağıranlarını, etki alanını ve kota durumunu sorgular. |
+| `aegis memory:stats [worktree]` | Kod tabanı hafıza boyutunu, sembol sayısını ve token tasarrufunu raporlar. |
+| `aegis memory:refresh [dir]` | Hafıza önbelleğini belirtilen dizinden artımlı olarak yeniler. |
+| `aegis memory:watch [dir]` | Dosya sistemini izleyerek hafızayı gerçek zamanlı günceller. |
+| `aegis memory:cold-start [dir]` | Hedef dizini baştan sona tam indeksleyip soğuk başlangıç önbelleği hazırlar. |
+| `aegis memory:prune` | Silinmiş dosyalara ait eski hafıza kayıtlarını temizler. |
+| `aegis memory:verify` | Hafıza önbelleğinin diskteki dosyalarla tutarlılığını doğrular. |
+| `aegis deps:drift` | Sözleşme Kayması Radarı ile lockfile bütünlüğü ve API sözleşmelerini denetler. |
+
+_Published to Aegis Living Memory on: 2026-10-27T22:07:26.554Z_
