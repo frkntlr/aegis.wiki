@@ -47,4 +47,4 @@ Ajanlar veya geliştiriciler herhangi bir teknik konuda NotebookLM zemin araşt�
 aegis nlm:research "Zero-Copy AST Memory Buffers" --deep
 ```
 
-_Published to Aegis Living Memory on: 2026-10-27T22:07:26.557Z_
+_Published to Aegis Living Memory on: 2026-10-28T01:46:34.856Z_
