@@ -3,11 +3,11 @@
 ## Living Memory (Three Bullets)
 • Eklenti Ekosistemi: Çekirdek motor ile araçların ayrıştırılması, bağımsız depolama ve JIT bildirimsel MCP araç keşfi.
 • Dinamik Yükleyici & Güvenlik: Dual-path ESM/CJS çözünürlüğü, Duck-typing sözleşme doğrulaması, debounced (300ms) RCU hot-reload ve 10s Circuit Breaker zaman aşımı koruması.
-• Kapsanan Kararlar: RFC-036 (Ayrık Eklenti Mimarisi), RFC-037 (JIT Aktivasyonu), RFC-038 (Dinamik Harici Yükleyici & Kalite Kapıları) ve RFC-039 (Paket Yöneticisi, Poliglot Stdio MCP Köprüsü, Yetenek Kataloğu & Olay Veriyolu).
+• Kapsanan Kararlar: RFC-036 (Ayrık Eklenti Mimarisi), RFC-037 (JIT Aktivasyonu), RFC-038 (Dinamik Harici Yükleyici), RFC-039 (Paket Yöneticisi & Olay Veriyolu) ve RFC-040 (Dinamik MCP listChanged Protokolü, Subprocess Dayanıklılığı & Çoklu Worktree Mutex'i).
 
 ## 🧩 Mimari Spesifikasyon: Eklenti Ekosistemi & Dinamik Yükleyici
 
-Aegis, monolitik bir araç yığını yerine, her projenin sadece ihtiyaç duyduğu araç ve kalite kapılarını sıfır gereksiz token maliyetiyle yükleyen, dinamik ve harici bir eklenti ekosistemine sahiptir. Bu spesifikasyon; RFC-036, RFC-037, RFC-038 ve RFC-039 kararlarının kanonik sentezidir.
+Aegis, monolitik bir araç yığını yerine, her projenin sadece ihtiyaç duyduğu araç ve kalite kapılarını sıfır gereksiz token maliyetiyle yükleyen, dinamik ve harici bir eklenti ekosistemine sahiptir. Bu spesifikasyon; RFC-036, RFC-037, RFC-038, RFC-039 ve RFC-040 kararlarının kanonik sentezidir.
 
 ```mermaid
 flowchart TD
@@ -112,3 +112,12 @@ flowchart TD
 - **Evrensel Stdio/Subprocess MCP Köprüsü (`SubprocessMcpPluginAdapter`):** Python, Rust, Go veya C#'ta yazılmış harici Model Context Protocol sunucuları, `.aegis/config.json` içine `{ "id": "my-tool", "type": "stdio-mcp", "command": "python", "args": ["server.py"] }` şeklinde deklare edilerek doğrudan çalıştırılır; `tools/list` ve `tools/call` JSON-RPC köprüsüyle yerel Aegis eklentisi gibi sisteme bağlanır.
 - **Otonom AI Yetenek Kataloğu (`CapabilityCatalog` & `aegis_discover_plugins`):** Proje dosya işaretçilerini (`project.godot`, `requirements.txt`, `prisma/schema.prisma` vb.) eşleştirerek yapay zekanın sadece ihtiyaç duyduğu eklentileri çalışma anında (JIT) keşfetmesini ve token tüketimini minimumda tutmasını sağlar.
 - **Eklentiler Arası Olay Veriyolu (`AegisEventBus`) & Konfigürasyon Şeması:** Eklentilerin birbirleriyle ve çekirdekle haberleşmesi için tip-güvenli pub/sub ve wildcard `*` olay dağıtımı (`onEvent?(event: AegisEvent)`) ve eklentiye özel `configSchema` sözleşmesi (`pluginsConfig` tabanlı).
+
+---
+
+### 7. Otonom Eklenti Sağlamlaştırma Substratı (RFC-040)
+- **Dinamik MCP Araç Protokolü (`listChanged`) & JIT Eyleme Geçirme:** MCP `initialize` el sıkışmasında `capabilities: { tools: { listChanged: true } }` ilan edilir. Eklenti eklendiğinde, kaldırıldığında veya yetenek çözüldüğünde `notifications/tools/list_changed` JSON-RPC yayımı yapılarak Antigravity'nin yeni araçları canlı olarak tanıması sağlanır. `aegis_install_plugin` yetkili MCP aracı ile otonom ajanlar kabuk kısıtlamasına takılmadan JIT kurulum ve aktivasyon gerçekleştirebilir.
+- **Subprocess MCP Dayanıklılık Kalkanı (`SubprocessTerminatedError`):** Harici alt süreçler (Python, Rust, Go) için 25 satırlık dairesel stderr tamponu tutulur; süreç beklenmedik şekilde çöktüğünde bekleyen tüm istekler derhal `SubprocessTerminatedError` ile reddedilir (10s devre kesici kilitlenmesi engellenir). `SubprocessMcpConfig` içine eklenen `cwd` ve `env` desteği ile yerel sanal ortamlar (`.venv`, Conda) ve özel ortam değişkenleri alt sürece aktarılır.
+- **Canlı Yeniden Yüklemede Zombi Süreç İmhası (`replacePlugins`):** Canlı konfigürasyon değişikliğinde kaldırılan veya değiştirilen eklentiler tespit edilerek `onDestroy()` kancası asenkron olarak çalıştırılır; açık kalan child process'ler, dosya izleyicileri ve soketler temizlenerek zombi süreç sızıntıları tamamen elenir.
+- **Çoklu Worktree Paket Yöneticisi Mutex'i (`WorktreeMutex`):** `PackageManagerInstaller.installPluginPackage` ve `uninstallPluginPackage` çağrıları `.aegis/locks/package-manager.lock` mutex'i ile korunur; `experimental/solver` ve `experimental/qa` gibi paralel worktree'lerin aynı anda lockfile (`pnpm-lock.yaml`, `package-lock.json`) üzerinde yarış durumu (race condition) ve `EBUSY` hatası oluşturması önlenir.
+- **Kritik Kalite Kapısı Politikası (`failClosed`):** `QualityGate` arayüzüne eklenen `failClosed?: boolean` desteği ile güvenlik, şema veya mimari denetim kapılarında zaman aşımı durumunda varsayılan sessiz geçiş (fail-open) yerine katı ret (`passed: false`) uygulanır.
