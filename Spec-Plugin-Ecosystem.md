@@ -3,11 +3,11 @@
 ## Living Memory (Three Bullets)
 • Eklenti Ekosistemi: Çekirdek motor ile araçların ayrıştırılması, bağımsız depolama ve JIT bildirimsel MCP araç keşfi.
 • Dinamik Yükleyici & Güvenlik: Dual-path ESM/CJS çözünürlüğü, Duck-typing sözleşme doğrulaması, debounced (300ms) RCU hot-reload ve 10s Circuit Breaker zaman aşımı koruması.
-• Kapsanan Kararlar: RFC-036 (Ayrık Eklenti Mimarisi), RFC-037 (JIT Aktivasyonu), RFC-038 (Dinamik Harici Yükleyici), RFC-039 (Paket Yöneticisi & Olay Veriyolu) ve RFC-040 (Dinamik MCP listChanged Protokolü, Subprocess Dayanıklılığı & Çoklu Worktree Mutex'i).
+• Kapsanan Kararlar: RFC-036 (Ayrık Eklenti Mimarisi), RFC-037 (JIT Aktivasyonu), RFC-038 (Dinamik Harici Yükleyici), RFC-039 (Paket Yöneticisi & Olay Veriyolu), RFC-040 (Dinamik MCP listChanged Protokolü & Çoklu Worktree Mutex'i) ve RFC-041 (Stdio Akış Sanitizasyonu, Yaşam Döngüsü Olayları, Fail-Closed Worktree Mutex & Süreç Ağacı İmhası).
 
 ## 🧩 Mimari Spesifikasyon: Eklenti Ekosistemi & Dinamik Yükleyici
 
-Aegis, monolitik bir araç yığını yerine, her projenin sadece ihtiyaç duyduğu araç ve kalite kapılarını sıfır gereksiz token maliyetiyle yükleyen, dinamik ve harici bir eklenti ekosistemine sahiptir. Bu spesifikasyon; RFC-036, RFC-037, RFC-038, RFC-039 ve RFC-040 kararlarının kanonik sentezidir.
+Aegis, monolitik bir araç yığını yerine, her projenin sadece ihtiyaç duyduğu araç ve kalite kapılarını sıfır gereksiz token maliyetiyle yükleyen, dinamik ve harici bir eklenti ekosistemine sahiptir. Bu spesifikasyon; RFC-036, RFC-037, RFC-038, RFC-039, RFC-040 ve RFC-041 kararlarının kanonik sentezidir.
 
 ```mermaid
 flowchart TD
@@ -121,3 +121,13 @@ flowchart TD
 - **Canlı Yeniden Yüklemede Zombi Süreç İmhası (`replacePlugins`):** Canlı konfigürasyon değişikliğinde kaldırılan veya değiştirilen eklentiler tespit edilerek `onDestroy()` kancası asenkron olarak çalıştırılır; açık kalan child process'ler, dosya izleyicileri ve soketler temizlenerek zombi süreç sızıntıları tamamen elenir.
 - **Çoklu Worktree Paket Yöneticisi Mutex'i (`WorktreeMutex`):** `PackageManagerInstaller.installPluginPackage` ve `uninstallPluginPackage` çağrıları `.aegis/locks/package-manager.lock` mutex'i ile korunur; `experimental/solver` ve `experimental/qa` gibi paralel worktree'lerin aynı anda lockfile (`pnpm-lock.yaml`, `package-lock.json`) üzerinde yarış durumu (race condition) ve `EBUSY` hatası oluşturması önlenir.
 - **Kritik Kalite Kapısı Politikası (`failClosed`):** `QualityGate` arayüzüne eklenen `failClosed?: boolean` desteği ile güvenlik, şema veya mimari denetim kapılarında zaman aşımı durumunda varsayılan sessiz geçiş (fail-open) yerine katı ret (`passed: false`) uygulanır.
+
+---
+
+### 8. Üretim Seviyesi Sertleştirme & Hata Onarım Substratı (RFC-041)
+- **MCP Stdio Akış Sanitizasyonu ve JSON-RPC Protokol Bütünlüğü:** `aegis_install_plugin` ve CLI modüllerinde (`plugin-management-commands.ts`, `package-manager-installer.ts`) tüm bilgilendirme logları MCP oturumlarında doğrudan `stderr` (`logOutput`) kanalına yönlendirilir; `process.stdout` akışı %100 saf ve kesintisiz JSON-RPC 2.0 mesajlarına ayrılarak Antigravity ve Claude istemcilerinin ayrıştırma (parse) hatalarıyla çökmesi önlenir.
+- **Dinamik Eklenti Yaşam Döngüsü & Event Bus Bellek Koruması:** `PluginRegistry` içinde her eklenti için `eventUnsubscribers: Map<string, () => void>` tutulur; eklenti kaldırıldığında (`unregisterPlugin`) veya hot-reload sırasında yenilendiğinde (`replacePlugins`) eski olay dinleyicileri otomatik olarak abonelikten çıkarılır (unsubscribe). Böylece zombi listener'lar ve bellek sızıntıları engellenir; dinamik JS/TS eklentilerinde `onInit` ve `onEvent` yaşam döngüsü kancaları deterministik olarak koşturulur.
+- **Çekirdek Yaşam Döngüsü Olay Veriyolu Yayımı:** Tanımlı `AegisEventType` olayları çekirdek komutlarına entegre edilmiştir. `task:claimed` ve `task:released` TIP görev döngülerinde (`task-commands.ts`), `cage:check:passed` ve `cage:check:failed` ise Demir Kafes kalite kapısında (`cage-check-runner.ts`) tip-güvenli yüklerle yayımlanır; `AegisEventBus.publish` wildcard ve spesifik dinleyicileri `Set` ile tekilleştirerek çifte çağrıları engeller.
+- **Çoklu Worktree Kök Dizin Mutex Çözümlemesi (`findRepoRoot`) & Fail-Closed Kilit Politikası:** `experimental/solver` ve `experimental/qa` gibi paralel Git worktree'lerinde çalışırken `findRepoRoot` yardımıyla ana depo kökü tespit edilir ve `.aegis/package-manager.lock` mutex'i merkezi olarak koordine edilir. Mutex edinimi zaman aşımına uğradığında işlem sessizce yutulmak yerine `executeWithLock` üzerinden fail-closed katı ret ile durdurulur.
+- **Subprocess MCP Hata İletimi, stdin EPIPE Koruması & Windows Süreç Ağacı İmhası:** `SubprocessMcpPluginAdapter` alt süreçten dönen `parsed.error` yanıtlarını tespit ederek bekleyen istekleri açık JSON-RPC hatasıyla reddeder; kırık boru (`EPIPE`) durumlarına karşı `childProcess.stdin.write` güvenli blok içine alınmıştır; Windows ortamında `onDestroy()` tetiklendiğinde `taskkill /pid <PID> /T /F` çalıştırılarak tüm alt süreç ağacı (Python/Node/kabuk) arkada zombi süreç bırakmadan kökten imha edilir.
+- **Monorepo Lockfile Bütünlüğü:** `packages/core/plugin-api` bağımlılıkları `package-lock.json` ile senkronize edilerek Turborepo transitive closure uyarıları ve lockfile drift riskleri tamamen giderilmiştir.

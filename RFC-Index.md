@@ -1,15 +1,15 @@
-# Aegis Mimari Karar Kayıtları & RFC Dizini (RFC-001 - RFC-038)
+# Aegis Mimari Karar Kayıtları & RFC Dizini (RFC-001 - RFC-041)
 
 ## Living Memory (Three Bullets)
-• Aegis Çekirdek Motorunun Onaylanmış 38 Mimari Tasarım Belgesi (RFC-001 - RFC-038).
+• Aegis Çekirdek Motorunun Onaylanmış 41 Mimari Tasarım Belgesi (RFC-001 - RFC-041).
 • 8 Temel Mimari Spesifikasyon Alanı Altında Yapılandırılmış Kanonik Karar Kayıtları.
 • Demir Kafes Standartları ve Kabul Kriterleriyle Doğrulanmış Üretim Spesifikasyonları.
 
-## 🏛️ Aegis Mimari Karar Kayıtları & RFC Dizini (RFC-001 - RFC-038)
+## 🏛️ Aegis Mimari Karar Kayıtları & RFC Dizini (RFC-001 - RFC-041)
 
 Aegis ekosistemindeki tüm mimari evrimler ve köklü yapısal kararlar, **RFC (Request for Comments)** protokolü üzerinden tasarlanır, tartışılır, kabul kriterlerine bölünür ve yaşayan GitHub Wiki spesifikasyonlarına dönüştürülür.
 
-Dağınık ve okunaksız onlarca alt sayfa yerine, 38 onaylı RFC belgesi **8 Temel Mimari Spesifikasyon** altında toplanmış ve her bir karar ilgili alan dokümantasyonuna bağlanmıştır.
+Dağınık ve okunaksız onlarca alt sayfa yerine, 41 onaylı RFC belgesi **8 Temel Mimari Spesifikasyon** altında toplanmış ve her bir karar ilgili alan dokümantasyonuna bağlanmıştır.
 
 ---
 
@@ -86,5 +86,6 @@ Dağınık ve okunaksız onlarca alt sayfa yerine, 38 onaylı RFC belgesi **8 Te
 | **RFC-038** | **Dynamic External Plugin Runtime Loading, Scaffolding Generator, and Custom Quality Gate Substrate:** Dual-path ESM/CJS runtime loader, Duck-typing sözleşme doğrulaması, `aegis plugin create` şablonlayıcı, çoklu eklenti kalite kapısı birleştirme (`QualityGateAggregator`), debounced canlı hot-reload ve Circuit Breaker zaman aşımı koruması. | `Accepted / Implemented` | [[Spec-Plugin-Ecosystem]] |
 | **RFC-039** | **Next-Gen Plugin Substrate: Package Manager Auto-Install, Polyglot Stdio MCP Bridge, Capability Catalog & Event Bus:** Otomatik paket yöneticisi radarı (`PackageManagerInstaller`), evrensel stdio MCP alt-süreç köprüsü (`SubprocessMcpPluginAdapter`), token-tasarruflu otonom yapay zeka yetenek kataloğu (`CapabilityCatalog`), eklentiler arası olay veriyolu (`AegisEventBus`) ve konfigürasyon şema sözleşmeleri. | `Accepted / Implemented` | [[Spec-Plugin-Ecosystem]] |
 | **RFC-040** | **Autonomous Plugin Hardening: Dynamic MCP Tools Protocol, JIT Actuation, Subprocess Resilience & Multi-Worktree Mutex:** MCP `notifications/tools/list_changed` protokolü, otonom AI `aegis_install_plugin` JIT kurulum aracı, `SubprocessTerminatedError` & stderr tamponu, canlı yeniden yüklemede zombi süreç imhası (`replacePlugins`), çoklu worktree paket yöneticisi mutex'i (`WorktreeMutex`) ve `failClosed` kalite kapısı politikası. | `Accepted / Implemented` | [[Spec-Plugin-Ecosystem]] |
+| **RFC-041** | **Autonomous Plugin Substrate Defect Remediation & Production Hardening:** MCP Stdio akış sanitizasyonu, Dinamik eklenti yaşam döngüsü & event bus bellek koruması, çekirdek olay veriyolu yayımı (`task:claimed/released`, `cage:check:passed/failed`), çoklu worktree kök dizin mutex çözümlemesi (`findRepoRoot`) & fail-closed kilit politikası, Subprocess MCP hata iletimi & Windows süreç ağacı imhası (`taskkill /T /F`) ve lockfile bütünlük senkronizasyonu. | `Accepted / Implemented` | [[Spec-Plugin-Ecosystem]] |
 
-_Published to Aegis Living Memory on: 2026-10-29T01:15:00.000Z_
+_Published to Aegis Living Memory on: 2026-10-29T02:50:00.000Z_
