@@ -2,7 +2,7 @@
 
 - **[[Home|Ana Sayfa]]**
 - **[[Architecture|Kapsamlı Mimari Rehberi]]**
-- **[[RFC-Index|RFC & Mimari Kararlar (001-036)]]**
+- **[[RFC-Index|RFC & Mimari Kararlar (001-038)]]**
 
 ---
 
@@ -15,6 +15,7 @@
 - **[[Spec-Diagnostic-and-Dialogue|5. Sokratik Teşhis & Diyalog]]**
 - **[[Spec-NotebookLM-and-Knowledge|6. NotebookLM & Yaşayan Bilgi]]**
 - **[[Spec-Toolchain-and-Performance|7. Araç Zinciri & Performans]]**
+- **[[Spec-Plugin-Ecosystem|8. Eklenti Ekosistemi & Dinamik Yükleyici]]**
 
 ---
 

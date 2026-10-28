@@ -1,15 +1,15 @@
-# Aegis Mimari Karar Kayıtları & RFC Dizini (RFC-001 - RFC-035)
+# Aegis Mimari Karar Kayıtları & RFC Dizini (RFC-001 - RFC-038)
 
 ## Living Memory (Three Bullets)
-• Aegis Çekirdek Motorunun Onaylanmış 35 Mimari Tasarım Belgesi (RFC-001 - RFC-035).
-• 7 Temel Mimari Spesifikasyon Alanı Altında Yapılandırılmış Kanonik Karar Kayıtları.
+• Aegis Çekirdek Motorunun Onaylanmış 38 Mimari Tasarım Belgesi (RFC-001 - RFC-038).
+• 8 Temel Mimari Spesifikasyon Alanı Altında Yapılandırılmış Kanonik Karar Kayıtları.
 • Demir Kafes Standartları ve Kabul Kriterleriyle Doğrulanmış Üretim Spesifikasyonları.
 
-## 🏛️ Aegis Mimari Karar Kayıtları & RFC Dizini (RFC-001 - RFC-035)
+## 🏛️ Aegis Mimari Karar Kayıtları & RFC Dizini (RFC-001 - RFC-038)
 
 Aegis ekosistemindeki tüm mimari evrimler ve köklü yapısal kararlar, **RFC (Request for Comments)** protokolü üzerinden tasarlanır, tartışılır, kabul kriterlerine bölünür ve yaşayan GitHub Wiki spesifikasyonlarına dönüştürülür.
 
-Dağınık ve okunaksız onlarca alt sayfa yerine, 35 onaylı RFC belgesi **7 Temel Mimari Spesifikasyon** altında toplanmış ve her bir karar ilgili alan dokümantasyonuna bağlanmıştır.
+Dağınık ve okunaksız onlarca alt sayfa yerine, 38 onaylı RFC belgesi **8 Temel Mimari Spesifikasyon** altında toplanmış ve her bir karar ilgili alan dokümantasyonuna bağlanmıştır.
 
 ---
 
@@ -77,5 +77,12 @@ Dağınık ve okunaksız onlarca alt sayfa yerine, 35 onaylı RFC belgesi **7 Te
 | **RFC-029** | **Zero-Roundtrip GitHub Wiki Synchronization:** Sıfır ağ gecikmeli yerel git radarı ve iki yönlü senkronizasyon. | `Accepted / Implemented` | [[Spec-Toolchain-and-Performance]] |
 | **RFC-030** | **Deterministic Zero-Latency Offline Git Substrate:** Soket zaman aşımı koruması ve çevrimdışı çalışma. | `Accepted / Implemented` | [[Spec-Toolchain-and-Performance]] |
 | **RFC-033** | **Monorepo TypeScript Project References & Incremental Build:** composite: true ile derleme süresinin %80 kısaltılması. | `Accepted / Implemented` | [[Spec-Toolchain-and-Performance]] |
+
+#### 8. Eklenti Ekosistemi & Dinamik Yükleyici ([[Spec-Plugin-Ecosystem]])
+| RFC No | Başlık ve Mimari Kapsam | Durum | Spesifikasyon Bağlantısı |
+|---|---|---|---|
+| **RFC-036** | **Decoupled Plugin Architecture & External Repository Substrate:** Çekirdek motor ve araç setlerinin ayrıştırılması, bağımsız repo yapısı ve ekosistem ayak izi minimizasyonu. | `Accepted / Implemented` | [[Spec-Plugin-Ecosystem]] |
+| **RFC-037** | **Dynamic Plugin Architecture, JIT Activation, and Declarative MCP Tool Discovery:** `@aegis/plugin-api`, `PluginRegistry`, MCP Schema Gate, JIT ekosistem tespiti ve CLI plugin yönetimi. | `Accepted / Implemented` | [[Spec-Plugin-Ecosystem]] |
+| **RFC-038** | **Dynamic External Plugin Runtime Loading, Scaffolding Generator, and Custom Quality Gate Substrate:** Dual-path ESM/CJS runtime loader, Duck-typing sözleşme doğrulaması, `aegis plugin create` şablonlayıcı, çoklu eklenti kalite kapısı birleştirme (`QualityGateAggregator`), debounced canlı hot-reload ve Circuit Breaker zaman aşımı koruması. | `Accepted / Implemented` | [[Spec-Plugin-Ecosystem]] |
 
 _Published to Aegis Living Memory on: 2026-10-28T03:06:11.030Z_
