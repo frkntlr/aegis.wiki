@@ -3,11 +3,11 @@
 ## Living Memory (Three Bullets)
 • Eklenti Ekosistemi: Çekirdek motor ile araçların ayrıştırılması, bağımsız depolama ve JIT bildirimsel MCP araç keşfi.
 • Dinamik Yükleyici & Güvenlik: Dual-path ESM/CJS çözünürlüğü, Duck-typing sözleşme doğrulaması, debounced (300ms) RCU hot-reload ve 10s Circuit Breaker zaman aşımı koruması.
-• Kapsanan Kararlar: RFC-036 (Ayrık Eklenti Mimarisi), RFC-037 (Dinamik Eklenti Mimarisi & JIT Aktivasyonu) ve RFC-038 (Dinamik Harici Eklenti Yükleyici, Şablonlayıcı & Çoklu Kalite Kapısı Substratı).
+• Kapsanan Kararlar: RFC-036 (Ayrık Eklenti Mimarisi), RFC-037 (JIT Aktivasyonu), RFC-038 (Dinamik Harici Yükleyici & Kalite Kapıları) ve RFC-039 (Paket Yöneticisi, Poliglot Stdio MCP Köprüsü, Yetenek Kataloğu & Olay Veriyolu).
 
 ## 🧩 Mimari Spesifikasyon: Eklenti Ekosistemi & Dinamik Yükleyici
 
-Aegis, monolitik bir araç yığını yerine, her projenin sadece ihtiyaç duyduğu araç ve kalite kapılarını sıfır gereksiz token maliyetiyle yükleyen, dinamik ve harici bir eklenti ekosistemine sahiptir. Bu spesifikasyon; RFC-036, RFC-037 ve RFC-038 kararlarının kanonik sentezidir.
+Aegis, monolitik bir araç yığını yerine, her projenin sadece ihtiyaç duyduğu araç ve kalite kapılarını sıfır gereksiz token maliyetiyle yükleyen, dinamik ve harici bir eklenti ekosistemine sahiptir. Bu spesifikasyon; RFC-036, RFC-037, RFC-038 ve RFC-039 kararlarının kanonik sentezidir.
 
 ```mermaid
 flowchart TD
@@ -15,9 +15,11 @@ flowchart TD
     DYN["McpDynamicRegistry"]
     REG["PluginRegistry"]
     RADAR["ProjectFingerprintRadar (.aegis/config.json)"]
+    CATALOG["CapabilityCatalog (JIT Keşif & Token Tasarrufu)"]
     WATCH["Debounced FS Watcher (300ms)"]
     CB["Circuit Breaker (10s Timeout)"]
     QGA["QualityGateAggregator (2000ms Budget)"]
+    BUS["AegisEventBus (Tip-Güvenli Pub/Sub & Wildcard)"]
   end
 
   subgraph Loader["Dinamik Modül Yükleyici (PluginModuleLoader)"]
@@ -26,20 +28,28 @@ flowchart TD
     DUCK["Duck-Typing Sözleşme Doğrulayıcı (AegisPlugin)"]
   end
 
+  subgraph Bridge["Poliglot Köprü & Paket Yöneticisi"]
+    PMI["PackageManagerInstaller (pnpm / bun / yarn / npm Radarı)"]
+    STDIO["SubprocessMcpPluginAdapter (Python/Rust/Go Stdio MCP)"]
+  end
+
   subgraph Scaffolding["Eklenti Şablonlayıcı (aegis plugin create)"]
     GEN["PluginScaffoldingGenerator"]
     PKT["package.json & tsconfig.json"]
     CODE["src/index.ts & src/index.test.ts"]
   end
 
-  subgraph Plugins["Harici & Yerel Eklentiler"]
+  subgraph Plugins["Harici, Yerel & Alt Süreç Eklentileri"]
     P_GODOT["@aegis/plugin-godot"]
     P_EXT["Harici Eklenti (aegis-plugin-*)"]
+    P_STDIO["Harici Stdio MCP Sunucusu (stdio-mcp)"]
   end
 
   RADAR --> DYN
+  CATALOG -->|JIT Öneri| DYN
   WATCH -->|Canlı Değişiklik| DYN
   DYN --> Loader
+  DYN --> STDIO
   Loader --> CJS
   Loader --> ESM
   CJS --> DUCK
@@ -47,9 +57,12 @@ flowchart TD
   DUCK --> REG
   REG --> CB
   REG --> QGA
+  REG --> BUS
   GEN --> PKT
   GEN --> CODE
   DUCK --> Plugins
+  PMI -->|Auto-Install| P_EXT
+  STDIO --> P_STDIO
 ```
 
 ---
@@ -87,7 +100,15 @@ flowchart TD
 | Komut | Parametreler | Görev |
 |---|---|---|
 | `aegis plugin list` | Yok | Yüklü ve aktif eklentileri, sürümlerini ve durumlarını listeler. |
-| `aegis plugin add <name>` | `<name>` (paket/yol) | Projeye yeni bir eklenti ekler ve `.aegis/config.json` dosyasına işler. |
-| `aegis plugin remove <id>` | `<id>` | Eklentiyi devreden çıkarır ve konfigürasyondan kaldırır. |
+| `aegis plugin add <name>` | `<name>` (paket/yol), `[--no-install]` | Projeye yeni bir eklenti ekler, paket yöneticisini otomatik çalıştırır ve konfigürasyona işler. |
+| `aegis plugin remove <id>` | `<id>`, `[--no-install]` | Eklentiyi devreden çıkarır, paket yöneticisiyle kaldırır ve konfigürasyondan siler. |
 | `aegis plugin info <id>` | `<id>` | Eklenti ayrıntılarını, sağladığı MCP araçlarını ve kalite kapılarını gösterir. |
 | `aegis plugin create <name>` | `<name>`, `[--dir <path>]` | TypeScript, test paketi ve Demir Kafes uyumlu yeni bir eklenti iskeleti üretir. |
+
+---
+
+### 6. Yeni Nesil Eklenti Substratı (RFC-039)
+- **Otomatik Paket Yöneticisi Radarı (`PackageManagerInstaller`):** `aegis plugin add <pkg>` ve `remove <pkg>` komutları projedeki lockfile'ları (`pnpm-lock.yaml`, `bun.lockb`, `yarn.lock`, `package-lock.json`) otomatik tarar ve doğru paket yöneticisini (`pnpm add`, `bun add`, `yarn add`, `npm install`) sıfır sürtünmeyle yürütür (`--no-install` opsiyonu ile baypas edilebilir).
+- **Evrensel Stdio/Subprocess MCP Köprüsü (`SubprocessMcpPluginAdapter`):** Python, Rust, Go veya C#'ta yazılmış harici Model Context Protocol sunucuları, `.aegis/config.json` içine `{ "id": "my-tool", "type": "stdio-mcp", "command": "python", "args": ["server.py"] }` şeklinde deklare edilerek doğrudan çalıştırılır; `tools/list` ve `tools/call` JSON-RPC köprüsüyle yerel Aegis eklentisi gibi sisteme bağlanır.
+- **Otonom AI Yetenek Kataloğu (`CapabilityCatalog` & `aegis_discover_plugins`):** Proje dosya işaretçilerini (`project.godot`, `requirements.txt`, `prisma/schema.prisma` vb.) eşleştirerek yapay zekanın sadece ihtiyaç duyduğu eklentileri çalışma anında (JIT) keşfetmesini ve token tüketimini minimumda tutmasını sağlar.
+- **Eklentiler Arası Olay Veriyolu (`AegisEventBus`) & Konfigürasyon Şeması:** Eklentilerin birbirleriyle ve çekirdekle haberleşmesi için tip-güvenli pub/sub ve wildcard `*` olay dağıtımı (`onEvent?(event: AegisEvent)`) ve eklentiye özel `configSchema` sözleşmesi (`pluginsConfig` tabanlı).
