@@ -70,6 +70,15 @@ flowchart LR
 
 ---
 
+### 7. Sahne Anlamsal Merge, Autoload DAG & Sinyal Arity Altyapısı (RFC-051)
+- **AST-Farkında 3-Yönlü Sahne Birleştirici (`GodotSceneReconciler`):** `.tscn` ve `.tres` sahnelerini satır bazlı değil AST düğüm ve kaynak bazında birleştiren, `load_steps` sayısını otonom hesaplayan ve Git merge sürücüsü olarak çalışan motor (`aegis godot merge:scene`).
+- **Autoload Bağımlılık DAG Çözümleyicisi (`AutoloadDagResolver`):** `project.godot` autoload betiklerinin başlatma sıralarını statik analizle topolojik olarak sıralayan ve döngüsel kilitlenmeleri önleyen mimari (`aegis godot autoload:sort`).
+- **Sinyal Arity ve Çift-Varlık Güvencesi (`GD_011`):** Sahne bağlantıları (`.tscn`) ile GDScript hedef metotlarının parametre sayılarını (arity) eşleştiren ve runtime çökmelerini derleme öncesi engelleyen doğrulayıcı (`aegis godot audit:signal-arity`).
+- **Döngüsel PackedScene Dedektörü (`CyclicSceneDetector`):** Sahneler arası karşılıklı `[ext_resource]` döngüsel preload kilitlenmelerini engelleyen analiz aracı (`aegis godot audit:scene-cycles`).
+- **Sahipsiz UID Süpürücüsü (`GodotUidSweeper`):** Silinen dosyaların bıraktığı `.uid` artıklarını ve bayat UID referanslarını temizleyen otonom araç (`aegis godot uid:prune`).
+
+---
+
 ### 💻 Godot Substrate 3.0 MCP Araçları Referansı
 | MCP Aracı | Parametreler | Görev |
 |---|---|---|
