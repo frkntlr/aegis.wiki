@@ -3,7 +3,7 @@
 ## Living Memory (Three Bullets)
 • Anayasal Demir Kafes: Maks 300 satır/dosya, maks 40 satır/fonksiyon, maks 10 karmaşıklık ve cerrahi diff.
 • Fast-Stat Cache Radarı (RFC-032), %70 Mutasyon Test Kapısı, Değişmez Kâhin ve Kanıt Tabanlı Triyaj.
-• Kapsanan Kararlar: RFC-005, RFC-009, RFC-011, RFC-012, RFC-024, RFC-032, RFC-047, RFC-048 ve RFC-049 (Proaktif Mimari Cephe Ayrıştırması & AST Klonlama Optimizasyonu).
+• Kapsanan Kararlar: RFC-005, RFC-009, RFC-011, RFC-012, RFC-024, RFC-032, RFC-047, RFC-048, RFC-049 ve RFC-050 (Sözleşme Paritesi, Headless Preload & Büyük Veri Diff Filtresi).
 
 ## 🛡️ Mimari Spesifikasyon: Deterministik Demir Kafes & Kalite Kapıları
 
@@ -68,9 +68,17 @@ Tüm kaynak kodlar Git hooklarında (`pre-commit`, `pre-push`) ve CLI denetimind
 
 ---
 
+### 7. Sözleşme Paritesi Doğrulayıcısı & Headless Preload Güvencesi (RFC-050)
+- **AST Sözleşme Paritesi Kalkanı (`ContractParityVerifier`):** Monolitik bir sınıf Demir Kafes limitlerine (<300 satır) uydurulmak için parçalandığında, eski sınıfın tüm genel metotlarının, sinyallerinin ve dışa aktarılan özelliklerinin Facade veya alt modüllerde eksiksiz korunduğunu doğrular. Tek bir metot kaybında refactoring reddedilir (`CONTRACT_PARITY_VIOLATION`).
+- **Demir Kafes Kuralı `GD_010_HEADLESS_PRELOAD_SAFETY`:** Godot 4 headless derleme sırasında çıplak `class_name` erişimlerinin neden olduğu yükleme sırası yarış koşullarını önler; çapraz delege sınıflarında açık `preload("res://...")` tanımını zorunlu tutar.
+- **Büyük Pişmiş Veri Diff Filtresi (`isBakedDataArtifact`):** `data/baked/*`, `content_pack.json` ve `.cache.json` gibi derlenmiş devasa JSON dosyalarını kaynak kod diff'lerinden ayırır; `FULL_FILE_REWRITE` ve `RUNAWAY_DIFF` sahte alarmlarını ortadan kaldırır.
+
+---
+
 ### 💻 Kalite Kapıları Komut ve MCP Referansı
 | Komut / MCP Aracı | Görev |
 |---|---|
+| `aegis contract:verify <orig> <facade> [subs...]` | Monolit parçalamalarında %100 kamu sözleşme paritesini doğrular. |
 | `aegis cage:check [dir]` (`cage_check`) | Kaynak kodları Demir Kafes (300/40) kurallarına göre denetler. |
 | `aegis verify:task [file]` | Multimodal kalite kapısını (Demir Kafes + Playtest) çalıştırır. |
 | `aegis mutate <file>` | %70 Mutasyon Test Kapısını çalıştırır. |

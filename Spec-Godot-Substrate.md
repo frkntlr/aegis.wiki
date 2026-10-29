@@ -3,7 +3,7 @@
 ## Living Memory (Three Bullets)
 • Godot Substrate 3.0: Çift yönlü WebSocket köprüsü, deterministik port yönlendirme (6850..6853) ve RFC 6455 Ping/Pong heartbeat protokolü.
 • Derleyici Ön-Kontrolü (--check-only ~200ms), SCRIPT ERROR denetimli Playtest Gate ve Yetim Düğüm Bellek Radarı.
-• Kapsanan Kararlar: RFC-002 (Aegis Godot Bridge), RFC-035 (Godot Substrate 3.0 Quality Gates) ve RFC-046 (Godot Substrate Resilience & Heartbeat).
+• Kapsanan Kararlar: RFC-002 (Aegis Godot Bridge), RFC-035 (Godot Substrate 3.0 Quality Gates), RFC-046 (Godot Substrate Resilience & Heartbeat) ve RFC-050 (Godot UID Sync & Watchdog Substrate).
 
 ## 🎮 Mimari Spesifikasyon: Godot Substrate 3.0 & Motor Köprüsü
 
@@ -59,6 +59,14 @@ flowchart LR
 - **Windows Güvenli Sonlandırma:** Windows işletim sisteminde `process.kill(pid, 'SIGKILL')` çağrısının fırlattığı `ERR_UNKNOWN_SIGNAL` hatası engellenmiş; sinyalsiz doğrudan `process.kill(pid)` çağrısına dönüştürülmüştür. Ölü veya negatif PID'ler sessizce yutulur.
 - **Playtest Betik Hata Radarı:** Godot motorunun sıfır çıkış koduyla kapandığı durumlarda dahi terminal çıktısı taranarak `SCRIPT ERROR:` ve yetim düğüm artışı (`orphanNodesDelta > 0`) kalite kapısında bloklayıcı hata olarak değerlendirilir.
 - **Proaktif Dizin & `.gdignore` Kalkanı:** Worktree oluşturulmadan önce `experimental/` ve `.aegis/` dizinleri oluşturulup `.gdignore` eklenerek motor arka plan kaynak tarayıcısının kilitlenmesi engellenir.
+
+---
+
+### 6. Otonom Godot 4.x UID Senkronizasyonu & Process Tree-Killer (RFC-050)
+- **Otonom ResourceUID Üretimi (`GodotUidSynchronizer`):** Godot 4'ün deterministik CRC64/ResourceUID algoritması TypeScript ortamında simüle edilerek görsel editör açılmadan `.gd.uid` dosyaları ve `uid://` tanımlayıcıları üretilir.
+- **Sahne Bağlayıcı (`ext_resource Rewiring`):** Dosya sistemi üzerinde taşınan, yeniden adlandırılan veya yeni açılan GDScript'leri kullanan tüm `.tscn` ve `.tres` dosyalarındaki `[ext_resource uid="..." ...]` blokları otonom olarak senkronize edilir; yetim ve kırık bağlar anında raporlanır.
+- **Sert Donanımsal Windows Ağaç Katili (`ProcessTreeKiller`):** Windows ortamında asılı kalan veya sonsuz döngüye giren Godot alt süreçleri `taskkill /F /PID <pid> /T` ile derinlemesine temizlenir.
+- **CLI Entegrasyonu:** `aegis godot uid:sync [dir]` komutu ile tüm proje tek hamlede taranır ve eşitlenir.
 
 ---
 
