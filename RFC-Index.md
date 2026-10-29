@@ -50,6 +50,7 @@ Dağınık ve okunaksız onlarca alt sayfa yerine, 41 onaylı RFC belgesi **8 Te
 | **RFC-019** | **Speculative Multi-Agent Execution & Tournament Verification:** Paralel hipotez yürütme ve turnuva doğrulama. | `Accepted / Implemented` | [[Spec-Worktree-and-TIP]] |
 | **RFC-026** | **Cold-Start Indexer Worktree Isolation:** Worktree dizin izolasyonu ile gereksiz AST yürüyüşlerinin elenmesi. | `Accepted / Implemented` | [[Spec-Worktree-and-TIP]] |
 | **RFC-034** | **Google Antigravity Bidirectional Orchestration & TIP Bridge:** Evrensel CLI (aegis), TIP protokolü ve MCP köprüsü. | `Accepted / Implemented` | [[Spec-Worktree-and-TIP]] |
+| **RFC-044** | **Autonomous TIP Multi-Agent Concurrency, File Mutex Race Conditions & Cross-Worktree Deadlock Elimination:** Kök dizin sabitlemesi, atomik dosya yazımı, dinamik rol çözümü, asenkron acquireAsync, 5s heartbeat radarı, hassas stash guard ve otonom lock:reclaim MCP aracı. | `Accepted / Implemented` | [[Spec-Worktree-and-TIP]] |
 
 #### 5. Sokratik Teşhis, Diyalog & Devre Kesici ([[Spec-Diagnostic-and-Dialogue]])
 | RFC No | Başlık ve Mimari Kapsam | Durum | Spesifikasyon Bağlantısı |
