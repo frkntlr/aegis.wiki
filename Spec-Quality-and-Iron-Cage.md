@@ -3,7 +3,7 @@
 ## Living Memory (Three Bullets)
 • Anayasal Demir Kafes: Maks 300 satır/dosya, maks 40 satır/fonksiyon, maks 10 karmaşıklık ve cerrahi diff.
 • Fast-Stat Cache Radarı (RFC-032), %70 Mutasyon Test Kapısı, Değişmez Kâhin ve Kanıt Tabanlı Triyaj.
-• Kapsanan Kararlar: RFC-005, RFC-009, RFC-011, RFC-012, RFC-024, RFC-032, RFC-047 ve RFC-048 (Poliglot Mutasyon Kapısı & Proaktif Kilit İzolasyonu).
+• Kapsanan Kararlar: RFC-005, RFC-009, RFC-011, RFC-012, RFC-024, RFC-032, RFC-047, RFC-048 ve RFC-049 (Proaktif Mimari Cephe Ayrıştırması & AST Klonlama Optimizasyonu).
 
 ## 🛡️ Mimari Spesifikasyon: Deterministik Demir Kafes & Kalite Kapıları
 
@@ -54,6 +54,17 @@ Tüm kaynak kodlar Git hooklarında (`pre-commit`, `pre-push`) ve CLI denetimind
 - **Poliglot Mantık ve Eşitlik Mutasyonu (`MutationGate`):** JavaScript, TypeScript ve Python dillerinde eşitlik operatörleri (`==` <-> `!=`), Python boolean (`True` <-> `False`) ve mantık bağlaçları (`and` <-> `or`) çift yönlü mutasyona uğratılır.
 - **Satır Düzeyinde Mutant Dedüplikasyonu:** Aynı kaynak satırında üretilen özdeş mutasyonlar (`applyRulesToLine`) deduplicate edilerek gereksiz test koşturmaları elenir ve mutasyon puanı doğruluğu korunur.
 - **Proaktif Modüler Kilit Depolama (`LockPersistence`):** `WorktreeManager` içerisinden atomik dosya kilitleme ve bozulma kurtarma mantığı `LockPersistence` sınıfına ayrıştırılarak 300 satırlık Demir Kafes tavanı proaktif olarak güvenceye alınır (<225 satır).
+
+---
+
+### 6. Proaktif Mimari Cephe (Facade) Ayrıştırması & AST Klonlama Optimizasyonu (RFC-049)
+- **Proaktif Demir Kafes Kalkanı:** 300 satır tavanına yaklaşan kritik dosyalar modüler cephelere ayrıştırılmıştır:
+  - `dialogue-engine.ts` (288 satır -> 239 satır) -> `DialogueSessionStore` (`session-store.ts`)
+  - `dashboard-server.ts` (287 satır -> 216 satır) -> `SseBroadcastHub` (`sse-hub.ts`)
+  - `godot-command.ts` (287 satır -> 205 satır) -> `handleGodotInspect` (`godot-inspect-command.ts`)
+  - `aegis.ts` (282 satır -> 70 satır) -> `commandMap` (`command-registry.ts`)
+  - `live-adapter.ts` (280 satır -> 230 satır) -> `GitHubHttpClient` (`github-http-client.ts`)
+- **AST Sembol Klonlama Optimizasyonu (`SymbolIndexer.loadCacheData`):** `JSON.parse(JSON.stringify(data))` yerine yerel `structuredClone(data)` API'sine geçilerek bellek ve GC baskısı optimize edilmiştir.
 
 ---
 

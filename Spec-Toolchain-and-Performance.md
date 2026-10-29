@@ -3,7 +3,7 @@
 ## Living Memory (Three Bullets)
 • Turborepo İçerik Adresli Önbellek ve TypeScript Project References (RFC-033) ile %80 daha hızlı derleme.
 • Çapraz Platform Süreç Ağacı Watchdog (RFC-028) ve Sıfır Gecikmeli Çevrimdışı Git Substrate (RFC-029/030).
-• Kapsanan Kararlar: RFC-025, RFC-027, RFC-028, RFC-029, RFC-030, RFC-033, RFC-047 ve RFC-048 (GitHub Live Direnci, Wiki Dal Esnekliği & Orchestrator Kalkanı).
+• Kapsanan Kararlar: RFC-025, RFC-027, RFC-028, RFC-029, RFC-030, RFC-033, RFC-047, RFC-048 ve RFC-049 (Doğrudan O(1) Issue Erişimi, HTTP İstemci Ayrıştırması & Komut Haritası Modülerliği).
 
 ## ⚡ Mimari Spesifikasyon: Araç Zinciri & Monorepo Performansı
 
@@ -51,6 +51,13 @@ flowchart LR
 - **Dinamik Wiki Dal Çözümleme (`WikiSyncRadar` & `WikiAdapter`):** Yerel `HEAD`, uzak `origin/main` ve `origin/master` referanslarını dinamik olarak çözümler (`resolveDefaultBranch`); modern ve klasik repolar arasında ref hatası almadan Wiki'yi eşitler.
 - **Bellek-İçi Kimlik Doğrulama Güvenliği (`cleanGitEnv`):** GitHub token'ı diske veya `.git/config`'e asla düz metin yazılmaz; dinamik `http.extraHeader` ile bellek-içi maskelenir (`getWikiRemoteUrl`).
 - **Orchestrator Kabuk Enjeksiyon Kalkanı (`IdeLauncher.sanitizePath`):** IDE başlatma komutlarında `&`, `|`, `;`, `` ` ``, `$` kabuk meta-karakterleri filtrelenir; Windows spawn çağrılarında kabuk bayrağı olmadan güvenli çalıştırma sağlanır.
+
+---
+
+### 6. Doğrudan O(1) Issue Erişimi, HTTP İstemci Ayrıştırması & Komut Haritası Modülerliği (RFC-049)
+- **Doğrudan O(1) Issue Erişimi (`GitHubLiveAdapter.getIssue` & `GitHubClient.fetchIssue`):** Tekil issue aramalarında tüm deponun sayfalanarak taranması (O(N) scan) engellenmiştir; doğrudan `GET /repos/{owner}/{repo}/issues/{issueNumber}` uç noktası çağrılarak O(1) hızında getirilir.
+- **Modüler HTTP Taşıma Katmanı (`GitHubHttpClient`):** REST ve GraphQL ağ istekleri, üstel geri çekilmeli ikincil rate-limit yönetimi ve kota çözümlemesi ayrık bir HTTP katmanına devredilmiştir.
+- **CLI Komut Haritası Ayrıştırması (`command-registry.ts`):** 58 komutluk monolithic dispatch haritası `aegis.ts` içerisinden `command-registry.ts`'ye taşınarak ana giriş noktası 70 satıra indirilmiştir.
 
 ---
 
