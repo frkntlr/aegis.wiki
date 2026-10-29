@@ -2,8 +2,8 @@
 
 ## Living Memory (Three Bullets)
 • Deterministik 3-Fazlı Durum Makinesi: Semptom Sınıflandırma -> Netleştirme/Hipotez -> Klinik Reçete.
-• Sokratik Kanıt Tabanlı Hata Ayıklama (aegis debug), Yığın İzi Ayrıştırıcı ve Akıllı Devre Kesici.
-• Kapsanan Kararlar: RFC-014 (Socratic Dialogue Engine) ve RFC-015 (Interactive Debugging & Antigravity).
+• Sokratik Oturum Kalıcılığı (.aegis/sessions/), Kesintisiz Yeniden Başlatma (--session <id>) ve Akıllı Devre Kesici.
+• Kapsanan Kararlar: RFC-014 (Socratic Dialogue Engine), RFC-015 (Interactive Debugging) ve RFC-046 (Session Persistence & Heartbeat).
 
 ## 💬 Mimari Spesifikasyon: Sokratik Teşhis, Diyalog & Devre Kesici
 
@@ -39,6 +39,18 @@ stateDiagram-v2
 ### 3. Google Antigravity & Etkileşimli Teşhis Uyumu (RFC-015)
 - Google Antigravity içindeki `ask_question` aracı ile ajan, belirsizlikleri kullanıcıya çoktan seçmeli olarak sorar.
 - Hata teşhisi "kör tahmin" yerine doğrudan kanıta dayalı etkileşimli bir seansa dönüşür.
+
+---
+
+### 4. Sokratik Oturum Kalıcılığı & Disk Yedekleme (RFC-046)
+- **Disk Tabanlı Oturum Kalıcılığı:** Tüm teşhis oturumları `.aegis/sessions/<sessionId>.json` dizinine atomik yazma/yeniden adlandırma ile kaydedilir.
+- **Kesintisiz Çok Fazlı Devam:** Turn 1, Turn 2 ve Turn 3 aşamaları otomatik diske yansıtılır; CLI üzerinden `aegis debug --session <sessionId>` veya SDK üzerinden `engine.getSession(id)` ile oturumlar motor yeniden başlatılsa dahi kaldığı yerden sürdürülür.
+
+---
+
+### 5. Web Dashboard SSE Canlı Telemetri & Keepalive Sentinel (RFC-046)
+- **Ters Vekil ve Zaman Aşımı Koruması:** `DashboardServer` her 15 saniyede bir tüm bağlı istemcilere `: keepalive\n\n` SSE yorumu yayınlayarak Nginx, Cloudflare veya yerel proxy kopmalarını önler.
+- **Zarif Temizlik:** Sunucu durdurulduğunda (`stop()`) zamanlayıcı iptal edilir ve açık bağlantılar güvenle sonlandırılır.
 
 ---
 

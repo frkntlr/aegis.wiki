@@ -1,9 +1,9 @@
 # Mimari Spesifikasyon: Godot Substrate 3.0 & Çift Yönlü Motor Köprüsü
 
 ## Living Memory (Three Bullets)
-• Godot Substrate 3.0: Çift yönlü WebSocket köprüsü, deterministik port yönlendirme (6850..6853) ve tek seferlik token el sıkışması.
-• Derleyici Ön-Kontrolü (--check-only ~200ms), 3-Kademeli Test Piramidi ve Yetim Düğüm Bellek Radarı.
-• Kapsanan Kararlar: RFC-002 (Aegis Godot Bridge) ve RFC-035 (Godot Substrate 3.0 Quality Gates).
+• Godot Substrate 3.0: Çift yönlü WebSocket köprüsü, deterministik port yönlendirme (6850..6853) ve RFC 6455 Ping/Pong heartbeat protokolü.
+• Derleyici Ön-Kontrolü (--check-only ~200ms), SCRIPT ERROR denetimli Playtest Gate ve Yetim Düğüm Bellek Radarı.
+• Kapsanan Kararlar: RFC-002 (Aegis Godot Bridge), RFC-035 (Godot Substrate 3.0 Quality Gates) ve RFC-046 (Godot Substrate Resilience & Heartbeat).
 
 ## 🎮 Mimari Spesifikasyon: Godot Substrate 3.0 & Motor Köprüsü
 
@@ -46,6 +46,19 @@ flowchart LR
 - **GUT / GdUnit4 Test Piramidi:** Birim testler, entegrasyon testleri ve deterministik uçtan uca playtest (`--fixed-fps 60 --time-scale 5.0`).
 - **Yetim Düğüm Bellek Radarı:** Her playtest oturumunda `Performance.get_monitor(MONITOR_OBJECT_ORPHAN_NODE_COUNT)` ile sızan sahipsiz nesneleri anında yakalar.
 - **Sıfır-Token UI Telemetrisi (`aegis_godot_inspect_ui`):** 16:9, 16:10, 21:9 ve mobil dikey ekranlarda BoundingBox çakışma ve minimum 44px dokunma hedefi denetimi.
+
+---
+
+### 4. RFC 6455 Ping/Pong Heartbeat & Anında RPC Drenajı (RFC-046)
+- **RFC 6455 Uyumluluğu:** Godot 4 `WebSocketPeer` veya harici heartbeat monitörleri tarafından gönderilen Opcode `0x9` (Ping) kontrol çerçevelerine aynı yük (payload) ile anında Opcode `0xA` (Pong) yanıtı dönülür.
+- **Anında RPC Drenajı (`drainPendingCommands`):** WebSocket bağlantısı koptuğunda veya hata verdiğinde, havuzdaki tüm bekleyen RPC sözleri (promises) 5000ms zaman aşımını beklemeden derhal `disconnected` hatasıyla reddedilir.
+
+---
+
+### 5. Windows İşlem Ağacı Watchdog & Playtest Hata Radarı (RFC-046)
+- **Windows Güvenli Sonlandırma:** Windows işletim sisteminde `process.kill(pid, 'SIGKILL')` çağrısının fırlattığı `ERR_UNKNOWN_SIGNAL` hatası engellenmiş; sinyalsiz doğrudan `process.kill(pid)` çağrısına dönüştürülmüştür. Ölü veya negatif PID'ler sessizce yutulur.
+- **Playtest Betik Hata Radarı:** Godot motorunun sıfır çıkış koduyla kapandığı durumlarda dahi terminal çıktısı taranarak `SCRIPT ERROR:` ve yetim düğüm artışı (`orphanNodesDelta > 0`) kalite kapısında bloklayıcı hata olarak değerlendirilir.
+- **Proaktif Dizin & `.gdignore` Kalkanı:** Worktree oluşturulmadan önce `experimental/` ve `.aegis/` dizinleri oluşturulup `.gdignore` eklenerek motor arka plan kaynak tarayıcısının kilitlenmesi engellenir.
 
 ---
 

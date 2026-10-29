@@ -32,6 +32,7 @@ Dağınık ve okunaksız onlarca alt sayfa yerine, 45 onaylı RFC belgesi **8 Te
 |---|---|---|---|
 | **RFC-002** | **Aegis Godot Bridge:** Godot 4 canlı RPC, ClassDB Oracle, BoundingBox UI ve doctool entegrasyonu. | `Accepted / Implemented` | [[Spec-Godot-Substrate]] |
 | **RFC-035** | **Godot Substrate 3.0 Quality Gates & Full Lifecycle Engine Harness:** Çift yönlü WebSocket köprüsü, port yönlendirme, derleyici ön-kontrolü ve 27 MCP aracı. | `Accepted / Implemented` | [[Spec-Godot-Substrate]] |
+| **RFC-046** | **Autonomous Godot Substrate 3.0 Resilience, WebSocket RFC 6455 Heartbeat Protocol, Socratic Session Persistence & Realtime Telemetry Hardening:** WebSocket RFC 6455 Ping/Pong kontrol çerçevesi yankısı, anında RPC kopma drenajı (`drainPendingCommands`), Windows `process.kill` sinyal düzeltmesi, playtest `SCRIPT ERROR` & yetim düğüm dedektörü, proaktif worktree `.gdignore` kalkanı, Sokratik teşhis disk kalıcılığı (`.aegis/sessions/`), kesintisiz `--session` sürdürme ve Dashboard SSE keepalive kalp atışı. | `Accepted / Implemented` | [[Spec-Godot-Substrate]] / [[Spec-Diagnostic-and-Dialogue]] |
 
 #### 3. Deterministik Demir Kafes & Kalite Kapıları ([[Spec-Quality-and-Iron-Cage]])
 | RFC No | Başlık ve Mimari Kapsam | Durum | Spesifikasyon Bağlantısı |
@@ -58,6 +59,7 @@ Dağınık ve okunaksız onlarca alt sayfa yerine, 45 onaylı RFC belgesi **8 Te
 |---|---|---|---|
 | **RFC-014** | **Socratic Evidence-Based Diagnostic Dialogue Engine:** 3 turlu Sokratik hipotez ve kanıt tabanlı hata ayıklayıcı. | `Accepted / Implemented` | [[Spec-Diagnostic-and-Dialogue]] |
 | **RFC-015** | **Socratic Interactive Debugging & Antigravity Harmony:** Antigravity ile derin uyumlu etkileşimli hata teşhisi. | `Accepted / Implemented` | [[Spec-Diagnostic-and-Dialogue]] |
+| **RFC-046** | **Socratic Diagnostic Dialogue Session Disk Persistence & Resume:** Sokratik oturumların `.aegis/sessions/` disk kalıcılığı, atomik yazımı ve CLI `--session` ile kesintisiz sürdürülmesi. | `Accepted / Implemented` | [[Spec-Diagnostic-and-Dialogue]] |
 
 #### 6. Google NotebookLM & Yaşayan Bilgi Döngüsü ([[Spec-NotebookLM-and-Knowledge]])
 | RFC No | Başlık ve Mimari Kapsam | Durum | Spesifikasyon Bağlantısı |
