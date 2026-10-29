@@ -1,19 +1,19 @@
-# Aegis Mimari Karar Kayıtları & RFC Dizini (RFC-001 - RFC-041)
+# Aegis Mimari Karar Kayıtları & RFC Dizini (RFC-001 - RFC-045)
 
 ## Living Memory (Three Bullets)
-• Aegis Çekirdek Motorunun Onaylanmış 41 Mimari Tasarım Belgesi (RFC-001 - RFC-041).
+• Aegis Çekirdek Motorunun Onaylanmış 45 Mimari Tasarım Belgesi (RFC-001 - RFC-045).
 • 8 Temel Mimari Spesifikasyon Alanı Altında Yapılandırılmış Kanonik Karar Kayıtları.
 • Demir Kafes Standartları ve Kabul Kriterleriyle Doğrulanmış Üretim Spesifikasyonları.
 
-## 🏛️ Aegis Mimari Karar Kayıtları & RFC Dizini (RFC-001 - RFC-041)
+## 🏛️ Aegis Mimari Karar Kayıtları & RFC Dizini (RFC-001 - RFC-045)
 
 Aegis ekosistemindeki tüm mimari evrimler ve köklü yapısal kararlar, **RFC (Request for Comments)** protokolü üzerinden tasarlanır, tartışılır, kabul kriterlerine bölünür ve yaşayan GitHub Wiki spesifikasyonlarına dönüştürülür.
 
-Dağınık ve okunaksız onlarca alt sayfa yerine, 41 onaylı RFC belgesi **8 Temel Mimari Spesifikasyon** altında toplanmış ve her bir karar ilgili alan dokümantasyonuna bağlanmıştır.
+Dağınık ve okunaksız onlarca alt sayfa yerine, 45 onaylı RFC belgesi **8 Temel Mimari Spesifikasyon** altında toplanmış ve her bir karar ilgili alan dokümantasyonuna bağlanmıştır.
 
 ---
 
-### 📚 7 Temel Alana Göre Yapılandırılmış RFC Kararları
+### 📚 8 Temel Alana Göre Yapılandırılmış RFC Kararları
 
 #### 1. Kod Tabanı Hafızası & AST Zekâsı ([[Spec-Memory-and-AST]])
 | RFC No | Başlık ve Mimari Kapsam | Durum | Spesifikasyon Bağlantısı |
@@ -51,6 +51,7 @@ Dağınık ve okunaksız onlarca alt sayfa yerine, 41 onaylı RFC belgesi **8 Te
 | **RFC-026** | **Cold-Start Indexer Worktree Isolation:** Worktree dizin izolasyonu ile gereksiz AST yürüyüşlerinin elenmesi. | `Accepted / Implemented` | [[Spec-Worktree-and-TIP]] |
 | **RFC-034** | **Google Antigravity Bidirectional Orchestration & TIP Bridge:** Evrensel CLI (aegis), TIP protokolü ve MCP köprüsü. | `Accepted / Implemented` | [[Spec-Worktree-and-TIP]] |
 | **RFC-044** | **Autonomous TIP Multi-Agent Concurrency, File Mutex Race Conditions & Cross-Worktree Deadlock Elimination:** Kök dizin sabitlemesi, atomik dosya yazımı, dinamik rol çözümü, asenkron acquireAsync, 5s heartbeat radarı, hassas stash guard ve otonom lock:reclaim MCP aracı. | `Accepted / Implemented` | [[Spec-Worktree-and-TIP]] |
+| **RFC-045** | **Autonomous Multi-Agent Consensus, Dynamic Worktree Rebase/Sync, and Distributed File Mutex Precision Hardening:** Worktree kök dizin sabitlemesi, PID-zenginleştirilmiş kilitler, otonom deadlock kurtarma, zombi rebase imhası, withMergeLock çapraz süreç muteksi, preMergeSha cerrahi geri alma ve merkezi hafıza deposu. | `Accepted / Implemented` | [[Spec-Worktree-and-TIP]] |
 
 #### 5. Sokratik Teşhis, Diyalog & Devre Kesici ([[Spec-Diagnostic-and-Dialogue]])
 | RFC No | Başlık ve Mimari Kapsam | Durum | Spesifikasyon Bağlantısı |
@@ -90,4 +91,4 @@ Dağınık ve okunaksız onlarca alt sayfa yerine, 41 onaylı RFC belgesi **8 Te
 | **RFC-041** | **Autonomous Plugin Substrate Defect Remediation & Production Hardening:** MCP Stdio akış sanitizasyonu, Dinamik eklenti yaşam döngüsü & event bus bellek koruması, çekirdek olay veriyolu yayımı (`task:claimed/released`, `cage:check:passed/failed`), çoklu worktree kök dizin mutex çözümlemesi (`findRepoRoot`) & fail-closed kilit politikası, Subprocess MCP hata iletimi & Windows süreç ağacı imhası (`taskkill /T /F`) ve lockfile bütünlük senkronizasyonu. | `Accepted / Implemented` | [[Spec-Plugin-Ecosystem]] |
 | **RFC-042** | **Autonomous Plugin Substrate Vulnerability, Architectural Integrity & Performance Optimization:** Paket yöneticisi ve modül yükleyici enjeksiyon kalkanı, alt süreç gizli ortam değişkeni sanitizasyonu, değiştirilemez dondurulmuş olay yükleri, yapılandırılmış hata yayımı, ESM dinamik import önbellek kırıcı (`?t=timestamp`), kanonik ID unregister temizliği, O(1) ters takım indeksleme (`toolToPluginMap`), paralel non-blocking olay veriyolu, alt süreç otomatik iyileştirme, `aegis_uninstall_plugin` çekirdek MCP aracı ve Godot marker soyutlaması. | `Accepted / Implemented` | [[Spec-Plugin-Ecosystem]] |
 
-_Published to Aegis Living Memory on: 2026-10-29T02:50:00.000Z_
+_Published to Aegis Living Memory on: 2026-10-29T20:00:00.000Z_

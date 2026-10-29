@@ -3,21 +3,21 @@
 ## Living Memory (Three Bullets)
 • Fiziksel Git Worktree İzolasyonu (solver, qa, docs, ui) ve Çakışmasız Muteks Dosya Kilitleri (.aegis/locks.json).
 • Task Ingestion Protocol (TIP) ile çekme tabanlı görev kuyruğu ve 4-Aşamalı Atomik Birleştirme Boru Hattı.
-• Kapsanan Kararlar: RFC-013, RFC-019, RFC-026, RFC-034, RFC-044.
+• Kapsanan Kararlar: RFC-013, RFC-019, RFC-026, RFC-034, RFC-044, RFC-045.
 
 ## 🌲 Mimari Spesifikasyon: Worktree İzolasyonu, Kilitler & TIP
 
-Aegis, bağımsız LLM ajanlarının tek bir depoda kaos yaratmadan, eş zamanlı ve çakışmasız çalışmasını sağlamak için fiziksel Git worktree izolasyonu ve çekme tabanlı TIP (Task Ingestion Protocol) mimarisi uygular. Bu spesifikasyon; RFC-013, RFC-019, RFC-026, RFC-034 ve RFC-044 kararlarının sentezidir.
+Aegis, bağımsız LLM ajanlarının tek bir depoda kaos yaratmadan, eş zamanlı ve çakışmasız çalışmasını sağlamak için fiziksel Git worktree izolasyonu ve çekme tabanlı TIP (Task Ingestion Protocol) mimarisi uygular. Bu spesifikasyon; RFC-013, RFC-019, RFC-026, RFC-034, RFC-044 ve RFC-045 kararlarının sentezidir.
 
 ```mermaid
 flowchart TD
   ISSUE["GitHub Issue (Projects v2)"] --> INJECT["aegis task:inject <id> [agent]"]
   INJECT --> INBOX[".aegis/task-inbox.json (Staged TIP Kutusu)"]
   INBOX --> PULL["aegis task:pull [role] (task_inbox_pull)"]
-  PULL --> CLAIM["aegis task:claim <id> (Dosya Kilitleri .aegis/locks.json)"]
+  PULL --> CLAIM["aegis task:claim <id> (PID-Zenginleştirilmiş Kilitler .aegis/locks.json)"]
   CLAIM --> WT["İzole Worktree (solver, qa, docs, ui)"]
   WT --> GATE["Multimodal Kalite Kapısı (verify:task)"]
-  GATE --> MERGE["4-Aşamalı Atomik Merge (Rebase -> FF -> Sibling Sync)"]
+  GATE --> MERGE["4-Aşamalı Atomik Merge (withMergeLock + Rollback Guard)"]
   MERGE --> RELEASE["aegis task:release (Kilitler Çözüldü & Done)"]
 ```
 
@@ -39,10 +39,10 @@ Ajanlar görev üstlendiğinde hedef dosyalar kilitlenir; diğer ajanların ayn�
 
 ---
 
-### 3. 4-Aşamalı Atomik Birleştirme Boru Hattı (RFC-013, RFC-019)
+### 3. 4-Aşamalı Atomik Birleştirme Boru Hattı (RFC-013, RFC-019, RFC-045)
 1. **Aşama 1 - Multimodal Doğrulama:** Demir Kafes + Birim Testler + Mutasyon Kapısı + Playtest doğrulanır.
-2. **Aşama 2 - Upstream Rebase:** Geliştirme dalı güncel `master` üzerine rebase edilir.
-3. **Aşama 3 - Hızlı İleri / Atomik Birleştirme:** Fast-forward veya atomik merge commit ile master güncellenir.
+2. **Aşama 2 - Upstream Rebase:** Geliştirme dalı güncel `master` üzerine rebase edilir. Rebase çakışmasında `abortRebase` çalıştırılır ve ajan dalı pre-merge SHA'sına geri döndürülür.
+3. **Aşama 3 - Hızlı İleri / Atomik Birleştirme:** `withMergeLock` muteks kilidi ve ana depo `withStashGuard` koruması altında fast-forward veya atomik merge commit ile master güncellenir.
 4. **Aşama 4 - Dinamik Kardeş Eşitleme (Sibling Sync):** Tüm paralel worktree'ler kullanıcı değişikliklerini korumak için stash korumalı olarak master ile eşitlenir.
 
 ---
@@ -59,6 +59,18 @@ Ajanlar görev üstlendiğinde hedef dosyalar kilitlenir; diğer ajanların ayn�
 
 ---
 
+### 5. Multi-Agent Consensus, Dynamic Worktree Sync & File Mutex Precision (RFC-045)
+Çok ajanlı otonom eşzamanlılığın uçtan uca sertleştirilmesi:
+1. **Kanonik Kök Dizin Tespiti (`findRepoRoot`):** Git worktree alt dizinlerindeki `gitdir: <path>` işaretçisi taşıyan `.git` dosyaları ayrıştırılarak gerçek monorepo kökü belirlenir; hayalet `.aegis/` dizinleri ve ayrık kilitler engellenir.
+2. **Birincil Dal Koruması (`getPrimaryBranch`):** Alt worktree içinde çalışıldığında dalın yanlışlıkla `aegis/solver` veya `experimental/*` olarak algılanması önlenir; birincil dal mutlak kök üzerinden okunur (varsayılan: `master`).
+3. **PID-Zenginleştirilmiş Kilit Verisi (`FileLockData`):** `.aegis/locks.json` içindeki düz dize sahipliği `{ agent, pid, acquiredAt, worktree }` yapısına dönüştürülmüştür. Bu sayede `isPidAlive(lock.pid)` ile ölü ajan süreçleri tespit edilir ve `--force` gerekmeksizin sıfır-tıklama ile kilitler kurtarılır.
+4. **Zombi Rebase Önleme & Rebase Çatışma Güvencesi:** `branch:sync` ve `MergePipeline` rebase işlemlerinde çakışma çıktığında derhal `git rebase --abort` tetiklenir; worktree rebase-apply/rebase-merge durumunda kilitli kalmaz.
+5. **Çapraz Süreç Birleştirme Muteksi (`withMergeLock`):** Eş zamanlı birden fazla ajanın ana dala merge denemesi `.aegis/merge.lock` ve süreç içi FIFO vaat zinciri ile sıraya alınır.
+6. **Gerçek Pre-Merge Geri Alma (`rollbackAgent`):** Aşama 2 veya Aşama 3 başarısız olduğunda ajanın worktree'si işlem öncesi kaydedilen `preMergeSha` commit'ine `git reset --hard` ile geri döndürülür.
+7. **Merkezi Kod Tabanı Hafıza Deposu (`MemoryDiskStore.getMemoryRoot`):** Hafıza ve AST önbellekleri (`.aegis/memory/`), worktree alt dizinlerinde kopyalanmak yerine doğrudan ana deponun kök dizininde toplanır.
+
+---
+
 ### 💻 Worktree & TIP Komut ve MCP Referansı
 | Komut / MCP Aracı | Görev |
 |---|---|
@@ -69,7 +81,7 @@ Ajanlar görev üstlendiğinde hedef dosyalar kilitlenir; diğer ajanların ayn�
 | `aegis task:claim <id> [agent]` (`task_claim`) | Görevi ajan için üstlenir ve dosya kilitlerini edinir. |
 | `aegis task:release <id> [status]` (`task_release`) | Görevi tamamlar ve kilitleri serbest bırakır. |
 | `aegis lock:reclaim [--force]` (`lock_reclaim`) | Ölü süreç kilitlerini ve deadlock'ları otonom temizler. |
-| `aegis merge <agent>` | 4-aşamalı atomik merge pipeline çalıştırır. |
-| `aegis branch:sync [agent|--all]` | Worktree dallarını master ile stash-korumalı eşitler. |
+| `aegis merge <agent>` | 4-aşamalı atomik merge pipeline çalıştırır (withMergeLock korumalı). |
+| `aegis branch:sync [agent|--all]` | Worktree dallarını master ile stash-korumalı ve rebase-abort güvenceli eşitler. |
 
-_Published to Aegis Living Memory on: 2026-10-29T18:50:00.000Z_
+_Published to Aegis Living Memory on: 2026-10-29T20:00:00.000Z_
