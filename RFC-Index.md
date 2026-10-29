@@ -84,6 +84,7 @@ Dağınık ve okunaksız onlarca alt sayfa yerine, 45 onaylı RFC belgesi **8 Te
 | **RFC-030** | **Deterministic Zero-Latency Offline Git Substrate:** Soket zaman aşımı koruması ve çevrimdışı çalışma. | `Accepted / Implemented` | [[Spec-Toolchain-and-Performance]] |
 | **RFC-033** | **Monorepo TypeScript Project References & Incremental Build:** composite: true ile derleme süresinin %80 kısaltılması. | `Accepted / Implemented` | [[Spec-Toolchain-and-Performance]] |
 | **RFC-047** | **Watchdog Precision Reclaimer, Heartbeat Stdio Drain & AST Loop Guard:** `@issue-solver` kilit eşleştirme hassasiyeti, 500ms stdio drenajı ve regex lastIndex ilerletme muhafazası. | `Accepted / Implemented` | [[Spec-Toolchain-and-Performance]] |
+| **RFC-048** | **Autonomous GitHub Live Substrate, Wiki Branch Agility, Polyglot Mutation Gate & Orchestrator Hardening:** GitHub Live ikincil rate-limit ve sayfalama direnci, dinamik Wiki dal çözümleme (`resolveDefaultBranch`), çok dilli (`==`, `!=`, Python `True`/`False`, `and`/`or`) mutasyon motoru ve dedüplikasyonu, `IdeLauncher` kabuk enjeksiyon kalkanı ve `LockPersistence` modüler kilit depolama mimarisi. | `Accepted / Implemented` | [[Spec-Toolchain-and-Performance]] |
 
 #### 8. Eklenti Ekosistemi & Dinamik Yükleyici ([[Spec-Plugin-Ecosystem]])
 | RFC No | Başlık ve Mimari Kapsam | Durum | Spesifikasyon Bağlantısı |

@@ -3,7 +3,7 @@
 ## Living Memory (Three Bullets)
 • Turborepo İçerik Adresli Önbellek ve TypeScript Project References (RFC-033) ile %80 daha hızlı derleme.
 • Çapraz Platform Süreç Ağacı Watchdog (RFC-028) ve Sıfır Gecikmeli Çevrimdışı Git Substrate (RFC-029/030).
-• Kapsanan Kararlar: RFC-025, RFC-027, RFC-028, RFC-029, RFC-030, RFC-033 ve RFC-047 (Watchdog Hassasiyeti, Stdio Drenajı & AST Döngü Kalkanı).
+• Kapsanan Kararlar: RFC-025, RFC-027, RFC-028, RFC-029, RFC-030, RFC-033, RFC-047 ve RFC-048 (GitHub Live Direnci, Wiki Dal Esnekliği & Orchestrator Kalkanı).
 
 ## ⚡ Mimari Spesifikasyon: Araç Zinciri & Monorepo Performansı
 
@@ -43,6 +43,14 @@ flowchart LR
 - **Güvenli Süreç Drenajı (`HeartbeatMonitor`):** Alt süreç sonlandığında (`exit`) 500ms'lik stdio drenaj zamanlayıcısı başlatılarak miras kalan borular (pipes) yüzünden CI kilitlenmesi yaşanması önlenir.
 - **AST Grep Sonsuz Döngü Kalkanı (`AstGrepBridge.find`):** Sıfır uzunluklu regex eşleşmelerinde `regex.lastIndex++` ilerletmesi yapılarak CPU'yu %100 kilitleyen sonsuz döngüler fiziksel olarak engellenir.
 - **Kanonik MCP Güvenlik Kalkanı (`MCPSecurityManager`):** Dizin dışına çıkış denetimleri `path.relative` ile kanonik olarak yapılır; denetim günlüğü 500 kayıtla sınırlandırılarak bellek sızıntıları önlenir.
+
+---
+
+### 5. GitHub Live Direnci, Wiki Dal Esnekliği & Orchestrator Kalkanı (RFC-048)
+- **GitHub Live İkincil Rate-Limit ve Sayfalama (`GitHubLiveAdapter`):** GitHub API ikincil hız limitlerini (HTTP 403 `secondary rate limit`) üstel geri çekilmeyle yönetir; PR filtrelemesi (`!raw.pull_request`) ile issue listelerini 500 öğeye kadar sayfalayarak tam derinlikte çeker.
+- **Dinamik Wiki Dal Çözümleme (`WikiSyncRadar` & `WikiAdapter`):** Yerel `HEAD`, uzak `origin/main` ve `origin/master` referanslarını dinamik olarak çözümler (`resolveDefaultBranch`); modern ve klasik repolar arasında ref hatası almadan Wiki'yi eşitler.
+- **Bellek-İçi Kimlik Doğrulama Güvenliği (`cleanGitEnv`):** GitHub token'ı diske veya `.git/config`'e asla düz metin yazılmaz; dinamik `http.extraHeader` ile bellek-içi maskelenir (`getWikiRemoteUrl`).
+- **Orchestrator Kabuk Enjeksiyon Kalkanı (`IdeLauncher.sanitizePath`):** IDE başlatma komutlarında `&`, `|`, `;`, `` ` ``, `$` kabuk meta-karakterleri filtrelenir; Windows spawn çağrılarında kabuk bayrağı olmadan güvenli çalıştırma sağlanır.
 
 ---
 

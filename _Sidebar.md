@@ -2,7 +2,7 @@
 
 - **[[Home|Ana Sayfa]]**
 - **[[Architecture|Kapsamlı Mimari Rehberi]]**
-- **[[RFC-Index|RFC & Mimari Kararlar (001-047)]]**
+- **[[RFC-Index|RFC & Mimari Kararlar (001-048)]]**
 
 ---
 

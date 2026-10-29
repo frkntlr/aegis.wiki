@@ -3,7 +3,7 @@
 ## Living Memory (Three Bullets)
 • Anayasal Demir Kafes: Maks 300 satır/dosya, maks 40 satır/fonksiyon, maks 10 karmaşıklık ve cerrahi diff.
 • Fast-Stat Cache Radarı (RFC-032), %70 Mutasyon Test Kapısı, Değişmez Kâhin ve Kanıt Tabanlı Triyaj.
-• Kapsanan Kararlar: RFC-005, RFC-009, RFC-011, RFC-012, RFC-024, RFC-032 ve RFC-047 (Poliglot Test Koruması & Runaway Diff).
+• Kapsanan Kararlar: RFC-005, RFC-009, RFC-011, RFC-012, RFC-024, RFC-032, RFC-047 ve RFC-048 (Poliglot Mutasyon Kapısı & Proaktif Kilit İzolasyonu).
 
 ## 🛡️ Mimari Spesifikasyon: Deterministik Demir Kafes & Kalite Kapıları
 
@@ -47,6 +47,13 @@ Tüm kaynak kodlar Git hooklarında (`pre-commit`, `pre-push`) ve CLI denetimind
 - **Çoklu Dil Test Tahrif Kalkanı (`ImmutableOracle`):** Yalnızca TS/JS değil, C# (`*Test.cs`, `*Tests.cs`) ve Go (`*_test.go`) test dosyalarının değiştirilmesini de tespit eder; ajanların başarısız testleri silmesini veya yumuşatmasını engeller.
 - **Boşluk-Bağımsız Sahte İfade Denetimi:** Rastgele iç boşluklar (`expect( true ).toBe( true )` veya `Assert.True( true )`) içeren sahte assertion'lar regex katmanında yakalanır.
 - **Sıfır Tabanlı Runaway Diff Dedektörü (`CompoundingErrorChecker`):** İlk adımda 0 diff ile başlayan temiz committen sonra yaşanan kontrolsüz diff patlamaları (>60 satır) anında `RUNAWAY_DIFF` uyarısıyla durdurulur.
+
+---
+
+### 5. Poliglot Mutasyon Kapısı & Proaktif Kilit İzolasyonu (RFC-048)
+- **Poliglot Mantık ve Eşitlik Mutasyonu (`MutationGate`):** JavaScript, TypeScript ve Python dillerinde eşitlik operatörleri (`==` <-> `!=`), Python boolean (`True` <-> `False`) ve mantık bağlaçları (`and` <-> `or`) çift yönlü mutasyona uğratılır.
+- **Satır Düzeyinde Mutant Dedüplikasyonu:** Aynı kaynak satırında üretilen özdeş mutasyonlar (`applyRulesToLine`) deduplicate edilerek gereksiz test koşturmaları elenir ve mutasyon puanı doğruluğu korunur.
+- **Proaktif Modüler Kilit Depolama (`LockPersistence`):** `WorktreeManager` içerisinden atomik dosya kilitleme ve bozulma kurtarma mantığı `LockPersistence` sınıfına ayrıştırılarak 300 satırlık Demir Kafes tavanı proaktif olarak güvenceye alınır (<225 satır).
 
 ---
 
