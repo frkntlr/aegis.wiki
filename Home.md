@@ -2,33 +2,34 @@
 
 ## Living Memory (Three Bullets)
 • 5-Katmanlı Kod Tabanı Hafızası, Symbiotic Substrate 2.0 ve Cerrahi AST İskeletleme (%67-95 Token Tasarrufu).
-• Evrensel CLI (aegis), Task Ingestion Protocol (TIP) ve 19 Yerel MCP Aracı.
-• Deterministik Demir Kafes Kalite Kapıları, Multimodal Playtesting ve Yaşayan GitHub Wiki Ekosistemi.
+• Evrensel CLI (aegis), Task Ingestion Protocol (TIP) ve 27 Yerel MCP Aracı.
+• Deterministik Demir Kafes Kalite Kapıları, Godot Substrate 3.0 ve Yaşayan GitHub Wiki Ekosistemi.
 
 ## 🛡️ Aegis Yaşayan Mimari Dokümantasyonuna Hoş Geldiniz
 
 Aegis, modern yapay zekâ destekli kodlamayı ("vibe coding") rastgele ve güvenilmez LLM halüsinasyonlarından kurtarıp; deterministik, cerrahi ve kurumsal düzeyde bir yazılım mühendisliği motoruna dönüştüren açık kaynaklı bir otonom koşum takımıdır (autonomous harness).
 
-Geleneksel yapay zekâ asistanlarının aksine Aegis, kod tabanını körlemesine değiştirmek yerine **5-Katmanlı Kod Tabanı Hafızası**, **Evrensel CLI**, **Task Ingestion Protocol (TIP)**, **Fiziksel Git Worktree İzolasyonu**, **Çatışmasız Kalıcı Dosya Kilitleri**, **19 Yerel Stdio MCP Aracı**, **Sokratik Teşhis Kapısı** ve **Multimodal Demir Kafes Doğrulaması** ile birden fazla ajanın aynı anda güvenle çalışmasını sağlar.
+Geleneksel yapay zekâ asistanlarının aksine Aegis, kod tabanını körlemesine değiştirmek yerine **5-Katmanlı Kod Tabanı Hafızası**, **Evrensel CLI**, **Task Ingestion Protocol (TIP)**, **Fiziksel Git Worktree İzolasyonu**, **Çakışmasız Kalıcı Dosya Kilitleri**, **27 Yerel Stdio MCP Aracı**, **Godot Substrate 3.0 Motor Köprüsü**, **Sokratik Teşhis Kapısı** ve **Multimodal Demir Kafes Doğrulaması** ile birden fazla ajanın aynı anda güvenle çalışmasını sağlar.
 
 ---
 
-### 📚 Yaşayan Mimari Modülleri ve Konu Rehberi
+### 📚 Yaşayan Mimari Dokümantasyon Haritası
 
-Aegis mimarisinin tüm bileşenleri doğrudan GitHub Wiki üzerinde yaşayan bellek (living memory) olarak korunmaktadır:
+Aegis mimarisi, dağınık onlarca sayfa yerine doğrudan GitHub Wiki üzerinde yapılandırılmış temel sütunlar halinde korunmaktadır:
 
-- **[[Architecture]]:** Çekirdek 14-paket monorepo mimarisi, fiziksel Git worktree izolasyonu (`solver`, `qa`, `docs`, `ui`), kalıcı dosya kilitleri, Task Ingestion Protocol (TIP) ve 4 adımlı atomik merge pipeline.
-- **[[Codebase-Memory-Engine]]:** 5-Katmanlı Kod Tabanı Hafızası: Çok dilli AST iskeletleme (TS/PY/GD/RS/Go/C), Symbiotic Substrate 2.0 (`deps:drift`), ilişkisel çağrı grafı, Context7 dokümantasyonu ve canlı watcher daemon.
-- **[[Godot-Bridge-Deep-Integration]]:** Godot 4.x oyun motoru köprüsü, ClassDB Oracle, RPC sunucusu (:4242), sıfır-token BoundingBox UI denetimi, doctool ve otomatik playtesting.
-- **[[Dialogue-Engine]]:** Semptom sınıflandırıcı, deterministik 3-fazlı etkileşimli durum makinesi ve Sokratik kanıt tabanlı hata ayıklayıcı (`aegis debug`).
-- **[[Toolchain-and-IDEs]]:** Antigravity (MultiGravity), Cursor, Windsurf, Zed ve VS Code için tam çalışma zamanı, TypeScript Project References ve Turborepo hızlandırma.
-- **[[MCP-and-Skills-Ecosystem]]:** Yerel stdio MCP sunucusu (`aegis mcp`) ve 19 yerel araç, Task Ingestion Protocol (TIP) araçları, `aegis ide:sync` ile evrensel dağıtım ve 5 uzman ajan rolü matrisi.
-- **[[Plugin-and-Extensibility]]:** `LanguageExtractor` ve `IdeAdapter` eklenti arayüzleri, topluluk katkıları ve sıfır-token RFC değerlendirme boru hattı (`aegis rfc:triage`).
-- **[[NotebookLM-Integration]]:** Google NotebookLM derin araştırma motoru, doğrulanmış zemin kaynakları (`[cite: x, y]`), Otonom Bilgi Yönetimi (AKG), Mezar Taşı Mahzeni (`nlm:prune`, `nlm:restore`) ve Ortam Hasatçısı.
-- **[[Quality-Shields-and-Gates]]:** Deterministik Demir Kafes kuralları (<40 satır/fonksiyon, <300 satır/dosya), Multimodal Kalite Kapısı (`verify:task`), %70 Mutasyon Test Kapısı, Değişmez Kâhin ve Kanıt Tabanlı Hata Triyajı.
-- **[[Autonomous-Kanban-Protocol]]:** GitHub Projects v2 canlı GraphQL entegrasyonu, Task Ingestion Protocol (TIP), gerçek zamanlı SSE Web Komuta Merkezi (`localhost:3000`), görev durum haritası ve Döngü Kırıcı.
-- **[[RFC-Index]]:** Kabul edilmiş 34 çekirdek mimari tasarım spesifikasyonunun (RFC-001 - RFC-034) tam dizini ve durumları.
-- **[[Research-Index]]:** Google NotebookLM tarafından sentezlenen alıntılı mimari zemin araştırmalarının dizini.
+#### Çekirdek Kılavuzlar
+- **[[Architecture|Aegis Kapsamlı Mimari Rehberi]]:** 14-paket monorepo, hafıza, worktree, 27 MCP aracı, Godot Substrate 3.0, Demir Kafes ve merge pipeline'ını içeren 9 bölümlük ana sistem rehberi.
+- **[[RFC-Index|Mimari Karar Kayıtları & RFC Dizini]]:** Kabul edilmiş 35 çekirdek mimari tasarım spesifikasyonunun (RFC-001 - RFC-035) 7 alana göre yapılandırılmış tam dizini.
+- **[[Research-Index|Zemin Araştırmaları Dizini]]:** Google NotebookLM tarafından sentezlenen alıntılı mimari zemin araştırmalarının dizini.
+
+#### 7 Temel Mimari Spesifikasyon
+- **[[Spec-Memory-and-AST|1. Kod Tabanı Hafızası & AST]]:** Çok dilli AST iskeletleme, Symbiotic Substrate 2.0, ilişkisel çizge ve sözleşme kayması radarı.
+- **[[Spec-Godot-Substrate|2. Godot Substrate 3.0]]:** Çift yönlü WebSocket köprüsü, deterministik port yönlendirme, 200ms derleyici ön-kontrolü ve duyarlı UI telemetrisi.
+- **[[Spec-Quality-and-Iron-Cage|3. Demir Kafes & Kalite Kapıları]]:** 300/40 kuralları, Fast-Stat Cache Radarı, %70 Mutasyon Test Kapısı ve Değişmez Kâhin.
+- **[[Spec-Worktree-and-TIP|4. Worktree İzolasyonu, Kilitler & TIP]]:** Fiziksel Git worktree alanları, muteks kilitler ve 4-aşamalı atomik merge pipeline.
+- **[[Spec-Diagnostic-and-Dialogue|5. Sokratik Teşhis, Diyalog & Devre Kesici]]:** 3-fazlı teşhis durum makinesi, kanıt tabanlı hata ayıklayıcı ve Circuit Breaker.
+- **[[Spec-NotebookLM-and-Knowledge|6. NotebookLM & Yaşayan Bilgi]]:** Doğrulanmış kaynak alıntıları, AKG, Mezar Taşı Mahzeni ve Tri-State protokolü.
+- **[[Spec-Toolchain-and-Performance|7. Araç Zinciri & Performans]]:** 14-paket Turborepo hızlandırma, TS Project References ve süreç ağacı watchdog.
 
 ---
 
@@ -52,7 +53,7 @@ Aegis, evrensel sistem komutu olarak herhangi bir çalışma alanından (`aegis 
 | `aegis nlm:restore <id>` | Arşivlenmiş bir kaynağı mezar taşı mahzeninden geri yükler. |
 | `aegis nlm:switch [browser]` | NotebookLM hesabını sıfır tıklamayla ortamdan/tarayıcıdan değiştirir. |
 | `aegis dashboard [port]` | `localhost:3000` üzerinde gerçek zamanlı komuta merkezini başlatır. |
-| `aegis mcp` | IDE bağlantısı için yerel stdio JSON-RPC MCP sunucusunu başlatır. |
+| `aegis mcp` | IDE bağlantısı için yerel stdio JSON-RPC MCP sunucusunu başlatır (27 araç). |
 | `aegis memory:query <sym>` | 5-katmanlı hafızadan sembol dilimi, çağıranlar ve etki alanını sorgular. |
 | `aegis memory:watch` | Kod tabanı hafızasını canlı izleyen artımlı dosya izleyiciyi çalıştırır. |
 | `aegis ide:sync` | MCP sunucularını ve becerileri tüm editörlere senkronize eder. |
@@ -61,7 +62,7 @@ Aegis, evrensel sistem komutu olarak herhangi bir çalışma alanından (`aegis 
 | `aegis find <sembol>` | Hızlı AST sembol araması ve cerrahi dilimleme yapar. |
 | `aegis triage [dizin]` | Kanıt bazlı hata triyajı uygular (sıfır sahte alarm). |
 | `aegis trace <hedef>` | Çağırıcı, sinyal ve sahne ilişkisel izini çıkarır. |
-| `aegis godot [komut]` | Godot 4 motor köprüsünü çalıştırır (inspect/run/playtest/doctool). |
+| `aegis godot [komut]` | Godot 4 Substrate 3.0 motor köprüsünü çalıştırır (inspect/run/playtest/doctool). |
 
 ---
 
@@ -76,4 +77,4 @@ Aegis ekosisteminde her ajan alanına göre uzmanlaşmış bir rol ve zorunlu ki
 
 _Aegis Yaşayan Bellek Sistemi Tarafından Doğrudan GitHub Wiki Üzerinde Yönetilmektedir._
 
-_Published to Aegis Living Memory on: 2026-10-27T22:07:26.553Z_
+_Published to Aegis Living Memory on: 2026-10-28T03:06:11.029Z_

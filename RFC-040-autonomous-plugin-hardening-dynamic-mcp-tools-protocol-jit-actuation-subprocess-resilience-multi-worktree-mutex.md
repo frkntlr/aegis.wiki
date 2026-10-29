@@ -1,4 +1,4 @@
-# RFC-017: Zero-Chromium Resilient NotebookLM Bridge & Multi-Tier Knowledge Oracle Substrate — Sistem Mimarisi
+# RFC-040: Autonomous Plugin Hardening: Dynamic MCP Tools Protocol, JIT Actuation, Subprocess Resilience & Multi-Worktree Mutex — Sistem Mimarisi
 
 ## Living Memory (Three Bullets)
 • Temize çekilmiş kanonik sistem mimarisi.
@@ -6,10 +6,10 @@
 • Sıfır-yanılma (zero-hallucination) garantili resmi teknik referans.
 
 ## Detailed Context
-# 🏛️ RFC-017: Zero-Chromium Resilient NotebookLM Bridge & Multi-Tier Knowledge Oracle Substrate — Sistem Mimarisi
+# 🏛️ RFC-040: Autonomous Plugin Hardening: Dynamic MCP Tools Protocol, JIT Actuation, Subprocess Resilience & Multi-Worktree Mutex — Sistem Mimarisi
 
 ## 1. 📐 Sistem Mimarisi ve Bileşen Topolojisi (Topology)
-RFC-017: Zero-Chromium Resilient NotebookLM Bridge & Multi-Tier Knowledge Oracle Substrate
+RFC-040: End-to-end hardening of the Aegis dynamic plugin substrate with MCP list_changed protocol, autonomous AI installation tool, subprocess error resilience, hot-reload zombie purge, and multi-worktree lock mutex.
 
 ```mermaid
 flowchart TD
@@ -20,7 +20,7 @@ flowchart TD
 ```
 
 ### İlgili Çekirdek Modüller ve Dosyalar:
-• `packages/core/github-live/src/research-engine.ts`
+• Çekirdek motor ve ayrıştırıcı bileşenleri
 
 ## 2. ⚙️ Çalışma Prensibi ve Veri Akışı (Data Flow & Execution Cycle)
 1. **İstek & Teşhis:** Ajan veya CLI komutu girdi verisini ayrıştırır ve ilgili alt sisteme yönlendirir.
@@ -44,4 +44,4 @@ npm run aegis -- status
 - **Durum:** Onaylandı & Üretimde Aktif (Implemented / Authoritative).
 - **Canlı Bellek Entegrasyonu:** GitHub Wiki ve yaşayan depo hafızasına tam senkronize.
 
-_Published to GitHub Wiki on: 2026-10-27T22:07:55.658Z_
+_Published to GitHub Wiki on: 2026-10-28T20:31:49.187Z_
