@@ -3,7 +3,7 @@
 ## Living Memory (Three Bullets)
 • Anayasal Demir Kafes: Maks 300 satır/dosya, maks 40 satır/fonksiyon, maks 10 karmaşıklık ve cerrahi diff.
 • Fast-Stat Cache Radarı (RFC-032), %70 Mutasyon Test Kapısı, Değişmez Kâhin ve Kanıt Tabanlı Triyaj.
-• Kapsanan Kararlar: RFC-005, RFC-009, RFC-011, RFC-012, RFC-024, RFC-032.
+• Kapsanan Kararlar: RFC-005, RFC-009, RFC-011, RFC-012, RFC-024, RFC-032 ve RFC-047 (Poliglot Test Koruması & Runaway Diff).
 
 ## 🛡️ Mimari Spesifikasyon: Deterministik Demir Kafes & Kalite Kapıları
 
@@ -40,6 +40,13 @@ Tüm kaynak kodlar Git hooklarında (`pre-commit`, `pre-push`) ve CLI denetimind
 - **Mutasyon Test Kapısı (`aegis mutate <file>`):** Kod mantığındaki operatörleri mutasyona uğratarak test paketinin mutantların **en az %70'ini yakalayıp öldürmesini** zorunlu kılar.
 - **Değişmez Kâhin (`ImmutableOracle`):** Ajanların test assertion'larını gevşetmesini veya sahte geçiş (`assert.ok(true)`) eklemesini statik analizle tespit eder ve engeller.
 - **RTK (Response Token Killer) Sıkıştırıcı (`aegis rtk:compress`):** Terminal ve test loglarındaki gereksiz satırları temizleyerek %90 prompt token tasarrufu sağlar.
+
+---
+
+### 4. Poliglot Test Tahrif Radarı & Runaway Diff Güvenliği (RFC-047)
+- **Çoklu Dil Test Tahrif Kalkanı (`ImmutableOracle`):** Yalnızca TS/JS değil, C# (`*Test.cs`, `*Tests.cs`) ve Go (`*_test.go`) test dosyalarının değiştirilmesini de tespit eder; ajanların başarısız testleri silmesini veya yumuşatmasını engeller.
+- **Boşluk-Bağımsız Sahte İfade Denetimi:** Rastgele iç boşluklar (`expect( true ).toBe( true )` veya `Assert.True( true )`) içeren sahte assertion'lar regex katmanında yakalanır.
+- **Sıfır Tabanlı Runaway Diff Dedektörü (`CompoundingErrorChecker`):** İlk adımda 0 diff ile başlayan temiz committen sonra yaşanan kontrolsüz diff patlamaları (>60 satır) anında `RUNAWAY_DIFF` uyarısıyla durdurulur.
 
 ---
 

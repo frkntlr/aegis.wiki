@@ -1,7 +1,7 @@
-# Aegis Mimari Karar Kayıtları & RFC Dizini (RFC-001 - RFC-045)
+# Aegis Mimari Karar Kayıtları & RFC Dizini (RFC-001 - RFC-047)
 
 ## Living Memory (Three Bullets)
-• Aegis Çekirdek Motorunun Onaylanmış 45 Mimari Tasarım Belgesi (RFC-001 - RFC-045).
+• Aegis Çekirdek Motorunun Onaylanmış 47 Mimari Tasarım Belgesi (RFC-001 - RFC-047).
 • 8 Temel Mimari Spesifikasyon Alanı Altında Yapılandırılmış Kanonik Karar Kayıtları.
 • Demir Kafes Standartları ve Kabul Kriterleriyle Doğrulanmış Üretim Spesifikasyonları.
 
@@ -43,6 +43,8 @@ Dağınık ve okunaksız onlarca alt sayfa yerine, 45 onaylı RFC belgesi **8 Te
 | **RFC-012** | **Demir Kafes Autonomous Architectural Decomposition:** 300 satır/dosya, 40 satır/fonksiyon anayasal kapısı. | `Accepted / Implemented` | [[Spec-Quality-and-Iron-Cage]] |
 | **RFC-024** | **Next-Gen Evidence-Based Bug Triage Engine:** Çok çekirdekli paralellik, artımlı önbellek ve sıfır sahte alarm. | `Accepted / Implemented` | [[Spec-Quality-and-Iron-Cage]] |
 | **RFC-032** | **Deterministic Incremental Caching for Demir Kafes (Fast-Stat Radar):** mtime radarıyla anlık cage denetimi. | `Accepted / Implemented` | [[Spec-Quality-and-Iron-Cage]] |
+| **RFC-047** | **Autonomous Core Security Boundaries, MCP RBAC Shield, Watchdog Precision & Polyglot AST Hardening:** MCP RBAC ve yol sınırlandırması, watchdog reclaimer @ önek toleransı, stdio drenajı, AST grep döngü kalkanı, poliglot test tahrif radarı ve sıfır taban çizgili runaway diff. | `Accepted / Implemented` | [[Spec-Quality-and-Iron-Cage]] / [[Spec-Toolchain-and-Performance]] |
+| **RFC-047** | **Autonomous Core Security Boundaries, MCP RBAC Shield, Watchdog Reclaimer Precision & Polyglot AST Engine Hardening:** Poliglot test tahrif koruması (C#, Go), boşluk-bağımsız sahte assertion radarı, sıfır-tabanlı runaway diff denetimi, kanonik MCP yetki sınırlandırması (`path.relative`), sahte sahipsiz görev gasbının önlenmesi ve AST sıfır-uzunluk döngü kalkanı. | `Accepted / Implemented` | [[Spec-Quality-and-Iron-Cage]] / [[Spec-Toolchain-and-Performance]] |
 
 #### 4. Git Worktree İzolasyonu, Kilitler & TIP ([[Spec-Worktree-and-TIP]])
 | RFC No | Başlık ve Mimari Kapsam | Durum | Spesifikasyon Bağlantısı |
@@ -81,6 +83,7 @@ Dağınık ve okunaksız onlarca alt sayfa yerine, 45 onaylı RFC belgesi **8 Te
 | **RFC-029** | **Zero-Roundtrip GitHub Wiki Synchronization:** Sıfır ağ gecikmeli yerel git radarı ve iki yönlü senkronizasyon. | `Accepted / Implemented` | [[Spec-Toolchain-and-Performance]] |
 | **RFC-030** | **Deterministic Zero-Latency Offline Git Substrate:** Soket zaman aşımı koruması ve çevrimdışı çalışma. | `Accepted / Implemented` | [[Spec-Toolchain-and-Performance]] |
 | **RFC-033** | **Monorepo TypeScript Project References & Incremental Build:** composite: true ile derleme süresinin %80 kısaltılması. | `Accepted / Implemented` | [[Spec-Toolchain-and-Performance]] |
+| **RFC-047** | **Watchdog Precision Reclaimer, Heartbeat Stdio Drain & AST Loop Guard:** `@issue-solver` kilit eşleştirme hassasiyeti, 500ms stdio drenajı ve regex lastIndex ilerletme muhafazası. | `Accepted / Implemented` | [[Spec-Toolchain-and-Performance]] |
 
 #### 8. Eklenti Ekosistemi & Dinamik Yükleyici ([[Spec-Plugin-Ecosystem]])
 | RFC No | Başlık ve Mimari Kapsam | Durum | Spesifikasyon Bağlantısı |

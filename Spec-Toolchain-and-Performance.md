@@ -3,7 +3,7 @@
 ## Living Memory (Three Bullets)
 • Turborepo İçerik Adresli Önbellek ve TypeScript Project References (RFC-033) ile %80 daha hızlı derleme.
 • Çapraz Platform Süreç Ağacı Watchdog (RFC-028) ve Sıfır Gecikmeli Çevrimdışı Git Substrate (RFC-029/030).
-• Kapsanan Kararlar: RFC-025, RFC-027, RFC-028, RFC-029, RFC-030, RFC-033.
+• Kapsanan Kararlar: RFC-025, RFC-027, RFC-028, RFC-029, RFC-030, RFC-033 ve RFC-047 (Watchdog Hassasiyeti, Stdio Drenajı & AST Döngü Kalkanı).
 
 ## ⚡ Mimari Spesifikasyon: Araç Zinciri & Monorepo Performansı
 
@@ -35,6 +35,14 @@ flowchart LR
 - **Ağ Zaman Aşımı Eliminasyonu:** Yerel Git radarı ile ağ gecikmesi olmadan yerel önbellek doğrulanır.
 - **Çevrimdışı Dayanıklılık:** İnternet bağlantısı kesildiğinde bile yaşayan hafıza yerel disk üzerinde kesintisiz çalışmaya devam eder.
 - **Otomatik Eşitleme (`aegis wiki:sync`):** Ağ erişimi sağlandığında yerel commitler uzaktaki GitHub Wiki deposuna atomik olarak aktarılır.
+
+---
+
+### 4. Hassas Görev Watchdog'u, Stdio Drenajı & AST Döngü Kalkanı (RFC-047)
+- **Hassas Sahipsiz Görev Dedektörü (`OrphanTaskReclaimer`):** `@issue-solver` gibi `@` önekli ajan rollerini otomatik normalize ederek worktree dosya kilitleriyle eşleştirir; aktif ajanların görevlerinin sahte hayalet görev sayılarak geri alınmasını engeller.
+- **Güvenli Süreç Drenajı (`HeartbeatMonitor`):** Alt süreç sonlandığında (`exit`) 500ms'lik stdio drenaj zamanlayıcısı başlatılarak miras kalan borular (pipes) yüzünden CI kilitlenmesi yaşanması önlenir.
+- **AST Grep Sonsuz Döngü Kalkanı (`AstGrepBridge.find`):** Sıfır uzunluklu regex eşleşmelerinde `regex.lastIndex++` ilerletmesi yapılarak CPU'yu %100 kilitleyen sonsuz döngüler fiziksel olarak engellenir.
+- **Kanonik MCP Güvenlik Kalkanı (`MCPSecurityManager`):** Dizin dışına çıkış denetimleri `path.relative` ile kanonik olarak yapılır; denetim günlüğü 500 kayıtla sınırlandırılarak bellek sızıntıları önlenir.
 
 ---
 
