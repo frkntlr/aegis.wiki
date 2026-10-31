@@ -70,12 +70,14 @@ flowchart LR
 
 ---
 
-### 7. Sahne Anlamsal Merge, Autoload DAG & Sinyal Arity Altyapısı (RFC-051)
+### 7. Sahne Anlamsal Merge, Autoload DAG, Sinyal Arity, Görsel Harness & Yetim Monitörü (RFC-051)
 - **AST-Farkında 3-Yönlü Sahne Birleştirici (`GodotSceneReconciler`):** `.tscn` ve `.tres` sahnelerini satır bazlı değil AST düğüm ve kaynak bazında birleştiren, `load_steps` sayısını otonom hesaplayan ve Git merge sürücüsü olarak çalışan motor (`aegis godot merge:scene`).
 - **Autoload Bağımlılık DAG Çözümleyicisi (`AutoloadDagResolver`):** `project.godot` autoload betiklerinin başlatma sıralarını statik analizle topolojik olarak sıralayan ve döngüsel kilitlenmeleri önleyen mimari (`aegis godot autoload:sort`).
-- **Sinyal Arity ve Çift-Varlık Güvencesi (`GD_011`):** Sahne bağlantıları (`.tscn`) ile GDScript hedef metotlarının parametre sayılarını (arity) eşleştiren ve runtime çökmelerini derleme öncesi engelleyen doğrulayıcı (`aegis godot audit:signal-arity`).
+- **Sinyal Arity ve Çift-Varlık Güvencesi (`GD_011`):** Sahne bağlantıları (`.tscn`) ile GDScript ve C# (.NET) hedef metotlarının parametre sayılarını (arity) eşleştiren ve runtime çökmelerini derleme öncesi engelleyen doğrulayıcı (`aegis godot audit:signal-arity`).
 - **Döngüsel PackedScene Dedektörü (`CyclicSceneDetector`):** Sahneler arası karşılıklı `[ext_resource]` döngüsel preload kilitlenmelerini engelleyen analiz aracı (`aegis godot audit:scene-cycles`).
 - **Sahipsiz UID Süpürücüsü (`GodotUidSweeper`):** Silinen dosyaların bıraktığı `.uid` artıklarını ve bayat UID referanslarını temizleyen otonom araç (`aegis godot uid:prune`).
+- **Yazılımsal Framebuffer Altyapısı (`HeadlessFramebufferHarness`):** Bulut CI ve GPU'suz headless sunucularda Mesa OSMesa/WARP/LLVMPipe destekli `--rendering-driver opengl3` off-screen görsel render güvencesi.
+- **Yetim Düğüm Telemetri Monitörü (`GodotOrphanMonitor`):** `Performance.OBJECT_ORPHAN_NODE_COUNT` metriklerini gerçek zamanlı izleyen ve çalışma oturumu sonunda sıfır sızıntı (`delta == 0`) garantisi veren bellek bekçisi.
 
 ---
 
@@ -91,4 +93,4 @@ flowchart LR
 | `aegis_godot_screenshot` | `outputPath` (opt) | Canlı oyundan yüksek çözünürlüklü framebuffer ekran görüntüsü alır. |
 | `aegis_godot_eval` | `expression` (str) | Aktif oturumda güvenli GDScript ifadesi değerlendirir. |
 
-_Published to Aegis Living Memory on: 2026-10-28T03:06:11.031Z_
+_Published to Aegis Living Memory on: 2026-10-31T11:00:00.000Z_
