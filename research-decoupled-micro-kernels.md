@@ -16,4 +16,4 @@
 ### Citations & Sources
 - Living Memory Wiki
 
-_Published to GitHub Wiki on: 2026-11-04T23:44:59.219Z_
+_Published to GitHub Wiki on: 2026-11-05T01:56:42.010Z_
