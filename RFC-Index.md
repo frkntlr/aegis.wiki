@@ -54,4 +54,4 @@ Aegis ekosistemindeki tüm mimari evrimler ve köklü yapısal kararlar, **RFC (
 | **RFC-042** | **RFC-042: Dynamic Zero-Friction Upgrades and Hyper-Scale Subagent Auto-Concurrency** | `Approved ✅` | [[RFC-042-dynamic-zero-friction-upgrades-and-hyper-scale-subagent-auto-concurrency]] |
 | **RFC-043** | **RFC-043: Adaptive Dependency-Aware Sharding and End-to-End GitHub Lifecycle Integration** | `Approved ✅` | [[RFC-043-adaptive-dependency-aware-sharding-and-end-to-end-github-lifecycle-integration]] |
 
-_Published to GitHub Wiki on: 2026-11-06T16:00:09.121Z_
+_Published to GitHub Wiki on: 2026-11-06T16:01:02.781Z_
