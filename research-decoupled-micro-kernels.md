@@ -16,8 +16,4 @@
 ### Citations & Sources
 - Living Memory Wiki
 
-<<<<<<< HEAD
-_Published to GitHub Wiki on: 2026-11-06T08:03:07.876Z_
-=======
-_Published to GitHub Wiki on: 2026-11-02T05:22:24.763Z_
->>>>>>> 41c10c0f52a138056862b636e5cc0dbc90427f7c
+_Published to GitHub Wiki on: 2026-11-06T16:01:30.760Z_
