@@ -55,4 +55,4 @@ Aegis ekosistemindeki tüm mimari evrimler ve köklü yapısal kararlar, **RFC (
 | **RFC-043** | **RFC-043: Adaptive Dependency-Aware Sharding and End-to-End GitHub Lifecycle Integration** | `Approved ✅` | [[RFC-043-adaptive-dependency-aware-sharding-and-end-to-end-github-lifecycle-integration]] |
 | **RFC-044** | **RFC-044: Test Autonomous Dynamic Pipeline** | `Approved ✅` | [[RFC-044-test-autonomous-dynamic-pipeline]] |
 
-_Published to GitHub Wiki on: 2026-11-06T19:17:41.479Z_
+_Published to GitHub Wiki on: 2026-11-06T19:18:02.901Z_
