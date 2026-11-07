@@ -1,12 +1,12 @@
-# Aegis Mimari Karar Kayıtları & RFC Dizini (RFC-001 - RFC-048)
+# Aegis Mimari Karar Kayıtları & RFC Dizini (RFC-001 - RFC-049)
 
 ## Living Memory (Three Bullets)
-• Aegis Çekirdek Motorunun 48 Mimari Tasarım Belgesi (RFC-001 - RFC-048).
+• Aegis Çekirdek Motorunun 49 Mimari Tasarım Belgesi (RFC-001 - RFC-049).
 • Yaşayan GitHub Wiki ve Kod Tabanı Hafızasına Tam Senkronize Spesifikasyonlar.
 • Demir Kafes Standartları ve Kabul Kriterleriyle Doğrulanmış Üretim Spesifikasyonları.
 
 ## Detailed Context
-# 🏛️ Aegis Mimari Karar Kayıtları & RFC Dizini (RFC-001 - RFC-048)
+# 🏛️ Aegis Mimari Karar Kayıtları & RFC Dizini (RFC-001 - RFC-049)
 
 Aegis ekosistemindeki tüm mimari evrimler ve köklü yapısal kararlar, **RFC (Request for Comments)** protokolü üzerinden tasarlanır, tartışılır, kabul kriterlerine bölünür ve yaşayan GitHub Wiki spesifikasyonlarına dönüştürülür.
 
@@ -57,6 +57,7 @@ Aegis ekosistemindeki tüm mimari evrimler ve köklü yapısal kararlar, **RFC (
 | **RFC-045** | **RFC-045: Intra-File AST Section Mutex Sharding, Hyper-Scale Research Swarms, and Real-Time Autonomous GitHub Lifecycle Synchronization** | `Approved ✅` | [[RFC-045-intra-file-ast-section-mutex-sharding-hyper-scale-research-swarms-and-real-time-autonomous-github-lifecycle-sync]] |
 | **RFC-046** | **RFC-046: Collaborative Concurrent Analysis Swarm and Shared Working Memory Mesh** | `Approved ✅` | [[RFC-046-collaborative-concurrent-analysis-swarm-and-shared-working-memory-mesh]] |
 | **RFC-047** | **RFC-047: Ironclad Zero-Sequential Lead Mandate and Hierarchical Recursive Subagent Swarms** | `Approved ✅` | [[RFC-047-ironclad-zero-sequential-lead-mandate-and-hierarchical-recursive-subagent-swarms]] |
-| **RFC-048** | **RFC-048: Test Autonomous Dynamic Pipeline** | `Approved ✅` | [[RFC-048-test-autonomous-dynamic-pipeline]] |
+| **RFC-048** | **RFC-048: Multi-Agent Concurrency Safety, Deterministic Wave Progression, and Atomic Mesh Blackboard** | `Approved ✅` | [[RFC-048-multi-agent-concurrency-safety-deterministic-wave-progression-and-atomic-mesh-blackboard]] |
+| **RFC-049** | **RFC-049: Test Autonomous Dynamic Pipeline** | `Approved ✅` | [[RFC-049-test-autonomous-dynamic-pipeline]] |
 
-_Published to GitHub Wiki on: 2026-11-07T07:57:57.423Z_
+_Published to GitHub Wiki on: 2026-11-07T07:59:38.390Z_
