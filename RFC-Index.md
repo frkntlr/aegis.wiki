@@ -56,4 +56,4 @@ Aegis ekosistemindeki tüm mimari evrimler ve köklü yapısal kararlar, **RFC (
 | **RFC-044** | **RFC-044: Hierarchical Subagent Tree Orchestration and Adaptive Selective Activation** | `Approved ✅` | [[RFC-044-rfc-044-hierarchical-subagent-tree-orchestration-and-adaptive-selective-activation]] |
 | **RFC-045** | **RFC-045: Test Autonomous Dynamic Pipeline** | `Approved ✅` | [[RFC-045-test-autonomous-dynamic-pipeline]] |
 
-_Published to GitHub Wiki on: 2026-11-07T06:04:55.420Z_
+_Published to GitHub Wiki on: 2026-11-07T06:06:01.747Z_
