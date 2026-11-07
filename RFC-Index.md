@@ -1,12 +1,12 @@
-# Aegis Mimari Karar Kayıtları & RFC Dizini (RFC-001 - RFC-046)
+# Aegis Mimari Karar Kayıtları & RFC Dizini (RFC-001 - RFC-047)
 
 ## Living Memory (Three Bullets)
-• Aegis Çekirdek Motorunun 46 Mimari Tasarım Belgesi (RFC-001 - RFC-046).
+• Aegis Çekirdek Motorunun 47 Mimari Tasarım Belgesi (RFC-001 - RFC-047).
 • Yaşayan GitHub Wiki ve Kod Tabanı Hafızasına Tam Senkronize Spesifikasyonlar.
 • Demir Kafes Standartları ve Kabul Kriterleriyle Doğrulanmış Üretim Spesifikasyonları.
 
 ## Detailed Context
-# 🏛️ Aegis Mimari Karar Kayıtları & RFC Dizini (RFC-001 - RFC-046)
+# 🏛️ Aegis Mimari Karar Kayıtları & RFC Dizini (RFC-001 - RFC-047)
 
 Aegis ekosistemindeki tüm mimari evrimler ve köklü yapısal kararlar, **RFC (Request for Comments)** protokolü üzerinden tasarlanır, tartışılır, kabul kriterlerine bölünür ve yaşayan GitHub Wiki spesifikasyonlarına dönüştürülür.
 
@@ -55,6 +55,7 @@ Aegis ekosistemindeki tüm mimari evrimler ve köklü yapısal kararlar, **RFC (
 | **RFC-043** | **RFC-043: Adaptive Dependency-Aware Sharding and End-to-End GitHub Lifecycle Integration** | `Approved ✅` | [[RFC-043-adaptive-dependency-aware-sharding-and-end-to-end-github-lifecycle-integration]] |
 | **RFC-044** | **RFC-044: Hierarchical Subagent Tree Orchestration and Adaptive Selective Activation** | `Approved ✅` | [[RFC-044-rfc-044-hierarchical-subagent-tree-orchestration-and-adaptive-selective-activation]] |
 | **RFC-045** | **RFC-045: Intra-File AST Section Mutex Sharding, Hyper-Scale Research Swarms, and Real-Time Autonomous GitHub Lifecycle Synchronization** | `Approved ✅` | [[RFC-045-intra-file-ast-section-mutex-sharding-hyper-scale-research-swarms-and-real-time-autonomous-github-lifecycle-sync]] |
-| **RFC-046** | **RFC-046: Test Autonomous Dynamic Pipeline** | `Approved ✅` | [[RFC-046-test-autonomous-dynamic-pipeline]] |
+| **RFC-046** | **RFC-046: Collaborative Concurrent Analysis Swarm and Shared Working Memory Mesh** | `Approved ✅` | [[RFC-046-collaborative-concurrent-analysis-swarm-and-shared-working-memory-mesh]] |
+| **RFC-047** | **RFC-047: Test Autonomous Dynamic Pipeline** | `Approved ✅` | [[RFC-047-test-autonomous-dynamic-pipeline]] |
 
-_Published to GitHub Wiki on: 2026-11-07T06:41:17.337Z_
+_Published to GitHub Wiki on: 2026-11-07T06:52:35.558Z_
