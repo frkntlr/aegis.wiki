@@ -58,4 +58,4 @@ Aegis ekosistemindeki tüm mimari evrimler ve köklü yapısal kararlar, **RFC (
 | **RFC-046** | **RFC-046: Collaborative Concurrent Analysis Swarm and Shared Working Memory Mesh** | `Approved ✅` | [[RFC-046-collaborative-concurrent-analysis-swarm-and-shared-working-memory-mesh]] |
 | **RFC-047** | **RFC-047: Test Autonomous Dynamic Pipeline** | `Approved ✅` | [[RFC-047-test-autonomous-dynamic-pipeline]] |
 
-_Published to GitHub Wiki on: 2026-11-07T06:52:35.558Z_
+_Published to GitHub Wiki on: 2026-11-07T06:52:58.256Z_
