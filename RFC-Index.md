@@ -1,12 +1,12 @@
-# Aegis Mimari Karar Kayıtları & RFC Dizini (RFC-001 - RFC-051)
+# Aegis Mimari Karar Kayıtları & RFC Dizini (RFC-001 - RFC-052)
 
 ## Living Memory (Three Bullets)
-• Aegis Çekirdek Motorunun 51 Mimari Tasarım Belgesi (RFC-001 - RFC-051).
+• Aegis Çekirdek Motorunun 52 Mimari Tasarım Belgesi (RFC-001 - RFC-052).
 • Yaşayan GitHub Wiki ve Kod Tabanı Hafızasına Tam Senkronize Spesifikasyonlar.
 • Demir Kafes Standartları ve Kabul Kriterleriyle Doğrulanmış Üretim Spesifikasyonları.
 
 ## Detailed Context
-# 🏛️ Aegis Mimari Karar Kayıtları & RFC Dizini (RFC-001 - RFC-051)
+# 🏛️ Aegis Mimari Karar Kayıtları & RFC Dizini (RFC-001 - RFC-052)
 
 Aegis ekosistemindeki tüm mimari evrimler ve köklü yapısal kararlar, **RFC (Request for Comments)** protokolü üzerinden tasarlanır, tartışılır, kabul kriterlerine bölünür ve yaşayan GitHub Wiki spesifikasyonlarına dönüştürülür.
 
@@ -60,6 +60,7 @@ Aegis ekosistemindeki tüm mimari evrimler ve köklü yapısal kararlar, **RFC (
 | **RFC-048** | **RFC-048: Multi-Agent Concurrency Safety, Deterministic Wave Progression, and Atomic Mesh Blackboard** | `Approved ✅` | [[RFC-048-multi-agent-concurrency-safety-deterministic-wave-progression-and-atomic-mesh-blackboard]] |
 | **RFC-049** | **RFC-049: Resilient Non-Hanging Test Shield & Deadlock-Free Teamwork Protocol** | `Approved ✅` | [[RFC-049-resilient-non-hanging-test-shield-deadlock-free-teamwork-protocol]] |
 | **RFC-050** | **RFC-050: Autonomous Fail-Safe Offline Test Shield and Self-Restoring Network Harness** | `Approved ✅` | [[RFC-050-autonomous-fail-safe-offline-test-shield-and-self-restoring-network-harness]] |
-| **RFC-051** | **RFC-051: Test Autonomous Dynamic Pipeline** | `Approved ✅` | [[RFC-051-test-autonomous-dynamic-pipeline]] |
+| **RFC-051** | **RFC-051: High-Performance Multi-Agent Godot Toolchain, Ephemeral Port Sharding, and Zero-Token Scene Slicing** | `Approved ✅` | [[RFC-051-high-performance-multi-agent-godot-toolchain-ephemeral-port-sharding-and-zero-token-scene-slicing]] |
+| **RFC-052** | **RFC-052: Test Autonomous Dynamic Pipeline** | `Approved ✅` | [[RFC-052-test-autonomous-dynamic-pipeline]] |
 
-_Published to GitHub Wiki on: 2026-11-08T11:04:18.788Z_
+_Published to GitHub Wiki on: 2026-11-08T11:37:35.860Z_
