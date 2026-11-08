@@ -61,6 +61,6 @@ Aegis ekosistemindeki tüm mimari evrimler ve köklü yapısal kararlar, **RFC (
 | **RFC-049** | **RFC-049: Resilient Non-Hanging Test Shield & Deadlock-Free Teamwork Protocol** | `Approved ✅` | [[RFC-049-resilient-non-hanging-test-shield-deadlock-free-teamwork-protocol]] |
 | **RFC-050** | **RFC-050: Autonomous Fail-Safe Offline Test Shield and Self-Restoring Network Harness** | `Approved ✅` | [[RFC-050-autonomous-fail-safe-offline-test-shield-and-self-restoring-network-harness]] |
 | **RFC-051** | **RFC-051: High-Performance Multi-Agent Godot Toolchain, Ephemeral Port Sharding, and Zero-Token Scene Slicing** | `Approved ✅` | [[RFC-051-high-performance-multi-agent-godot-toolchain-ephemeral-port-sharding-and-zero-token-scene-slicing]] |
-| **RFC-052** | **RFC-052: Test Autonomous Dynamic Pipeline** | `Approved ✅` | [[RFC-052-test-autonomous-dynamic-pipeline]] |
+| **RFC-052** | **RFC-052: RFC-999** | `Approved ✅` | [[RFC-052-rfc-999]] |
 
-_Published to GitHub Wiki on: 2026-11-08T14:01:07.565Z_
+_Published to GitHub Wiki on: 2026-11-08T14:03:44.970Z_
