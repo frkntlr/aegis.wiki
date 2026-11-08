@@ -1,12 +1,12 @@
-# Aegis Mimari Karar Kayıtları & RFC Dizini (RFC-001 - RFC-049)
+# Aegis Mimari Karar Kayıtları & RFC Dizini (RFC-001 - RFC-050)
 
 ## Living Memory (Three Bullets)
-• Aegis Çekirdek Motorunun 49 Mimari Tasarım Belgesi (RFC-001 - RFC-049).
+• Aegis Çekirdek Motorunun 50 Mimari Tasarım Belgesi (RFC-001 - RFC-050).
 • Yaşayan GitHub Wiki ve Kod Tabanı Hafızasına Tam Senkronize Spesifikasyonlar.
 • Demir Kafes Standartları ve Kabul Kriterleriyle Doğrulanmış Üretim Spesifikasyonları.
 
 ## Detailed Context
-# 🏛️ Aegis Mimari Karar Kayıtları & RFC Dizini (RFC-001 - RFC-049)
+# 🏛️ Aegis Mimari Karar Kayıtları & RFC Dizini (RFC-001 - RFC-050)
 
 Aegis ekosistemindeki tüm mimari evrimler ve köklü yapısal kararlar, **RFC (Request for Comments)** protokolü üzerinden tasarlanır, tartışılır, kabul kriterlerine bölünür ve yaşayan GitHub Wiki spesifikasyonlarına dönüştürülür.
 
@@ -58,6 +58,7 @@ Aegis ekosistemindeki tüm mimari evrimler ve köklü yapısal kararlar, **RFC (
 | **RFC-046** | **RFC-046: Collaborative Concurrent Analysis Swarm and Shared Working Memory Mesh** | `Approved ✅` | [[RFC-046-collaborative-concurrent-analysis-swarm-and-shared-working-memory-mesh]] |
 | **RFC-047** | **RFC-047: Ironclad Zero-Sequential Lead Mandate and Hierarchical Recursive Subagent Swarms** | `Approved ✅` | [[RFC-047-ironclad-zero-sequential-lead-mandate-and-hierarchical-recursive-subagent-swarms]] |
 | **RFC-048** | **RFC-048: Multi-Agent Concurrency Safety, Deterministic Wave Progression, and Atomic Mesh Blackboard** | `Approved ✅` | [[RFC-048-multi-agent-concurrency-safety-deterministic-wave-progression-and-atomic-mesh-blackboard]] |
-| **RFC-049** | **RFC-049: Test Autonomous Dynamic Pipeline** | `Approved ✅` | [[RFC-049-test-autonomous-dynamic-pipeline]] |
+| **RFC-049** | **RFC-049: Resilient Non-Hanging Test Shield & Deadlock-Free Teamwork Protocol** | `Approved ✅` | [[RFC-049-resilient-non-hanging-test-shield-deadlock-free-teamwork-protocol]] |
+| **RFC-050** | **RFC-050: Test Autonomous Dynamic Pipeline** | `Approved ✅` | [[RFC-050-test-autonomous-dynamic-pipeline]] |
 
-_Published to GitHub Wiki on: 2026-11-07T18:55:05.129Z_
+_Published to GitHub Wiki on: 2026-11-08T08:45:26.593Z_
