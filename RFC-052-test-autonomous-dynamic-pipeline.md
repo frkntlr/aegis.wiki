@@ -44,4 +44,4 @@ npm run aegis -- status
 - **Durum:** Onaylandı & Üretimde Aktif (Implemented / Authoritative).
 - **Canlı Bellek Entegrasyonu:** GitHub Wiki ve yaşayan depo hafızasına tam senkronize.
 
-_Published to GitHub Wiki on: 2026-11-08T12:45:57.499Z_
+_Published to GitHub Wiki on: 2026-11-08T12:49:21.934Z_
