@@ -1,9 +1,9 @@
 # Mimari Spesifikasyon: Godot Substrate 3.0 & Çift Yönlü Motor Köprüsü
 
 ## Living Memory (Three Bullets)
-• Godot Substrate 3.0: Çift yönlü WebSocket köprüsü, deterministik port yönlendirme (6850..6853) ve RFC 6455 Ping/Pong heartbeat protokolü.
-• Derleyici Ön-Kontrolü (--check-only ~200ms), SCRIPT ERROR denetimli Playtest Gate ve Yetim Düğüm Bellek Radarı.
-• Kapsanan Kararlar: RFC-002 (Aegis Godot Bridge), RFC-035 (Godot Substrate 3.0 Quality Gates), RFC-046 (Godot Substrate Resilience & Heartbeat) ve RFC-050 (Godot UID Sync & Watchdog Substrate).
+• Godot Substrate 3.0: Çift yönlü WebSocket köprüsü, deterministik port yönlendirme (6850..6853) ve tek seferlik token el sıkışması.
+• Derleyici Ön-Kontrolü (--check-only ~200ms), 3-Kademeli Test Piramidi ve Yetim Düğüm Bellek Radarı.
+• Kapsanan Kararlar: RFC-002 (Aegis Godot Bridge) ve RFC-035 (Godot Substrate 3.0 Quality Gates).
 
 ## 🎮 Mimari Spesifikasyon: Godot Substrate 3.0 & Motor Köprüsü
 
@@ -49,38 +49,6 @@ flowchart LR
 
 ---
 
-### 4. RFC 6455 Ping/Pong Heartbeat & Anında RPC Drenajı (RFC-046)
-- **RFC 6455 Uyumluluğu:** Godot 4 `WebSocketPeer` veya harici heartbeat monitörleri tarafından gönderilen Opcode `0x9` (Ping) kontrol çerçevelerine aynı yük (payload) ile anında Opcode `0xA` (Pong) yanıtı dönülür.
-- **Anında RPC Drenajı (`drainPendingCommands`):** WebSocket bağlantısı koptuğunda veya hata verdiğinde, havuzdaki tüm bekleyen RPC sözleri (promises) 5000ms zaman aşımını beklemeden derhal `disconnected` hatasıyla reddedilir.
-
----
-
-### 5. Windows İşlem Ağacı Watchdog & Playtest Hata Radarı (RFC-046)
-- **Windows Güvenli Sonlandırma:** Windows işletim sisteminde `process.kill(pid, 'SIGKILL')` çağrısının fırlattığı `ERR_UNKNOWN_SIGNAL` hatası engellenmiş; sinyalsiz doğrudan `process.kill(pid)` çağrısına dönüştürülmüştür. Ölü veya negatif PID'ler sessizce yutulur.
-- **Playtest Betik Hata Radarı:** Godot motorunun sıfır çıkış koduyla kapandığı durumlarda dahi terminal çıktısı taranarak `SCRIPT ERROR:` ve yetim düğüm artışı (`orphanNodesDelta > 0`) kalite kapısında bloklayıcı hata olarak değerlendirilir.
-- **Proaktif Dizin & `.gdignore` Kalkanı:** Worktree oluşturulmadan önce `experimental/` ve `.aegis/` dizinleri oluşturulup `.gdignore` eklenerek motor arka plan kaynak tarayıcısının kilitlenmesi engellenir.
-
----
-
-### 6. Otonom Godot 4.x UID Senkronizasyonu & Process Tree-Killer (RFC-050)
-- **Otonom ResourceUID Üretimi (`GodotUidSynchronizer`):** Godot 4'ün deterministik CRC64/ResourceUID algoritması TypeScript ortamında simüle edilerek görsel editör açılmadan `.gd.uid` dosyaları ve `uid://` tanımlayıcıları üretilir.
-- **Sahne Bağlayıcı (`ext_resource Rewiring`):** Dosya sistemi üzerinde taşınan, yeniden adlandırılan veya yeni açılan GDScript'leri kullanan tüm `.tscn` ve `.tres` dosyalarındaki `[ext_resource uid="..." ...]` blokları otonom olarak senkronize edilir; yetim ve kırık bağlar anında raporlanır.
-- **Sert Donanımsal Windows Ağaç Katili (`ProcessTreeKiller`):** Windows ortamında asılı kalan veya sonsuz döngüye giren Godot alt süreçleri `taskkill /F /PID <pid> /T` ile derinlemesine temizlenir.
-- **CLI Entegrasyonu:** `aegis godot uid:sync [dir]` komutu ile tüm proje tek hamlede taranır ve eşitlenir.
-
----
-
-### 7. Sahne Anlamsal Merge, Autoload DAG, Sinyal Arity, Görsel Harness & Yetim Monitörü (RFC-051)
-- **AST-Farkında 3-Yönlü Sahne Birleştirici (`GodotSceneReconciler`):** `.tscn` ve `.tres` sahnelerini satır bazlı değil AST düğüm ve kaynak bazında birleştiren, `load_steps` sayısını otonom hesaplayan ve Git merge sürücüsü olarak çalışan motor (`aegis godot merge:scene`).
-- **Autoload Bağımlılık DAG Çözümleyicisi (`AutoloadDagResolver`):** `project.godot` autoload betiklerinin başlatma sıralarını statik analizle topolojik olarak sıralayan ve döngüsel kilitlenmeleri önleyen mimari (`aegis godot autoload:sort`).
-- **Sinyal Arity ve Çift-Varlık Güvencesi (`GD_011`):** Sahne bağlantıları (`.tscn`) ile GDScript ve C# (.NET) hedef metotlarının parametre sayılarını (arity) eşleştiren ve runtime çökmelerini derleme öncesi engelleyen doğrulayıcı (`aegis godot audit:signal-arity`).
-- **Döngüsel PackedScene Dedektörü (`CyclicSceneDetector`):** Sahneler arası karşılıklı `[ext_resource]` döngüsel preload kilitlenmelerini engelleyen analiz aracı (`aegis godot audit:scene-cycles`).
-- **Sahipsiz UID Süpürücüsü (`GodotUidSweeper`):** Silinen dosyaların bıraktığı `.uid` artıklarını ve bayat UID referanslarını temizleyen otonom araç (`aegis godot uid:prune`).
-- **Yazılımsal Framebuffer Altyapısı (`HeadlessFramebufferHarness`):** Bulut CI ve GPU'suz headless sunucularda Mesa OSMesa/WARP/LLVMPipe destekli `--rendering-driver opengl3` off-screen görsel render güvencesi.
-- **Yetim Düğüm Telemetri Monitörü (`GodotOrphanMonitor`):** `Performance.OBJECT_ORPHAN_NODE_COUNT` metriklerini gerçek zamanlı izleyen ve çalışma oturumu sonunda sıfır sızıntı (`delta == 0`) garantisi veren bellek bekçisi.
-
----
-
 ### 💻 Godot Substrate 3.0 MCP Araçları Referansı
 | MCP Aracı | Parametreler | Görev |
 |---|---|---|
@@ -93,4 +61,4 @@ flowchart LR
 | `aegis_godot_screenshot` | `outputPath` (opt) | Canlı oyundan yüksek çözünürlüklü framebuffer ekran görüntüsü alır. |
 | `aegis_godot_eval` | `expression` (str) | Aktif oturumda güvenli GDScript ifadesi değerlendirir. |
 
-_Published to Aegis Living Memory on: 2026-10-31T11:00:00.000Z_
+_Published to Aegis Living Memory on: 2026-11-25T23:56:56.652Z_

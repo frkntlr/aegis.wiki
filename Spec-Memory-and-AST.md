@@ -60,4 +60,4 @@ Ham dosyalardaki fonksiyon gövdelerini atar; yalnızca tip, arayüz, sınıf ve
 | `aegis ast:search <pat>` (`ast_search`) | `ast-grep` yapısal desen araması yapar. |
 | `aegis ast:replace <p> <r> <f>` (`ast_replace`) | Yapısal AST değiştirmesi uygular. |
 
-_Published to Aegis Living Memory on: 2026-10-28T03:06:11.030Z_
+_Published to Aegis Living Memory on: 2026-11-25T23:56:56.652Z_

@@ -54,4 +54,4 @@ flowchart TD
 | `aegis nlm:switch [tarayıcı]` | Hesabı güvenle yedekleyip sıfır tıklamayla değiştirir. |
 | `aegis nlm:sources` | Aktif kaynakları, tazelik durumlarını ve alıntı sayılarını listeler. |
 
-_Published to Aegis Living Memory on: 2026-10-28T03:06:11.032Z_
+_Published to Aegis Living Memory on: 2026-11-25T23:56:56.654Z_

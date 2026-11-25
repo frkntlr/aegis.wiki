@@ -2,8 +2,8 @@
 
 ## Living Memory (Three Bullets)
 • Deterministik 3-Fazlı Durum Makinesi: Semptom Sınıflandırma -> Netleştirme/Hipotez -> Klinik Reçete.
-• Sokratik Oturum Kalıcılığı (.aegis/sessions/), Kesintisiz Yeniden Başlatma (--session <id>) ve Akıllı Devre Kesici.
-• Kapsanan Kararlar: RFC-014 (Socratic Dialogue Engine), RFC-015 (Interactive Debugging) ve RFC-046 (Session Persistence & Heartbeat).
+• Sokratik Kanıt Tabanlı Hata Ayıklama (aegis debug), Yığın İzi Ayrıştırıcı ve Akıllı Devre Kesici.
+• Kapsanan Kararlar: RFC-014 (Socratic Dialogue Engine) ve RFC-015 (Interactive Debugging & Antigravity).
 
 ## 💬 Mimari Spesifikasyon: Sokratik Teşhis, Diyalog & Devre Kesici
 
@@ -42,18 +42,6 @@ stateDiagram-v2
 
 ---
 
-### 4. Sokratik Oturum Kalıcılığı & Disk Yedekleme (RFC-046)
-- **Disk Tabanlı Oturum Kalıcılığı:** Tüm teşhis oturumları `.aegis/sessions/<sessionId>.json` dizinine atomik yazma/yeniden adlandırma ile kaydedilir.
-- **Kesintisiz Çok Fazlı Devam:** Turn 1, Turn 2 ve Turn 3 aşamaları otomatik diske yansıtılır; CLI üzerinden `aegis debug --session <sessionId>` veya SDK üzerinden `engine.getSession(id)` ile oturumlar motor yeniden başlatılsa dahi kaldığı yerden sürdürülür.
-
----
-
-### 5. Web Dashboard SSE Canlı Telemetri & Keepalive Sentinel (RFC-046)
-- **Ters Vekil ve Zaman Aşımı Koruması:** `DashboardServer` her 15 saniyede bir tüm bağlı istemcilere `: keepalive\n\n` SSE yorumu yayınlayarak Nginx, Cloudflare veya yerel proxy kopmalarını önler.
-- **Zarif Temizlik:** Sunucu durdurulduğunda (`stop()`) zamanlayıcı iptal edilir ve açık bağlantılar güvenle sonlandırılır.
-
----
-
 ### 💻 Teşhis ve Diyalog Komut Referansı
 | Komut / MCP Aracı | Görev |
 |---|---|
@@ -61,4 +49,4 @@ stateDiagram-v2
 | `aegis loop:status` | Devre kesici sayaçlarını ve bloke görevleri denetler. |
 | `aegis loop:reset [id]` | Sayaçları sıfırlar ve bloke görevi yeniden `ready` yapar. |
 
-_Published to Aegis Living Memory on: 2026-10-28T03:06:11.032Z_
+_Published to Aegis Living Memory on: 2026-11-25T23:56:56.653Z_

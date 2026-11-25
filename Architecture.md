@@ -191,4 +191,4 @@ Tamamlanan görevlerin ana dala aktarımı 4 aşamalı atomik hat üzerinden yü
 3. **Aşama 3 - Hızlı İleri / Atomik Birleştirme:** Fast-forward veya atomik merge commit ile master güncellenir; `.aegis/locks.json` kilitleri kaldırılır.
 4. **Aşama 4 - Dinamik Kardeş Eşitleme (Sibling Sync):** Tüm paralel worktree'ler (`qa`, `docs`, `ui`) kullanıcı değişikliklerini korumak için stash korumalı olarak master ile eşitlenir.
 
-_Published to Aegis Living Memory on: 2026-10-28T03:06:11.030Z_
+_Published to Aegis Living Memory on: 2026-11-25T23:56:56.651Z_
